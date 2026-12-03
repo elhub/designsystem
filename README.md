@@ -85,8 +85,8 @@ To use the design system components, you must install these core dependencies:
 - `@elhub/ds-icons` - Icon component collection
 
 **Peer dependencies** (must be installed in your project):
-- `react` (^18.0.0)
-- `react-dom` (^18.0.0)
+- `react` (^18.2.0 || ^19.0.0)
+- `react-dom` (^18.2.0 || ^19.0.0)
 - `lodash` (^4.17.21)
 - `styled-components` (^6.0.0)
 
@@ -352,7 +352,7 @@ npm run update    # Update all package.json files with latest dependency version
 | Category            | Technology           |
 | ------------------- | -------------------- |
 | **Language**        | TypeScript 5.x       |
-| **Framework**       | React 18.x           |
+| **Framework**       | React 18.x, 19.x     |
 | **Build Tool**      | Vite 5.x             |
 | **Styling**         | CSS Modules, PostCSS |
 | **Tokens**          | Style Dictionary     |
