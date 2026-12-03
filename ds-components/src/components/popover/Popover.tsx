@@ -1,9 +1,17 @@
+import {
+  arrow as flArrow,
+  autoPlacement,
+  autoUpdate,
+  flip,
+  offset as flOffset,
+  type Placement as FloatingPlacement,
+  shift,
+  useFloating
+} from '@floating-ui/react-dom'
 import { type Placement } from '@popperjs/core'
 import cl from 'clsx'
-import React, { forwardRef, type HTMLAttributes, useCallback, useEffect, useRef } from 'react'
+import React, { forwardRef, type HTMLAttributes, useCallback, useEffect, useMemo, useRef } from 'react'
 import { mergeRefs } from 'react-merge-refs'
-import { usePopper } from 'react-popper'
-import { useClientLayoutEffect } from 'util/index'
 import PopoverContent, { type PopoverContentType } from './PopoverContent'
 
 export type PopoverVariant = 'primary' | 'secondary'
@@ -97,7 +105,7 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(
     ref
   ) => {
     const popoverRef = useRef<HTMLDivElement | null>(null)
-    const mergedRef = mergeRefs([popoverRef, ref])
+    const arrowRef = useRef<HTMLDivElement | null>(null)
 
     const close = useCallback(() => {
       if (open) {
@@ -141,30 +149,43 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(
       )
     )
 
-    const { styles, attributes, update } = usePopper(anchorEl, popoverRef.current, {
-      placement,
-      modifiers: [
-        {
-          name: 'offset',
-          options: {
-            offset: [0, offset ?? (arrow ? 12 : 4)]
-          }
-        },
-        {
-          name: 'arrow',
-          options: {
-            padding: 16
-          }
-        }
-      ],
-      strategy
+    // Popper.js "auto" placements map to the Floating UI autoPlacement middleware.
+    const isAutoPlacement = placement.startsWith('auto')
+    const autoAlignment = { 'auto-start': 'start', 'auto-end': 'end' }[placement as string] as
+      | 'start'
+      | 'end'
+      | undefined
+
+    const {
+      floatingStyles,
+      placement: finalPlacement,
+      refs,
+      elements,
+      update,
+      middlewareData: { arrow: { x: arrowX, y: arrowY } = {} }
+    } = useFloating({
+      open,
+      strategy,
+      placement: isAutoPlacement ? undefined : (placement as FloatingPlacement),
+      elements: { reference: anchorEl },
+      middleware: [
+        flOffset(offset ?? (arrow ? 12 : 4)),
+        isAutoPlacement ? autoPlacement({ alignment: autoAlignment }) : flip(),
+        shift(),
+        flArrow({ element: arrowRef, padding: 16 })
+      ]
     })
 
-    useClientLayoutEffect(() => {
-      if (open) {
-        update?.()
+    useEffect(() => {
+      const floatingEl = elements.floating
+      if (!open || !anchorEl || !floatingEl) {
+        return
       }
-    }, [open, update])
+
+      return autoUpdate(anchorEl, floatingEl, update)
+    }, [open, anchorEl, elements.floating, update])
+
+    const mergedRef = useMemo(() => mergeRefs([popoverRef, refs.setFloating, ref]), [refs.setFloating, ref])
 
     return (
       <div
@@ -180,11 +201,22 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(
         )}
         aria-hidden={!open || !anchorEl}
         tabIndex={-1}
-        {...attributes.popper}
-        style={{ ...style, ...styles.popper }}
+        data-popper-placement={finalPlacement}
+        style={{ ...style, ...floatingStyles }}
       >
         {children}
-        {arrow && <div data-popper-arrow style={styles.arrow} className='eds-popover__arrow' />}
+        {arrow && (
+          <div
+            ref={arrowRef}
+            data-popper-arrow
+            style={{
+              position: 'absolute',
+              left: arrowX != null ? `${arrowX}px` : undefined,
+              top: arrowY != null ? `${arrowY}px` : undefined
+            }}
+            className='eds-popover__arrow'
+          />
+        )}
       </div>
     )
   }

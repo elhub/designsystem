@@ -1,9 +1,35 @@
-import { FlexEndDiv, HorizontalSpace, Popover, Select } from '@elhub/ds-components'
+import {
+  Button,
+  FlexEndDiv,
+  HorizontalSpace,
+  Popover,
+  Select,
+  SelectContent,
+  SelectItem
+} from '@elhub/ds-components'
 import type { Placement } from '@popperjs/core'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
+
+const placements: Placement[] = [
+  'auto',
+  'auto-start',
+  'auto-end',
+  'top',
+  'left',
+  'bottom',
+  'right',
+  'top-start',
+  'top-end',
+  'bottom-start',
+  'bottom-end',
+  'right-start',
+  'right-end',
+  'left-start',
+  'left-end'
+]
 
 export const PopoverPlacementExample = () => {
-  const selectRef = useRef(null)
+  const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null)
   const [open, setOpen] = useState(false)
   const [placement, setPlacement] = useState<Placement>('top')
 
@@ -11,30 +37,24 @@ export const PopoverPlacementExample = () => {
     <FlexEndDiv>
       <Select
         placeholder='placement'
-        ref={selectRef}
-        onChange={(event) => {
-          setPlacement(event.target.value as Placement)
-          setOpen(true)
+        value={placement}
+        onValueChange={(value) => {
+          setPlacement(value as Placement)
         }}
       >
-        <option>auto</option>
-        <option>auto-start</option>
-        <option>auto-end</option>
-        <option>top</option>
-        <option>left</option>
-        <option> bottom</option>
-        <option>right</option>
-        <option>top-start</option>
-        <option>top-end</option>
-        <option>bottom-start</option>
-        <option>bottom-end</option>
-        <option> right-start</option>
-        <option>right-end</option>
-        <option>left-start</option>
-        <option>left-end</option>
+        <SelectContent>
+          {placements.map((p) => (
+            <SelectItem key={p} value={p}>
+              {p}
+            </SelectItem>
+          ))}
+        </SelectContent>
       </Select>
       <HorizontalSpace />
-      <Popover open={open} placement={placement} onClose={() => setOpen(false)} anchorEl={selectRef.current}>
+      <Button ref={setAnchorEl} onClick={() => setOpen(!open)}>
+        Show popover
+      </Button>
+      <Popover open={open} placement={placement} onClose={() => setOpen(false)} anchorEl={anchorEl}>
         <Popover.Content>This popover is placed on {placement}</Popover.Content>
       </Popover>
     </FlexEndDiv>
