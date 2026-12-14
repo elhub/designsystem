@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { IconValidationCheck } from '@elhub/ds-icons'
 import { Loader } from '../../../loader'
 import { BodyText } from '../../../typography'
+import { type FormItemSize } from '../../form-item'
 import { useInputContext } from '../Input/inputContext'
 import { useSelectedOptionsContext } from '../SelectedOptions/SelectedOptionsContext'
 import { isInList } from '../combobox-utils'
@@ -13,9 +14,9 @@ import { useFilteredOptionsContext } from './filteredOptionsContext'
 const LIST_HEIGHT = 290
 const OVERSCAN = 3
 
-const OPTION_HEIGHT = { small: 32, medium: 44 }
+const OPTION_HEIGHT: Record<FormItemSize, number> = { small: 32, medium: 44, large: 44 }
 // A row with a description adds one line of small body text: 16px for a small combobox, 20px for medium and large.
-const OPTION_WITH_DESCRIPTION_HEIGHT = { small: 48, medium: 64 }
+const OPTION_WITH_DESCRIPTION_HEIGHT: Record<FormItemSize, number> = { small: 48, medium: 64, large: 64 }
 
 // Returns the first index where isAfter(offsets[index]) is true, or offsets.length if there is none.
 // The offsets are sorted, so isAfter must change from false to true only one time.
@@ -57,7 +58,7 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
   const optionsRef = useRef<HTMLUListElement>(null)
   const [scrollTop, setScrollTop] = useState(0)
   const [optionsOffset, setOptionsOffset] = useState(0)
-  const sizeKey = size === 'small' ? 'small' : 'medium'
+  const sizeKey = size ?? 'medium'
   // optionOffsets[index] is the top of the option at index. The last entry is the total height.
   const optionOffsets = useMemo(() => {
     const offsets = [0]
