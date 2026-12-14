@@ -6,6 +6,8 @@ import { ComboboxErrorMessageExample } from './examples/ErrorMessage'
 import comboboxErrorMessageSource from './examples/ErrorMessage.tsx?raw'
 import { ComboboxLimitsExample } from './examples/Limits'
 import comboboxLimitsSource from './examples/Limits.tsx?raw'
+import { ComboboxOptionDescriptionExample } from './examples/OptionDescription'
+import comboboxOptionDescriptionSource from './examples/OptionDescription.tsx?raw'
 import { ComboboxTypesAndSizesExample } from './examples/TypesAndSizes'
 import comboboxTypesAndSizesSource from './examples/TypesAndSizes.tsx?raw'
 import { ComboboxVirtualizationExample } from './examples/Virtualization'
@@ -98,6 +100,21 @@ const ComponentsCombobox = () => {
       </DemoableDiv>
 
       <VerticalSpace size='2' />
+      <Heading className='toc' size='medium' id='Combobox-option-description' level='2' spacing>
+        Option description
+      </Heading>
+
+      <BodyText>
+        Give an option a <code>description</code> to show a second line below the label. Use it to tell
+        options with the same name apart. The input field shows only the label after selection. The filter
+        also matches the description.
+      </BodyText>
+
+      <DemoableDiv alignContent='center' code={comboboxOptionDescriptionSource} codeHighlighter='shiki'>
+        <ComboboxOptionDescriptionExample />
+      </DemoableDiv>
+
+      <VerticalSpace size='2' />
       <Heading className='toc' size='medium' id='Combobox-virtualization' level='2' spacing>
         Virtualization
       </Heading>
@@ -128,6 +145,19 @@ const ComponentsCombobox = () => {
           </Table.Row>
         </Table.Header>
         <Table.Body>
+          <Table.Row>
+            <Table.DataCell>
+              <code>options</code>
+            </Table.DataCell>
+            <Table.DataCell>
+              <code>{`string[] | {label: string, value: string, description?: string}[]`}</code>
+            </Table.DataCell>
+            <Table.DataCell>
+              Options in the list. The optional description shows on a second line below the label.
+            </Table.DataCell>
+            <Table.DataCell>Yes</Table.DataCell>
+            <Table.DataCell></Table.DataCell>
+          </Table.Row>
           <Table.Row>
             <Table.DataCell>
               <code>isMultipleSelect</code>

@@ -15,6 +15,11 @@ export interface ComboboxOption {
    * The programmatic value of the option, for use internally. Will be returned from onToggleSelected.
    */
   value: string
+  /**
+   * Optional text to display on a second line below the label in the dropdown list.
+   * The filter also matches this text.
+   */
+  description?: string
 }
 
 export interface MaxSelected {

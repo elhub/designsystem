@@ -94,7 +94,9 @@ export const FilteredOptionsProvider = ({ children, value: props }: FilteredOpti
       shouldAutocomplete &&
       filteredOptionsUtils.normalizeText(searchTerm) !== '' &&
       (previousSearchTerm?.length || 0) < searchTerm.length &&
-      filteredOptions.length > 0
+      filteredOptions.length > 0 &&
+      // An option can match on its description only. Do not complete the input with its label then.
+      filteredOptionsUtils.isPartOfText(searchTerm, filteredOptions[0].label)
     ) {
       setValue(`${searchTerm}${filteredOptions[0].label.substring(searchTerm.length)}`)
       setSearchTerm(searchTerm)
