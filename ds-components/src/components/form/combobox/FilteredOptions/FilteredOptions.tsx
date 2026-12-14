@@ -13,6 +13,26 @@ import { useFilteredOptionsContext } from './filteredOptionsContext'
 const LIST_HEIGHT = 290
 const OVERSCAN = 3
 
+const OPTION_HEIGHT = { small: 32, medium: 44 }
+// A row with a description adds one line of small body text: 16px for a small combobox, 20px for medium and large.
+const OPTION_WITH_DESCRIPTION_HEIGHT = { small: 48, medium: 64 }
+
+// Returns the first index where isAfter(offsets[index]) is true, or offsets.length if there is none.
+// The offsets are sorted, so isAfter must change from false to true only one time.
+const findFirstOffsetIndex = (offsets: number[], isAfter: (offset: number) => boolean) => {
+  let low = 0
+  let high = offsets.length
+  while (low < high) {
+    const middle = Math.floor((low + high) / 2)
+    if (isAfter(offsets[middle])) {
+      high = middle
+    } else {
+      low = middle + 1
+    }
+  }
+  return low
+}
+
 interface FilteredOptionsProps {
   className?: string
 }
@@ -37,17 +57,29 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
   const optionsRef = useRef<HTMLUListElement>(null)
   const [scrollTop, setScrollTop] = useState(0)
   const [optionsOffset, setOptionsOffset] = useState(0)
-  const optionHeight = size === 'small' ? 32 : 44
+  const sizeKey = size === 'small' ? 'small' : 'medium'
+  // optionOffsets[index] is the top of the option at index. The last entry is the total height.
+  const optionOffsets = useMemo(() => {
+    const offsets = [0]
+    filteredOptions.forEach((option, index) => {
+      const height = option.description ? OPTION_WITH_DESCRIPTION_HEIGHT[sizeKey] : OPTION_HEIGHT[sizeKey]
+      offsets.push(offsets[index] + height)
+    })
+    return offsets
+  }, [filteredOptions, sizeKey])
   const activeIndex = activeDecendantId
     ? filteredOptions.findIndex(
         (_, index) => filteredOptionsUtil.getOptionId(id, index) === activeDecendantId
       )
     : -1
   const optionsScrollTop = Math.max(0, scrollTop - optionsOffset)
-  const startIndex = Math.max(0, Math.floor(optionsScrollTop / optionHeight) - OVERSCAN)
+  const startIndex = Math.max(
+    0,
+    findFirstOffsetIndex(optionOffsets, (offset) => offset > optionsScrollTop) - 1 - OVERSCAN
+  )
   const endIndex = Math.min(
     filteredOptions.length,
-    Math.ceil((optionsScrollTop + LIST_HEIGHT) / optionHeight) + OVERSCAN
+    findFirstOffsetIndex(optionOffsets, (offset) => offset >= optionsScrollTop + LIST_HEIGHT) + OVERSCAN
   )
   const visibleOptionEntries = useMemo(() => {
     const indices = Array.from({ length: endIndex - startIndex }, (_, index) => startIndex + index)
@@ -71,8 +103,8 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
     if (!element || activeIndex < 0) {
       return
     }
-    const optionTop = (optionsRef.current?.offsetTop ?? 0) + activeIndex * optionHeight
-    const optionBottom = optionTop + optionHeight
+    const optionTop = (optionsRef.current?.offsetTop ?? 0) + optionOffsets[activeIndex]
+    const optionBottom = (optionsRef.current?.offsetTop ?? 0) + optionOffsets[activeIndex + 1]
     const viewportHeight = element.clientHeight || LIST_HEIGHT
     if (optionTop < element.scrollTop) {
       element.scrollTop = optionTop
@@ -82,7 +114,7 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
       element.scrollTop = nextScrollTop
       setScrollTop(nextScrollTop)
     }
-  }, [activeIndex, optionHeight])
+  }, [activeIndex, optionOffsets])
 
   const isDisabled = (option: ComboboxOption): boolean =>
     !!maxSelected?.isLimitReached && !isInList(option.value, selectedOptions)
@@ -139,10 +171,13 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
           ref={optionsRef}
           role='listbox'
           className='eds-combobox__list-options eds-combobox__list-options--virtual'
-          style={{ height: filteredOptions.length * optionHeight }}
+          style={{ height: optionOffsets[filteredOptions.length] }}
         >
           {visibleOptionEntries.map(({ index, option }) => {
             const optionId = filteredOptionsUtil.getOptionId(id, index)
+            const labelId = filteredOptionsUtil.getOptionLabelId(id, index)
+            const descriptionId = filteredOptionsUtil.getOptionDescriptionId(id, index)
+            const optionTop = optionOffsets[index]
             return (
               <li
                 className={cl('eds-combobox__list-item', {
@@ -153,7 +188,10 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
                 data-no-focus={isDisabled(option) || undefined}
                 id={optionId}
                 key={`${option.label}-${index}`}
-                style={{ height: optionHeight, transform: `translateY(${index * optionHeight}px)` }}
+                style={{
+                  height: optionOffsets[index + 1] - optionTop,
+                  transform: `translateY(${optionTop}px)`
+                }}
                 tabIndex={-1}
                 onMouseMove={() => {
                   if (activeDecendantId !== optionId) {
@@ -175,9 +213,26 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
                 aria-disabled={isDisabled(option) || undefined}
                 aria-posinset={index + 1}
                 aria-setsize={filteredOptions.length}
+                aria-labelledby={option.description ? labelId : undefined}
+                aria-describedby={option.description ? descriptionId : undefined}
               >
                 <>
-                  <BodyText size={size}>{option.label}</BodyText>
+                  {option.description ? (
+                    <div className='eds-combobox__list-item-text'>
+                      <BodyText size={size} id={labelId}>
+                        {option.label}
+                      </BodyText>
+                      <BodyText
+                        size='small'
+                        id={descriptionId}
+                        className='eds-combobox__list-item-description'
+                      >
+                        {option.description}
+                      </BodyText>
+                    </div>
+                  ) : (
+                    <BodyText size={size}>{option.label}</BodyText>
+                  )}
                   {isInList(option.value, selectedOptions) && (
                     <IconValidationCheck size='small' color='var(--eds-semantic-text-inverted)' />
                   )}
