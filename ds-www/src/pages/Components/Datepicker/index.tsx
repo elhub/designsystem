@@ -20,7 +20,7 @@ const ComponentsDatepicker: React.FC = () => {
     <>
       <VerticalSpace />
 
-      <Heading size='large' id='datepicker' level='1' spacing>
+      <Heading size='large' id='datepicker' level='1'>
         Datepicker
       </Heading>
 
@@ -36,7 +36,7 @@ const ComponentsDatepicker: React.FC = () => {
 
       <VerticalSpace size='2' />
 
-      <Heading className='toc' size='medium' id='datepicker-default' level='2' spacing>
+      <Heading className='toc' size='medium' id='datepicker-default' level='2'>
         Default Usage
       </Heading>
       <VerticalSpace />
@@ -47,18 +47,25 @@ const ComponentsDatepicker: React.FC = () => {
 
       <VerticalSpace size='2' />
 
-      <Heading className='toc' size='medium' id='datepicker-controlled' level='2' spacing>
+      <Heading className='toc' size='medium' id='datepicker-controlled' level='2'>
         Controlled Usage
       </Heading>
       <VerticalSpace />
-
+      <BodyText>
+        The <code>Datepicker</code> calls <code>onSelect</code> when the user selects a date from the calendar
+        or uses the previous/next buttons. It calls <code>onChange</code> when the selected date changes
+        through these actions or by typing a valid date into the input. Clearing the input calls{' '}
+        <code>onChange</code> with <code>null</code>. Selecting the same date again calls only{' '}
+        <code>onSelect</code>. Neither callback is called when the <code>selected</code> prop changes
+        externally.
+      </BodyText>
       <DemoableDiv alignContent='center' code={datepickerControlledSource} codeHighlighter='shiki'>
         <DatepickerControlledExample />
       </DemoableDiv>
 
       <VerticalSpace size='2' />
 
-      <Heading className='toc' size='medium' id='datepicker-sizes' level='2' spacing>
+      <Heading className='toc' size='medium' id='datepicker-sizes' level='2'>
         Sizes
       </Heading>
       <VerticalSpace />
@@ -68,7 +75,7 @@ const ComponentsDatepicker: React.FC = () => {
         directly to Datepicker or derived from <code>FormItem</code>
       </BodyText>
       <VerticalSpace />
-      <CodeDiv expand={false} highlighter='shiki' spacing>
+      <CodeDiv expand={false} highlighter='shiki'>
         export type FormItemSize = 'large' | 'medium' | 'small'
       </CodeDiv>
 
@@ -78,7 +85,7 @@ const ComponentsDatepicker: React.FC = () => {
 
       <VerticalSpace size='2' />
 
-      <Heading className='toc' size='large' id='handling-select-modes' level='2' spacing>
+      <Heading className='toc' size='large' id='handling-select-modes' level='2'>
         Handling Select Modes
       </Heading>
       <VerticalSpace />
@@ -92,7 +99,7 @@ const ComponentsDatepicker: React.FC = () => {
 
       <VerticalSpace size='1' />
 
-      <Heading size='medium' id='handling-select-modes-examples' level='3' spacing>
+      <Heading size='medium' id='handling-select-modes-examples' level='3'>
         Examples
       </Heading>
       <VerticalSpace />
@@ -111,7 +118,7 @@ const ComponentsDatepicker: React.FC = () => {
 
       <VerticalSpace size='2' />
 
-      <Heading className='toc' size='large' id='disabled' level='2' spacing>
+      <Heading className='toc' size='large' id='disabled' level='2'>
         Disabled and error states
       </Heading>
       <VerticalSpace />
@@ -130,7 +137,7 @@ const ComponentsDatepicker: React.FC = () => {
 
       <VerticalSpace size='2' />
 
-      <Heading className='toc' size='large' id='disabled' level='2' spacing>
+      <Heading className='toc' size='large' id='disabled' level='2'>
         minDate and maxDate props
       </Heading>
       <VerticalSpace />
@@ -148,7 +155,7 @@ const ComponentsDatepicker: React.FC = () => {
 
       <VerticalSpace size='2' />
 
-      <Heading className='toc' size='large' id='props' level='2' spacing>
+      <Heading className='toc' size='large' id='props' level='2'>
         Props Reference
       </Heading>
       <VerticalSpace />
