@@ -26,6 +26,6 @@ export function mergeRefs<T>(refs: PossibleRef<T>[]): React.RefCallback<T> {
  * @returns React.useCallback(mergeRefs(refs), refs)
  * @param refs
  */
-export function useMergeRefs<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {
+function _useMergeRefs<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {
   return React.useCallback(mergeRefs(refs), refs)
 }
