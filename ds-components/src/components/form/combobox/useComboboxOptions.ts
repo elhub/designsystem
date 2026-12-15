@@ -38,8 +38,8 @@ const useComboboxOptions = (props: ComboboxProps) => {
   )
   const optionEntries = useMemo<OptionEntry[]>(
     () =>
-      optionList.map((option) => ({
-        key: getOptionEntryKey(option),
+      optionList.map((option, index) => ({
+        key: getOptionEntryKey(option, index),
         option,
         isCustom: false
       })),
@@ -47,29 +47,33 @@ const useComboboxOptions = (props: ComboboxProps) => {
   )
   const customEntries = useMemo<OptionEntry[]>(
     () =>
-      customOptions.map((option) => ({
-        key: getOptionEntryKey(option),
+      customOptions.map((option, index) => ({
+        key: getOptionEntryKey(option, index, 'custom'),
         option,
         isCustom: true
       })),
     [customOptions]
   )
   const allEntries = useMemo(() => [...customEntries, ...optionEntries], [customEntries, optionEntries])
-  const findEntry = useCallback(
-    (option: ComboboxOption, entries: OptionEntry[]) =>
-      entries.find((entry) => isSameOption(entry.option, option)),
-    []
-  )
+  const findEntry = useCallback((option: ComboboxOption, entries: OptionEntry[], occurrence = 0) => {
+    let matchCount = 0
+    return entries.find((entry) => {
+      if (!isSameOption(entry.option, option)) {
+        return false
+      }
+      return matchCount++ === occurrence
+    })
+  }, [])
   const selectedEntries = useMemo(
     () =>
-      selectedOptions.map((option) => {
+      selectedOptions.map((option, index) => {
         const existingEntry = findEntry(option, allEntries)
         if (existingEntry) {
           return existingEntry
         }
 
         return {
-          key: getOptionEntryKey(option),
+          key: getOptionEntryKey(option, index, 'selected'),
           option,
           isCustom:
             customOptions.some((candidate) => isSameOption(candidate, option)) ||
@@ -111,25 +115,44 @@ const useComboboxOptions = (props: ComboboxProps) => {
       !filteredOptionList?.some(hasMatchingText)
     )
   }, [allEntries, filteredOptionList, searchTerm])
-  const matchedEntries = useMemo(
+  const externallyMatchedEntries = useMemo(() => {
+    if (filteredOptionList === undefined) {
+      return undefined
+    }
+
+    const entriesByIdentity = new Map<string, OptionEntry[]>()
+    allEntries.forEach((entry) => {
+      const identity = getOptionEntryKey(entry.option)
+      const matchingEntries = entriesByIdentity.get(identity)
+      if (matchingEntries) {
+        matchingEntries.push(entry)
+      } else {
+        entriesByIdentity.set(identity, [entry])
+      }
+    })
+
+    const matchedOccurrences = new Map<string, number>()
+    return filteredOptionList.map((option, index) => {
+      const identity = getOptionEntryKey(option)
+      const occurrence = matchedOccurrences.get(identity) ?? 0
+      matchedOccurrences.set(identity, occurrence + 1)
+      return (
+        entriesByIdentity.get(identity)?.[occurrence] ?? {
+          key: getOptionEntryKey(option, index, 'filtered'),
+          option,
+          isCustom: false
+        }
+      )
+    })
+  }, [allEntries, filteredOptionList])
+  const locallyMatchedEntries = useMemo(
     () =>
-      filteredOptionList !== undefined
-        ? filteredOptionList.map((option) => {
-            const existingEntry = findEntry(option, allEntries)
-            return (
-              existingEntry ?? {
-                key: getOptionEntryKey(option),
-                option,
-                isCustom: false
-              }
-            )
-          })
-        : allEntries.filter(
-            ({ option }) =>
-              isPartOfText(searchTerm, option.label) || isPartOfText(searchTerm, option.description)
-          ),
-    [allEntries, filteredOptionList, findEntry, searchTerm]
+      allEntries.filter(
+        ({ option }) => isPartOfText(searchTerm, option.label) || isPartOfText(searchTerm, option.description)
+      ),
+    [allEntries, searchTerm]
   )
+  const matchedEntries = externallyMatchedEntries ?? locallyMatchedEntries
   const newOptionEntry = useMemo<OptionEntry | undefined>(() => {
     if (!allowNewValues || !isValueNew || isLimitReached) {
       return undefined
@@ -137,7 +160,7 @@ const useComboboxOptions = (props: ComboboxProps) => {
 
     const option = { label: searchTerm, value: searchTerm }
     return {
-      key: getOptionEntryKey(option),
+      key: getOptionEntryKey(option, 0, 'new'),
       option,
       isCustom: true
     }

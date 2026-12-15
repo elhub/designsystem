@@ -197,6 +197,9 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>((props, forwardedRe
           }
         }}
         onClick={(event) => {
+          if (!wrapperRef.current?.contains(event.target as Node)) {
+            return
+          }
           if (!(event.target as HTMLElement).closest('button')) {
             handleOpenChange(true)
             inputRef.current?.focus()

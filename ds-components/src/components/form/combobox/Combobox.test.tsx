@@ -8,6 +8,10 @@ const options = [
   { label: 'Organization One', value: 'organization-1' },
   { label: 'Organization Two', value: 'organization-2' }
 ]
+const duplicateOptions = [
+  { label: 'Duplicate organization', value: 'duplicate' },
+  { label: 'Duplicate organization', value: 'duplicate' }
+]
 
 describe('Combobox', () => {
   it('generates unique ids for standalone Comboboxes', () => {
@@ -44,6 +48,75 @@ describe('Combobox', () => {
     fireEvent.mouseDown(input)
     expect(input.value).toBe('Organization One')
     expect(screen.getAllByRole('option')).toHaveLength(2)
+    expect(
+      screen.getByRole('option', { name: 'Organization One' }).querySelector('.eds-combobox__list-item-text')
+    ).not.toBeNull()
+  })
+
+  it('points aria-activedescendant to the highlighted option', () => {
+    render(
+      <FormItem>
+        <Combobox aria-label='Select organization' options={options} selectedOptions={[options[0]]} />
+      </FormItem>
+    )
+
+    const input = screen.getByRole('combobox', { name: 'Select organization' })
+    fireEvent.focus(input)
+    const highlightedOption = screen.getByRole('option', { name: 'Organization One' })
+
+    expect(input.getAttribute('aria-activedescendant')).toBe(highlightedOption.id)
+  })
+
+  it('applies small-size styling to the portaled popup', () => {
+    render(
+      <FormItem>
+        <Combobox aria-label='Select organization' options={options} size='small' />
+      </FormItem>
+    )
+
+    fireEvent.focus(screen.getByRole('combobox', { name: 'Select organization' }))
+
+    expect(screen.getByRole('listbox').closest('.eds-combobox__popup--small')).not.toBeNull()
+  })
+
+  it('highlights the correct occurrence when options have duplicate identities', () => {
+    render(
+      <FormItem>
+        <Combobox aria-label='Select organization' options={duplicateOptions} />
+      </FormItem>
+    )
+
+    const input = screen.getByRole('combobox', { name: 'Select organization' })
+    fireEvent.focus(input)
+    fireEvent.keyDown(input, { key: 'ArrowDown' })
+    fireEvent.keyDown(input, { key: 'ArrowDown' })
+
+    const [firstOption, secondOption] = screen.getAllByRole('option')
+    expect(secondOption.classList.contains('eds-combobox__list-item--focus')).toBe(true)
+    expect(input.getAttribute('aria-activedescendant')).toBe(secondOption.id)
+    expect(firstOption.classList.contains('eds-combobox__list-item--focus')).toBe(false)
+  })
+
+  it('preserves duplicate occurrences in externally filtered options', () => {
+    render(
+      <FormItem>
+        <Combobox
+          aria-label='Select organization'
+          options={duplicateOptions}
+          filteredOptions={duplicateOptions}
+        />
+      </FormItem>
+    )
+
+    const input = screen.getByRole('combobox', { name: 'Select organization' })
+    fireEvent.focus(input)
+    fireEvent.keyDown(input, { key: 'ArrowDown' })
+    fireEvent.keyDown(input, { key: 'ArrowDown' })
+
+    const [firstOption, secondOption] = screen.getAllByRole('option')
+    expect(secondOption.classList.contains('eds-combobox__list-item--focus')).toBe(true)
+    expect(input.getAttribute('aria-activedescendant')).toBe(secondOption.id)
+    expect(firstOption.classList.contains('eds-combobox__list-item--focus')).toBe(false)
   })
 
   it('keeps the selected label and shows all options when opened with the trigger', () => {
@@ -235,7 +308,7 @@ describe('Combobox', () => {
     await waitFor(() => expect(input.getAttribute('aria-expanded')).toBe('false'))
   })
 
-  it('updates the selected value when an option is chosen', () => {
+  it('updates the selected value and closes the list after mouse selection', async () => {
     const Example = () => {
       const [selectedOptions, setSelectedOptions] = useState([options[0]])
 
@@ -263,6 +336,7 @@ describe('Combobox', () => {
     fireEvent.click(screen.getByRole('option', { name: 'Organization Two' }))
 
     expect(input.value).toBe('Organization Two')
+    await waitFor(() => expect(input.getAttribute('aria-expanded')).toBe('false'))
   })
 
   it('filters while typing and restores the selected label after an unmatched search blurs', async () => {
@@ -489,6 +563,7 @@ describe('Combobox', () => {
     fireEvent.click(screen.getByRole('option', { name: 'Remote organization' }))
 
     expect(onToggleSelected).toHaveBeenCalledWith('remote-organization', true, false)
+    fireEvent.focus(combobox)
     expect(screen.getByRole('option', { name: 'Remote organization' }).getAttribute('aria-selected')).toBe(
       'true'
     )
@@ -539,6 +614,10 @@ describe('Combobox', () => {
     const input = screen.getByRole('combobox', { name: 'Select organization' })
     fireEvent.focus(input)
     expect(screen.getAllByRole('option').length).toBeLessThanOrEqual(10)
+
+    const list = screen.getByRole('listbox')
+    expect(list.parentElement?.classList.contains('eds-combobox__list-viewport--virtualized')).toBe(true)
+    expect(Number.parseFloat(list.style.height)).toBeGreaterThan(290)
 
     fireEvent.keyDown(input, { key: 'End' })
 

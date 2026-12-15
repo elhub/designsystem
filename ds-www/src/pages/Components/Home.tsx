@@ -553,8 +553,8 @@ const ComponentsHome: React.FC = () => {
           count={3}
           boundaryCount={1}
           siblingCount={1}
-          prevText={''}
-          nextText={''}
+          prevText={'Prev'}
+          nextText={'Next'}
         />
       )
     },

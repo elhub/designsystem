@@ -1,4 +1,5 @@
 import { Combobox as BaseUiCombobox } from '@base-ui/react/combobox'
+import cl from 'clsx'
 import React from 'react'
 import { Loader } from '../../loader'
 import { BodyText } from '../../typography'
@@ -45,7 +46,9 @@ const ComboboxPopup = ({
 }: ComboboxPopupProps) => (
   <BaseUiCombobox.Portal>
     <BaseUiCombobox.Positioner className='eds-combobox__positioner' sideOffset={4}>
-      <BaseUiCombobox.Popup className='eds-combobox__popup'>
+      <BaseUiCombobox.Popup
+        className={cl('eds-combobox__popup', size === 'small' && 'eds-combobox__popup--small')}
+      >
         {isLimitReached && (
           <div
             className='eds-combobox__list-item--max-selected'

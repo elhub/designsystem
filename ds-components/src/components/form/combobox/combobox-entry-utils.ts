@@ -6,8 +6,8 @@ export interface OptionEntry {
   isCustom: boolean
 }
 
-export const getOptionEntryKey = (option: ComboboxOption) =>
-  `option-${JSON.stringify([option.label, option.value])}`
+export const getOptionEntryKey = (option: ComboboxOption, occurrence = 0, source = 'option') =>
+  `${source}-${JSON.stringify([option.label, option.value])}-${occurrence}`
 
 export const normalizeText = (value: string) => value.toLocaleLowerCase().trim()
 

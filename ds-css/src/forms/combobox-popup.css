@@ -15,12 +15,15 @@
     color: var(--eds-combobox-list-text);
 }
 
-.eds-combobox__list--virtualized {
-    position: relative;
+.eds-combobox__list-viewport--virtualized {
     flex: 1 1 auto;
     min-height: 0;
     max-height: 290px;
     overflow-y: auto;
+}
+
+.eds-combobox__list--virtualized {
+    position: relative;
     padding: 0;
 }
 

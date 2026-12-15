@@ -316,10 +316,15 @@
 }
 
 .eds-form-item--small .eds-combobox__list-item,
+.eds-combobox__popup--small .eds-combobox__list-item,
 .eds-form-item--small .eds-combobox__list-item--loading,
+.eds-combobox__popup--small .eds-combobox__list-item--loading,
 .eds-form-item--small .eds-combobox__list-item--no-options,
+.eds-combobox__popup--small .eds-combobox__list-item--no-options,
 .eds-form-item--small .eds-combobox__list-item--new-option,
-.eds-form-item--small .eds-combobox__list-item--max-selected {
+.eds-combobox__popup--small .eds-combobox__list-item--new-option,
+.eds-form-item--small .eds-combobox__list-item--max-selected,
+.eds-combobox__popup--small .eds-combobox__list-item--max-selected {
     padding: calc(var(--eds-size-3) / 2) var(--eds-size-2);
 }
 
@@ -371,7 +376,8 @@
 }
 
 /* The label of a small combobox is already small, so the description uses the next smaller body text size. */
-.eds-form-item--small .eds-combobox__list-item-description {
+.eds-form-item--small .eds-combobox__list-item-description,
+.eds-combobox__popup--small .eds-combobox__list-item-description {
     font-size: var(--eds-font-body-size-small-mobile);
     line-height: var(--eds-font-body-line-height-small-mobile);
 }
