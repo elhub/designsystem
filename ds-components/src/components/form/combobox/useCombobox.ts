@@ -16,6 +16,7 @@ const useCombobox = (props: ComboboxProps, size: ComboboxProps['size']) => {
     isValueNew,
     matchedEntries,
     newOptionEntry,
+    preserveSearchTermForCompletion,
     remainingSelectedCount,
     searchTerm,
     selectedEntries,
@@ -43,12 +44,18 @@ const useCombobox = (props: ComboboxProps, size: ComboboxProps['size']) => {
   const inputRef = useRef<HTMLInputElement>(null)
   const wrapperRef = useRef<HTMLDivElement>(null)
   const [activeIndex, setActiveIndex] = useState(-1)
+  const selectedIndex =
+    !isMultiSelect && selectedEntries[0]
+      ? displayedEntries.findIndex((entry) => isSameOption(entry.option, selectedEntries[0].option))
+      : -1
   const previousSearchTerm = useRef(searchTerm)
   const pendingAutocomplete = useRef<{ inputValue: string; completedValue: string } | null>(null)
   const { handleScroll, listEnd, listRef, listStart, optionOffsets } = useComboboxVirtualization(
     displayedEntries,
     size,
-    activeIndex
+    activeIndex,
+    isOpen,
+    selectedIndex
   )
 
   const setInputValue = useCallback(
@@ -78,6 +85,10 @@ const useCombobox = (props: ComboboxProps, size: ComboboxProps['size']) => {
   }, [disabled])
 
   useLayoutEffect(() => {
+    setActiveIndex(-1)
+  }, [displayedEntries])
+
+  useLayoutEffect(() => {
     const previousValue = previousSearchTerm.current
     previousSearchTerm.current = searchTerm
 
@@ -100,9 +111,18 @@ const useCombobox = (props: ComboboxProps, size: ComboboxProps['size']) => {
     if (value === undefined) {
       setInternalInputValue(completedValue)
     } else {
+      preserveSearchTermForCompletion(searchTerm, completedValue)
       onChange?.(null, completedValue)
     }
-  }, [matchedEntries, onChange, searchTerm, setInternalInputValue, shouldAutocomplete, value])
+  }, [
+    matchedEntries,
+    onChange,
+    preserveSearchTermForCompletion,
+    searchTerm,
+    setInternalInputValue,
+    shouldAutocomplete,
+    value
+  ])
 
   useLayoutEffect(() => {
     const pending = pendingAutocomplete.current
@@ -125,6 +145,7 @@ const useCombobox = (props: ComboboxProps, size: ComboboxProps['size']) => {
       }
       onChange?.(null, '')
       setInputValue('')
+      inputRef.current?.focus()
     },
     [onChange, onClear, setInputValue]
   )
@@ -291,11 +312,24 @@ const useCombobox = (props: ComboboxProps, size: ComboboxProps['size']) => {
       let entry: OptionEntry | undefined
       if (activeIndex >= 0) {
         entry = displayedEntries[activeIndex]
-      } else if (allowNewValues && isValueNew) {
-        entry = newOptionEntry
-      } else if (shouldAutocomplete) {
+      } else if (isOpen && searchTerm.trim() !== '') {
         const [firstMatch] = matchedEntries
-        entry = firstMatch
+        const firstMatchLabel = firstMatch?.option.label
+        const completedValue =
+          firstMatchLabel &&
+          isPartOfText(searchTerm, firstMatchLabel) &&
+          firstMatchLabel.length > searchTerm.length
+            ? `${searchTerm}${firstMatchLabel.substring(searchTerm.length)}`
+            : undefined
+        const inlineCompletion = shouldAutocomplete && completedValue === inputValue ? firstMatch : undefined
+
+        if (inlineCompletion) {
+          entry = inlineCompletion
+        } else if (allowNewValues && isValueNew) {
+          entry = newOptionEntry
+        } else if (shouldAutocomplete) {
+          entry = firstMatch
+        }
       }
 
       if (entry) {

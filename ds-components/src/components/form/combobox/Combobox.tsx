@@ -53,6 +53,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>((props, forwardedRe
   const id = inputId || formItem.id || generatedId
   const size = requestedSize ?? formItem.size
   const formInputProps = { ...formItem.inputProps, ...passedInputProps }
+  const resolvedForm = formInputProps.form ?? inputProps.form
   const hasError = Boolean(error) || Boolean(formItem.error?.hasError)
   const isDisabled = disabled || formInputProps.disabled
   const isRequired = required ?? formInputProps.required
@@ -121,7 +122,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>((props, forwardedRe
           : [...selectedEntries, entry]
       )
     } else {
-      handleSelectionChange(entry)
+      handleSelectionChange(isSelected ? null : entry)
     }
   }
 
@@ -139,6 +140,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>((props, forwardedRe
       }}
       id={id}
       name={undefined}
+      form={resolvedForm}
       placeholder={isMultiSelect && selectedOptions.length > 0 ? undefined : inputProps.placeholder}
       value={inputValue}
       disabled={isDisabled}
@@ -213,7 +215,10 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>((props, forwardedRe
             inputValue={inputValue}
             isMultiSelect={isMultiSelect}
             isOpen={isOpen}
-            onToggleList={() => handleOpenChange(!isOpen)}
+            onToggleList={() => {
+              inputRef.current?.focus()
+              handleOpenChange(!isOpen)
+            }}
             onClearInput={clearInput}
             onRemoveSelectedOption={removeSelectedOption}
             remainingSelectedCount={remainingSelectedCount}
@@ -255,7 +260,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>((props, forwardedRe
             type='hidden'
             name={resolvedName}
             value={entry.option.value}
-            form={formInputProps.form}
+            form={resolvedForm}
             disabled={isDisabled}
           />
         ))}

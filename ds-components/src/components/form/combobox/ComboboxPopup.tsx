@@ -17,7 +17,7 @@ interface ComboboxPopupProps {
   anchorRef: React.RefObject<HTMLDivElement | null>
   listClassName?: string
   listEnd: number
-  listRef: React.RefObject<HTMLDivElement | null>
+  listRef: React.Ref<HTMLDivElement>
   listStart: number
   maxSelected: ComboboxProps['maxSelected']
   noResultsLabel?: string

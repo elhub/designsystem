@@ -64,6 +64,25 @@ describe('Combobox', () => {
     expect(input.getAttribute('aria-expanded')).toBe('false')
   })
 
+  it('deselects an already-selected single option when clicked again', () => {
+    const onToggleSelected = vi.fn()
+    render(
+      <FormItem>
+        <Combobox aria-label='Select organization' options={options} onToggleSelected={onToggleSelected} />
+      </FormItem>
+    )
+
+    const input = screen.getByRole('combobox', { name: 'Select organization' }) as HTMLInputElement
+    fireEvent.focus(input)
+    fireEvent.click(screen.getByRole('option', { name: 'Organization One' }))
+    fireEvent.mouseDown(input)
+    fireEvent.click(screen.getByRole('option', { name: 'Organization One' }))
+
+    expect(onToggleSelected).toHaveBeenNthCalledWith(1, 'organization-1', true, false)
+    expect(onToggleSelected).toHaveBeenNthCalledWith(2, 'organization-1', false, false)
+    expect(input.value).toBe('')
+  })
+
   it('does not keep the selected option highlighted when reopening the popup', () => {
     render(
       <FormItem>
@@ -160,6 +179,7 @@ describe('Combobox', () => {
     fireEvent.click(trigger)
 
     expect(input.value).toBe('Organization One')
+    expect(document.activeElement).toBe(input)
     expect(screen.getAllByRole('option')).toHaveLength(2)
   })
 
@@ -510,6 +530,29 @@ describe('Combobox', () => {
     expect(onToggleSelected).toHaveBeenCalledWith('New Organization', true, true)
   })
 
+  it('accepts an inline completion instead of creating its prefix as a custom value', () => {
+    const onToggleSelected = vi.fn()
+    render(
+      <FormItem>
+        <Combobox
+          aria-label='Add organization'
+          options={options}
+          allowNewValues
+          shouldAutocomplete
+          onToggleSelected={onToggleSelected}
+        />
+      </FormItem>
+    )
+
+    const input = screen.getByRole('combobox', { name: 'Add organization' }) as HTMLInputElement
+    fireEvent.change(input, { target: { value: 'Organi' } })
+    expect(input.value).toBe('Organization One')
+
+    fireEvent.keyDown(input, { key: 'Enter' })
+
+    expect(onToggleSelected).toHaveBeenCalledWith('organization-1', true, false)
+  })
+
   it('clears the input and invokes the existing clear callbacks', () => {
     const onClear = vi.fn()
     const onChange = vi.fn()
@@ -527,13 +570,35 @@ describe('Combobox', () => {
       </FormItem>
     )
 
-    fireEvent.click(screen.getByRole('button', { name: 'Clear search' }))
+    const clearButton = screen.getByRole('button', { name: 'Clear search' })
+    fireEvent.focus(clearButton)
+    fireEvent.click(clearButton)
 
-    expect((screen.getByRole('combobox', { name: 'Search organizations' }) as HTMLInputElement).value).toBe(
-      ''
-    )
+    const input = screen.getByRole('combobox', { name: 'Search organizations' }) as HTMLInputElement
+    expect(input.value).toBe('')
+    expect(document.activeElement).toBe(input)
     expect(onClear).toHaveBeenCalledOnce()
     expect(onChange).toHaveBeenCalledWith(null, '')
+  })
+
+  it('associates hidden selected values with an external form', () => {
+    render(
+      <>
+        <form id='organizations-form' />
+        <FormItem>
+          <Combobox
+            aria-label='Select organization'
+            options={options}
+            selectedOptions={[options[0]]}
+            name='organization'
+            form='organizations-form'
+          />
+        </FormItem>
+      </>
+    )
+
+    const form = document.getElementById('organizations-form') as HTMLFormElement
+    expect(new FormData(form).getAll('organization')).toEqual(['organization-1'])
   })
 
   it('uses externally filtered options and shows the loading state', () => {
@@ -590,6 +655,28 @@ describe('Combobox', () => {
     )
   })
 
+  it('resets the active option when externally filtered results change', () => {
+    const { rerender } = render(
+      <FormItem>
+        <Combobox aria-label='Select organization' options={options} filteredOptions={options} />
+      </FormItem>
+    )
+
+    const input = screen.getByRole('combobox', { name: 'Select organization' })
+    fireEvent.focus(input)
+    const highlightedOption = screen.getByRole('option', { name: 'Organization Two' })
+    fireEvent.mouseMove(highlightedOption)
+    expect(input.getAttribute('aria-activedescendant')).toBe(highlightedOption.id)
+
+    rerender(
+      <FormItem>
+        <Combobox aria-label='Select organization' options={options} filteredOptions={[options[0]]} />
+      </FormItem>
+    )
+
+    expect(input.getAttribute('aria-activedescendant')).toBeNull()
+  })
+
   it('filters by description, associates it with the option, and does not autocomplete it', () => {
     const describedOptions = [
       { label: 'Organization One', value: 'organization-1', description: 'Head office' },
@@ -629,9 +716,55 @@ describe('Combobox', () => {
     expect(input.selectionEnd).toBe('Organization One'.length)
   })
 
+  it('does not select the first autocomplete result for an empty query', () => {
+    const onToggleSelected = vi.fn()
+    render(
+      <FormItem>
+        <Combobox
+          aria-label='Select organization'
+          options={options}
+          shouldAutocomplete
+          onToggleSelected={onToggleSelected}
+        />
+      </FormItem>
+    )
+
+    const input = screen.getByRole('combobox', { name: 'Select organization' })
+    fireEvent.focus(input)
+    fireEvent.keyDown(input, { key: 'Enter' })
+
+    expect(onToggleSelected).not.toHaveBeenCalled()
+  })
+
+  it('does not select an autocomplete result when the popup is closed', () => {
+    const onToggleSelected = vi.fn()
+    render(
+      <FormItem>
+        <Combobox
+          aria-label='Select organization'
+          options={options}
+          shouldAutocomplete
+          onToggleSelected={onToggleSelected}
+          toggleListButtonLabel='Toggle organizations'
+        />
+      </FormItem>
+    )
+
+    const input = screen.getByRole('combobox', { name: 'Select organization' }) as HTMLInputElement
+    fireEvent.change(input, { target: { value: 'Organi' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle organizations' }))
+    expect(input.getAttribute('aria-expanded')).toBe('false')
+
+    fireEvent.keyDown(input, { key: 'Enter' })
+
+    expect(onToggleSelected).not.toHaveBeenCalled()
+  })
+
   it('autocompletes a controlled input through onChange', () => {
+    let updateValue = (_value: string) => {}
     const Example = () => {
       const [value, setValue] = useState('')
+      updateValue = setValue
 
       return (
         <FormItem>
@@ -653,6 +786,12 @@ describe('Combobox', () => {
     expect(input.value).toBe('Organization One')
     expect(input.selectionStart).toBe('Organi'.length)
     expect(input.selectionEnd).toBe('Organization One'.length)
+    expect(screen.getAllByRole('option')).toHaveLength(2)
+
+    act(() => updateValue(options[1].label))
+
+    expect(input.value).toBe('Organization Two')
+    expect(screen.getAllByRole('option')).toHaveLength(1)
   })
 
   it('preserves native caret keys unless navigating the open option list', () => {
@@ -762,5 +901,57 @@ describe('Combobox', () => {
     fireEvent.keyDown(input, { key: 'Enter' })
     expect(onToggleSelected).toHaveBeenCalledWith('Organization 999', true, false)
     expect(onToggleSelected).toHaveBeenCalledOnce()
+  })
+
+  it('restores the virtual scroll position when reopening the popup', () => {
+    const manyOptions = Array.from({ length: 100 }, (_, index) => ({
+      label: `Organization ${index}`,
+      value: `organization-${index}`
+    }))
+    render(
+      <FormItem>
+        <Combobox
+          aria-label='Select organization'
+          options={manyOptions}
+          toggleListButtonLabel='Toggle organizations'
+        />
+      </FormItem>
+    )
+
+    const input = screen.getByRole('combobox', { name: 'Select organization' })
+    fireEvent.focus(input)
+    const list = screen.getByRole('listbox') as HTMLDivElement
+    list.scrollTop = 1000
+    fireEvent.scroll(list)
+    expect(list.scrollTop).toBe(1000)
+
+    const toggleButton = screen.getByRole('button', { name: 'Toggle organizations' })
+    fireEvent.click(toggleButton)
+    expect(input.getAttribute('aria-expanded')).toBe('false')
+    fireEvent.click(toggleButton)
+
+    const reopenedList = screen.getByRole('listbox') as HTMLDivElement
+    expect(reopenedList).not.toBe(list)
+    expect(reopenedList.scrollTop).toBe(1000)
+  })
+
+  it('scrolls a selected single option into view when opening the popup', () => {
+    const manyOptions = Array.from({ length: 100 }, (_, index) => ({
+      label: `Organization ${index}`,
+      value: `organization-${index}`
+    }))
+    const [selectedOption] = manyOptions.slice(80, 81)
+    render(
+      <FormItem>
+        <Combobox aria-label='Select organization' options={manyOptions} selectedOptions={[selectedOption]} />
+      </FormItem>
+    )
+
+    fireEvent.focus(screen.getByRole('combobox', { name: 'Select organization' }))
+
+    const list = screen.getByRole('listbox') as HTMLDivElement
+    expect(list.scrollTop).toBeGreaterThan(0)
+    const selectedItem = screen.getByRole('option', { name: selectedOption.label })
+    expect(selectedItem.getAttribute('aria-selected')).toBe('true')
   })
 })

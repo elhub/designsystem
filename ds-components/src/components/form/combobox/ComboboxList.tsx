@@ -1,5 +1,5 @@
 import cl from 'clsx'
-import React from 'react'
+import React, { useMemo } from 'react'
 import { IconValidationCheck } from '@elhub/ds-icons'
 import { BodyText } from '../../typography'
 import { isSameOption, type OptionEntry } from './combobox-entry-utils'
@@ -12,7 +12,7 @@ interface ComboboxListProps {
   isLimitReached: boolean
   listClassName?: string
   listEnd: number
-  listRef: React.RefObject<HTMLDivElement | null>
+  listRef: React.Ref<HTMLDivElement>
   listStart: number
   onScroll: (event: React.UIEvent<HTMLDivElement>) => void
   optionOffsets: number[]
@@ -39,7 +39,26 @@ const ComboboxList = ({
   onSelect,
   size
 }: ComboboxListProps) => {
-  const keyOccurrences = new Map<string, number>()
+  const entriesWithKeys = useMemo(() => {
+    const keyOccurrences = new Map<string, number>()
+    return entries.map((entry, index) => {
+      const occurrence = keyOccurrences.get(entry.key) ?? 0
+      keyOccurrences.set(entry.key, occurrence + 1)
+      return { entry, index, renderKey: `${entry.key}-${occurrence}` }
+    })
+  }, [entries])
+  const visibleEntries = useMemo(() => {
+    const visible = entriesWithKeys.slice(listStart, listEnd)
+    if (
+      activeIndex >= 0 &&
+      activeIndex < entriesWithKeys.length &&
+      (activeIndex < listStart || activeIndex >= listEnd)
+    ) {
+      visible.push(entriesWithKeys[activeIndex])
+      visible.sort((first, second) => first.index - second.index)
+    }
+    return visible
+  }, [activeIndex, entriesWithKeys, listEnd, listStart])
 
   return (
     <div
@@ -51,13 +70,7 @@ const ComboboxList = ({
       onScroll={onScroll}
     >
       <div className='eds-combobox__list-spacer' style={{ height: optionOffsets[entries.length] }}>
-        {entries.map((entry, index) => {
-          const occurrence = keyOccurrences.get(entry.key) ?? 0
-          keyOccurrences.set(entry.key, occurrence + 1)
-
-          if ((index < listStart || index >= listEnd) && index !== activeIndex) {
-            return null
-          }
+        {visibleEntries.map(({ entry, index, renderKey }) => {
           const isSelected = selectedEntries.some((selected) => isSameOption(selected.option, entry.option))
           const isDisabledOption = isLimitReached && !isSelected
           const hasDescription = Boolean(entry.option.description)
@@ -67,7 +80,7 @@ const ComboboxList = ({
           const itemTop = optionOffsets[index]
           return (
             <div
-              key={`${entry.key}-${occurrence}`}
+              key={renderKey}
               id={optionId}
               role='option'
               aria-selected={isSelected}

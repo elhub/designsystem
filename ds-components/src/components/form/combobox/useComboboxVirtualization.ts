@@ -1,4 +1,4 @@
-import { type UIEvent, useEffect, useMemo, useRef, useState } from 'react'
+import { type UIEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { type OptionEntry } from './combobox-entry-utils'
 
 const LIST_HEIGHT = 290
@@ -23,9 +23,13 @@ const findFirstOffsetIndex = (offsets: number[], isAfter: (offset: number) => bo
 const useComboboxVirtualization = (
   entries: OptionEntry[],
   size: 'small' | 'medium' | 'large' | undefined,
-  activeIndex: number
+  activeIndex: number,
+  isOpen: boolean,
+  selectedIndex: number
 ) => {
-  const listRef = useRef<HTMLDivElement>(null)
+  const [listElement, setListElement] = useState<HTMLDivElement | null>(null)
+  const listRef = useCallback((element: HTMLDivElement | null) => setListElement(element), [])
+  const wasOpen = useRef(false)
   const [scrollTop, setScrollTop] = useState(0)
   const sizeKey = size === 'small' || size === 'large' ? size : 'medium'
   const optionOffsets = useMemo(() => {
@@ -45,11 +49,45 @@ const useComboboxVirtualization = (
     findFirstOffsetIndex(optionOffsets, (offset) => offset >= scrollTop + LIST_HEIGHT) + OVERSCAN
   )
 
-  useEffect(() => {
-    if (activeIndex < 0 || activeIndex >= entries.length || !listRef.current) {
+  useLayoutEffect(() => {
+    if (!isOpen) {
+      wasOpen.current = false
       return
     }
-    const element = listRef.current
+
+    const element = listElement
+    if (!element) {
+      return
+    }
+
+    const viewportHeight = element.clientHeight || LIST_HEIGHT
+    const maxScrollTop = Math.max(0, optionOffsets[entries.length] - viewportHeight)
+    let nextScrollTop = Math.min(scrollTop, maxScrollTop)
+    if (!wasOpen.current && selectedIndex >= 0 && selectedIndex < entries.length) {
+      const selectedTop = optionOffsets[selectedIndex]
+      const selectedBottom = optionOffsets[selectedIndex + 1]
+      if (selectedTop < nextScrollTop) {
+        nextScrollTop = selectedTop
+      } else if (selectedBottom > nextScrollTop + viewportHeight) {
+        nextScrollTop = selectedBottom - viewportHeight
+      }
+    }
+    wasOpen.current = true
+
+    nextScrollTop = Math.max(0, Math.min(nextScrollTop, maxScrollTop))
+    if (element.scrollTop !== nextScrollTop) {
+      element.scrollTop = nextScrollTop
+    }
+    if (scrollTop !== nextScrollTop) {
+      setScrollTop(nextScrollTop)
+    }
+  }, [entries.length, isOpen, listElement, optionOffsets, scrollTop, selectedIndex])
+
+  useEffect(() => {
+    if (activeIndex < 0 || activeIndex >= entries.length || !listElement) {
+      return
+    }
+    const element = listElement
     const itemTop = optionOffsets[activeIndex]
     const itemBottom = optionOffsets[activeIndex + 1]
     if (itemTop < element.scrollTop) {
@@ -60,7 +98,7 @@ const useComboboxVirtualization = (
       element.scrollTop = nextScrollTop
       setScrollTop(nextScrollTop)
     }
-  }, [activeIndex, entries.length, optionOffsets])
+  }, [activeIndex, entries.length, listElement, optionOffsets])
 
   const handleScroll = (event: UIEvent<HTMLDivElement>) => {
     setScrollTop(event.currentTarget.scrollTop)

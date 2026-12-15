@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { mapToComboboxOptionArray } from './combobox-utils'
 import { type ComboboxOption, type ComboboxProps } from './types'
 import {
@@ -96,12 +96,55 @@ const useComboboxOptions = (props: ComboboxProps) => {
   const [searchTerm, setSearchTerm] = useState(
     !isMultiSelect && initialInputValue === selectedOption?.label ? '' : initialInputValue
   )
+  const pendingAutocompleteValue = useRef<{
+    completedValue: string
+    previousValue: string | undefined
+    searchTerm: string
+  } | null>(null)
+  const preserveSearchTermForCompletion = useCallback(
+    (query: string, completedValue: string) => {
+      pendingAutocompleteValue.current = {
+        completedValue,
+        previousValue: value,
+        searchTerm: query
+      }
+    },
+    [value]
+  )
 
   useEffect(() => {
     if (value !== undefined) {
-      setSearchTerm(!isMultiSelect && value === selectedOption?.label ? '' : value)
+      const pendingCompletion = pendingAutocompleteValue.current
+      if (
+        pendingCompletion &&
+        [
+          pendingCompletion.completedValue,
+          pendingCompletion.previousValue,
+          pendingCompletion.searchTerm
+        ].includes(value)
+      ) {
+        setSearchTerm(pendingCompletion.searchTerm)
+        if (pendingCompletion.completedValue === value) {
+          pendingAutocompleteValue.current = null
+        }
+      } else {
+        pendingAutocompleteValue.current = null
+        setSearchTerm(!isMultiSelect && value === selectedOption?.label ? '' : value)
+      }
     }
   }, [isMultiSelect, selectedOption?.label, value])
+
+  useEffect(() => {
+    const pendingCompletion = pendingAutocompleteValue.current
+    if (
+      pendingCompletion &&
+      searchTerm !== pendingCompletion.searchTerm &&
+      value !== pendingCompletion.completedValue &&
+      value !== pendingCompletion.previousValue
+    ) {
+      pendingAutocompleteValue.current = null
+    }
+  }, [searchTerm, value])
 
   useEffect(() => {
     if (!isMultiSelect && selectedOption && value === undefined) {
@@ -185,6 +228,7 @@ const useComboboxOptions = (props: ComboboxProps) => {
     isValueNew,
     matchedEntries,
     newOptionEntry,
+    preserveSearchTermForCompletion,
     remainingSelectedCount,
     searchTerm,
     selectedEntries,
