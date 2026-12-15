@@ -25,13 +25,15 @@ const eds = {
           100: { value: 'rgba(127, 84, 187, 1)' }, // #7F54BB
           80: { value: 'rgba(159, 127, 204, 1)' }, // #9F7FCC
           60: { value: 'rgba(190, 169, 220, 1)' }, // #BEA9DC
-          40: { value: 'rgba(213, 200, 230, 1)' } // #D5C8E6
+          40: { value: 'rgba(213, 200, 230, 1)' }, // #D5C8E6
+          300: { value: 'rgba(128, 98, 127, 1)' } // #80627F Strømstøtte
         },
         green: {
           100: { value: 'rgba(82, 143, 30, 1)' }, // #00604A
           80: { value: 'rgba(115, 163, 73, 1)' }, // #408877
           60: { value: 'rgba(147, 184, 116, 1)' }, // #7FAFa$
-          40: { value: 'rgba(180, 204, 159, 1)' } // #B7D5CD
+          40: { value: 'rgba(180, 204, 159, 1)' }, // #B7D5CD
+          300: { value: 'rgba(96, 125, 139, 1)' } // #607D8B Norgespris
         },
         darkGreen: {
           100: { value: 'rgba(0, 96, 74, 1)' }, // #00604A
@@ -51,6 +53,7 @@ const eds = {
         },
         lightBlue: { value: 'rgba(91, 152, 202, 1)' }, // #5B98CA
         brown: { value: 'rgba(121, 25, 21, 1)' }, // #791915
+        'brown-50': { value: 'rgba(184, 121, 85, 1)' }, // #B87955 Spotpris
         orange: { value: 'rgba(222, 109, 2, 1)' }, // #DE6D02
         pink: { value: 'rgba(193, 48, 120, 1)' } // #C13078
       },
