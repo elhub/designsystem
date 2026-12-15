@@ -246,7 +246,7 @@ const ComponentsHome: React.FC = () => {
     {
       navigate: '/components/combobox',
       label: 'Combobox',
-      description: 'The next Select multiple',
+      description: 'Search and select one or multiple options',
       el: (
         <FormItem>
           <FormItemLabel>Ingredients</FormItemLabel>

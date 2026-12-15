@@ -1,10 +1,5 @@
 import { Combobox, type ComboboxOption, FormItem, FormItemLabel } from '@elhub/ds-components'
 import { useState } from 'react'
-import styled from 'styled-components'
-
-const StyledCombobox = styled(Combobox)`
-  max-width: 400px;
-`
 
 const options: ComboboxOption[] = [
   { label: 'Bicycle', value: 'bicycle' },
@@ -23,7 +18,7 @@ export const ComboboxDisabledExample = () => {
   return (
     <FormItem>
       <FormItemLabel>Disabled</FormItemLabel>
-      <StyledCombobox
+      <Combobox
         disabled
         options={options}
         noResultsLabel='No results'
