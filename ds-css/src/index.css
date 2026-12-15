@@ -16,6 +16,7 @@
 
 /* form elements second */
 @import url("forms/combobox.css");
+@import url("forms/combobox-popup.css");
 @import url("forms/counter.css");
 @import url("forms/select.css");
 @import url("forms/form.css");

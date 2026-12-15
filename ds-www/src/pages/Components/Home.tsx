@@ -73,7 +73,7 @@ const ComponentsHome: React.FC = () => {
   const [comment, setComment] = useState<string>('')
   const [openState, setOpenState] = useState<boolean>(false)
   const [pageState, setPageState] = useState<number>(1)
-  const [toggleValue, setToggleValue] = useState<string>('ulest')
+  const [toggleValue, setToggleValue] = useState<string>('soups')
   const containerRef = useRef(null)
   const buttonRef = useRef(null)
 
@@ -223,9 +223,9 @@ const ComponentsHome: React.FC = () => {
       label: 'Checkbox group',
       description: 'Fielset element that groups checkbox components into a common section.',
       el: (
-        <FormItem>
+        <FormItem size='small'>
           <FormItemLabel>Shopping list</FormItemLabel>
-          <CheckboxGroup size='small'>
+          <CheckboxGroup>
             <Checkbox value='Eggs'>Eggs</Checkbox>
             <Checkbox value='Milk'>Milk</Checkbox>
             <Checkbox value='Coffee'>Coffee</Checkbox>
@@ -246,7 +246,7 @@ const ComponentsHome: React.FC = () => {
     {
       navigate: '/components/combobox',
       label: 'Combobox',
-      description: 'The next Select multiple',
+      description: 'Search and select one or multiple options',
       el: (
         <FormItem>
           <FormItemLabel>Ingredients</FormItemLabel>
@@ -506,24 +506,21 @@ const ComponentsHome: React.FC = () => {
               }}
             >
               <Modal.Content>
-                <Modal.Content.Body>
-                  <BodyText>This recipe needs:</BodyText>
-                  <ul>
-                    <li>Flour</li>
-                    <li>Eggs</li>
-                    <li>Sugar</li>
-                  </ul>
-                </Modal.Content.Body>
-                <Modal.Content.Footer style={{ textAlign: 'end' }}>
+                <BodyText>This recipe needs:</BodyText>
+                <ul>
+                  <li>Flour</li>
+                  <li>Eggs</li>
+                  <li>Sugar</li>
+                </ul>
+                <Modal.Footer>
                   <Button
                     onClick={() => {
                       setOpenModal(!openModal)
                     }}
                   >
-                    {' '}
-                    OK{' '}
+                    OK
                   </Button>
-                </Modal.Content.Footer>
+                </Modal.Footer>
               </Modal.Content>
             </Modal>
           )}
@@ -535,7 +532,7 @@ const ComponentsHome: React.FC = () => {
       label: 'Navigation bar',
       description: 'Navigation element that groups links and other components for header and sidebar menus.',
       el: (
-        <NavBar underscore>
+        <NavBar>
           <NavBar.Link>Soups</NavBar.Link>
           <NavBar.Link>Starters</NavBar.Link>
           <NavBar.Link>Desserts</NavBar.Link>
@@ -549,7 +546,6 @@ const ComponentsHome: React.FC = () => {
         'Navigation buttons for browsing pages of elements where only a slice them should be visible.',
       el: (
         <Pagination
-          size='small'
           page={pageState}
           onPageChange={(x: number) => {
             setPageState(x)
@@ -557,6 +553,8 @@ const ComponentsHome: React.FC = () => {
           count={3}
           boundaryCount={1}
           siblingCount={1}
+          prevText='Prev'
+          nextText='Next'
         />
       )
     },
@@ -700,7 +698,7 @@ const ComponentsHome: React.FC = () => {
       description:
         'Label based Tab-style menu for switching between different panel contents, showing one at a time.',
       el: (
-        <Tabs defaultValue='soups' size='small'>
+        <Tabs defaultValue='soups'>
           <Tabs.List>
             <Tabs.Tab value='soups' label='Soups' />
             <Tabs.Tab value='main courses' label='Main courses' />
@@ -765,7 +763,15 @@ const ComponentsHome: React.FC = () => {
       label: 'Toggle group',
       description: 'Styled toggle buttons group for picking a value among a list of options.',
       el: (
-        <ToggleGroup onChange={setToggleValue} value={toggleValue} size='small'>
+        <ToggleGroup
+          type='single'
+          onChange={(value) => {
+            if (typeof value === 'string') setToggleValue(value)
+          }}
+          defaultValue='soups'
+          value={toggleValue}
+          size='small'
+        >
           <ToggleGroup.Item value='soups'>Soups</ToggleGroup.Item>
           <ToggleGroup.Item value='maincourses'>Main courses</ToggleGroup.Item>
           <ToggleGroup.Item value='desserts'>Desserts</ToggleGroup.Item>
