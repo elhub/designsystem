@@ -1,5 +1,11 @@
 # @elhub/ds-css
 
+## 6.9.1
+
+### Patch Changes
+
+- 1186584: update dependency ds-tokens to latest version, exposing new colors
+
 ## 6.9.0
 
 ### Minor Changes

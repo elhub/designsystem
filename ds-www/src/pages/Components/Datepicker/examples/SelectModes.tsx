@@ -1,4 +1,4 @@
-import { BodyText, Datepicker, VerticalSpace } from '@elhub/ds-components'
+import { BodyText, Datepicker, VerticalSpace, FormItem } from '@elhub/ds-components'
 import { useState } from 'react'
 
 export const DatepickerSelectModesExample = () => {
@@ -8,25 +8,31 @@ export const DatepickerSelectModesExample = () => {
 
   return (
     <>
-      <div>
+      <FormItem>
         {/* Day Mode */}
         <Datepicker selected={selectedDayDate} onSelect={setSelectedDayDate} selectMode='day' />
         <BodyText>Selected date: {selectedDayDate?.toLocaleString()}</BodyText>
-        <VerticalSpace size='1' />
+      </FormItem>
 
-        {/* Month Mode */}
+      <VerticalSpace size='1' />
+
+      {/* Month Mode */}
+      <FormItem>
         <Datepicker selected={selectedMonthDate} onSelect={setSelectedMonthDate} selectMode='month' />
         <BodyText>
           Selected month: {selectedMonthDate?.toLocaleString('default', { month: 'long' })},{' '}
           {selectedMonthDate?.getFullYear()}
         </BodyText>
-        <VerticalSpace size='1' />
+      </FormItem>
 
-        {/* Year Mode */}
+      <VerticalSpace size='1' />
+
+      {/* Year Mode */}
+      <FormItem>
         <Datepicker selected={selectedYearDate} onSelect={setSelectedYearDate} selectMode='year' />
         <BodyText>Selected year: {selectedYearDate?.getFullYear()}</BodyText>
         <VerticalSpace size='1' />
-      </div>
+      </FormItem>
     </>
   )
 }

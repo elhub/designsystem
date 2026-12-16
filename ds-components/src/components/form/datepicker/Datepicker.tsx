@@ -1,4 +1,4 @@
-import React, { forwardRef, useState, useEffect, useCallback, useMemo } from 'react'
+import React, { forwardRef, useState, useEffect, useMemo } from 'react'
 import {
   default as ReactDatePicker,
   type DatePickerProps as ReactDatePickerProps,
@@ -159,17 +159,29 @@ const Datepicker = forwardRef<HTMLInputElement, DatepickerProps>((props, ref) =>
   }
 
   /**
+   * Handles date selection from the DatePicker.
+   * @param date - The newly selected date.
+   * @param event - The event that triggered the selection.
+   */
+  const handleDateChanged = (date: Date | null): void => {
+    const isNewValue = date?.getTime() !== selectedDate?.getTime()
+    setSelectedDate(date)
+    if (onChange && isNewValue) {
+      onChange(date)
+    }
+    setIsOpen(false)
+  }
+
+  /**
    * Navigates the date forward or backward based on the direction.
    * @param direction - The direction to navigate ('prev' or 'next').
    */
-  const navigateDate = useCallback(
-    (direction: 'prev' | 'next', event: React.MouseEvent<HTMLButtonElement>): void => {
-      if (!selectedDate || !selectMode) return
-      const newDate = generateNewDate(selectedDate, direction, selectMode)
-      handleDateSelected(newDate, event)
-    },
-    [selectedDate, selectMode]
-  )
+  const navigateDate = (direction: 'prev' | 'next', event: React.MouseEvent<HTMLButtonElement>): void => {
+    if (!selectedDate) return
+    const newDate = generateNewDate(selectedDate, direction, selectMode)
+    handleDateSelected(newDate, event)
+    handleDateChanged(newDate)
+  }
 
   const generateNewDate = (newDate: Date, direction: 'prev' | 'next', mode: DatepickerSelectMode): Date => {
     switch (mode) {
@@ -226,13 +238,12 @@ const Datepicker = forwardRef<HTMLInputElement, DatepickerProps>((props, ref) =>
           onSelect={handleDateSelected}
           onChange={(
             date: Date | Date[] | null,
-            event?: React.MouseEvent<HTMLElement, MouseEvent> | React.KeyboardEvent<HTMLElement>
+            _event?: React.MouseEvent<HTMLElement, MouseEvent> | React.KeyboardEvent<HTMLElement>
           ) => {
             const actualDate = Array.isArray(date) ? date[0] : date
-            if (isValid(date)) {
-              handleDateSelected(actualDate, event)
+            if (actualDate === null || isValid(actualDate)) {
+              handleDateChanged(actualDate)
             }
-            onChange?.(actualDate)
           }}
           dateFormat={dateFormat}
           showPopperArrow={false}
