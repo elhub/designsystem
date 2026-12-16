@@ -28,7 +28,7 @@ export const DatepickerControlledExample = () => {
         <BodyText>Emitted last from onChange: {onChangeLastEmitted?.toLocaleDateString() ?? 'None'}</BodyText>
         <BodyText>Emitted last from onSelect: {onSelectLastEmitted?.toLocaleDateString() ?? 'None'}</BodyText>
 
-        <Button onClick={() => setSelectedDate(new Date('2026-12-24'))}>
+        <Button onClick={() => setSelectedDate(new Date(2026, 11, 24))}>
           External to datepicker, change date to be '2026.12.24'
         </Button>
       </FormItem>

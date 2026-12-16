@@ -164,8 +164,9 @@ const Datepicker = forwardRef<HTMLInputElement, DatepickerProps>((props, ref) =>
    * @param event - The event that triggered the selection.
    */
   const handleDateChanged = (date: Date | null): void => {
+    const isNewValue = date?.getTime() !== selectedDate?.getTime()
     setSelectedDate(date)
-    if (onChange && date?.getTime() !== selected?.getTime()) {
+    if (onChange && isNewValue) {
       onChange(date)
     }
     setIsOpen(false)
