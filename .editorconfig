@@ -4,6 +4,9 @@
 # This file is the top-most EditorConfig file
 root = true
 
+[**/CHANGELOG.md]
+max_line_length = off
+
 # All Files
 [*]
 charset = utf-8
