@@ -1,5 +1,11 @@
 # @elhub/ds-tokens
 
+## 7.3.0
+
+### Minor Changes
+
+- 600f49b: Add graph colors for Norgespris (`graph-green-300`), Spotpris (`graph-brown-50`) and Strømstøtte (`graph-purple-300`)
+
 ## 7.2.2
 
 ### Patch Changes

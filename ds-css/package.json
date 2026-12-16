@@ -1,6 +1,6 @@
 {
   "name": "@elhub/ds-css",
-  "version": "6.9.0",
+  "version": "6.9.1",
   "description": "CSS for Elhub design system",
   "license": "MIT",
   "repository": {
@@ -33,7 +33,7 @@
     "typecheck": ""
   },
   "dependencies": {
-    "@elhub/ds-tokens": "^7.2.1",
+    "@elhub/ds-tokens": "7.3.0",
     "rc-motion": "^2.9.2",
     "react-datepicker": "^9.1.0"
   },
