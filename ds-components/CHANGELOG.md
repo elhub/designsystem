@@ -1,5 +1,12 @@
 # @elhub/ds-components
 
+## 4.22.1
+
+### Patch Changes
+
+- 574d8f4: Separates Datepicker’s onChange and onSelect handling to prevent duplicate callbacks, adds change notifications for navigation buttons,
+  and handles clearing the input.
+
 ## 4.22.0
 
 ### Minor Changes
