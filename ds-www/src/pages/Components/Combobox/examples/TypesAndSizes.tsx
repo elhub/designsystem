@@ -45,7 +45,7 @@ export const ComboboxTypesAndSizesExample = () => {
           </FormItem>
           <VerticalSpace />
           <FormItem>
-            <FormItemLabel>multiple, {size}</FormItemLabel>
+            <FormItemLabel>Multiple, {size}</FormItemLabel>
             <Combobox
               size={size}
               options={options}

@@ -1,96 +1,270 @@
+import { Anchor, Root } from '@radix-ui/react-popover'
 import cl from 'clsx'
-import React, { forwardRef, useRef } from 'react'
-import { useMergeRefs } from 'util/mergeRefs'
-import ComboboxWrapper from './ComboboxWrapper'
-import FilteredOptions from './FilteredOptions/FilteredOptions'
-import { useFilteredOptionsContext } from './FilteredOptions/filteredOptionsContext'
-import Input from './Input/Input'
-import { useInputContext } from './Input/inputContext'
-import SelectedOptions from './SelectedOptions/SelectedOptions'
-import { useSelectedOptionsContext } from './SelectedOptions/SelectedOptionsContext'
-import ToggleListButton from './ToggleListButton'
+import React, { forwardRef, useId } from 'react'
+import { useFormItemContext } from '../form-item/useFormItemContext'
 import { type ComboboxProps } from './types'
+import ComboboxInputGroup from './ComboboxInputGroup'
+import ComboboxPopup from './ComboboxPopup'
+import { isPartOfText, isSameOption } from './combobox-entry-utils'
+import useCombobox from './useCombobox'
 
-const Combobox = forwardRef<
-  HTMLInputElement,
-  Omit<ComboboxProps, 'onChange' | 'options' | 'size' | 'onClear' | 'value'>
->((props, ref) => {
+const Combobox = forwardRef<HTMLInputElement, ComboboxProps>((props, forwardedRef) => {
+  const generatedId = useId()
   const {
     className,
-    disabled,
-    toggleListButton = true,
-    toggleListButtonLabel,
+    children,
     inputClassName,
     listClassName,
+    options: externalOptions,
+    allowNewValues = false,
+    clearButton = false,
+    clearButtonLabel = 'Tøm',
+    noResultsLabel,
+    filteredOptions: externalFilteredOptions,
+    isLoading = false,
+    isMultiSelect = false,
+    onChange,
+    onClear,
+    onToggleSelected,
+    selectedOptions: externalSelectedOptions,
+    maxSelected,
+    maxShown,
+    onBlur,
+    onKeyDown,
+    onFocus,
+    onClick,
+    defaultValue,
+    shouldAutocomplete = false,
     shouldShowSelectedOptions = true,
-    ...rest
+    toggleListButton = true,
+    toggleListButtonLabel = 'Alternativer',
+    value,
+    disabled,
+    name,
+    required,
+    id: inputId,
+    size: requestedSize,
+    error,
+    errorId,
+    inputProps: passedInputProps,
+    ...inputProps
   } = props
+  const formItem = useFormItemContext()
+  const id = inputId || formItem.id || generatedId
+  const size = requestedSize ?? formItem.size
+  const formInputProps = { ...formItem.inputProps, ...passedInputProps }
+  const resolvedForm = formInputProps.form ?? inputProps.form
+  const hasError = Boolean(error) || Boolean(formItem.error?.hasError)
+  const isDisabled = disabled || formInputProps.disabled
+  const isRequired = required ?? formInputProps.required
+  const resolvedName = name ?? formInputProps.name
+  const {
+    activeIndex,
+    clearInput,
+    displayedEntries,
+    handleBlur,
+    handleInputChange,
+    handleInputKeyDown,
+    handleOpenChange,
+    handleOptionHighlight,
+    handleSelectionChange,
+    handleScroll,
+    hasFocusWithin,
+    inputRef,
+    inputValue,
+    isLimitReached,
+    isOpen,
+    listEnd,
+    listRef,
+    listStart,
+    matchedEntries,
+    optionOffsets,
+    remainingSelectedCount,
+    removeSelectedOption,
+    searchTerm,
+    selectedEntries,
+    selectedOptions,
+    setHasFocusWithin,
+    visibleSelectedOptions,
+    wrapperRef
+  } = useCombobox(
+    {
+      allowNewValues,
+      defaultValue,
+      disabled: isDisabled,
+      filteredOptions: externalFilteredOptions,
+      isMultiSelect,
+      maxSelected,
+      maxShown,
+      onBlur,
+      onChange,
+      onClear,
+      onKeyDown,
+      onToggleSelected,
+      options: externalOptions,
+      selectedOptions: externalSelectedOptions,
+      shouldAutocomplete,
+      value
+    },
+    size
+  )
 
-  const toggleListButtonRef = useRef<HTMLButtonElement>(null)
+  const handleItemSelect = (entry: (typeof displayedEntries)[number]) => {
+    if (isDisabled) {
+      return
+    }
 
-  const { activeDecendantId, toggleIsListOpen } = useFilteredOptionsContext()
-  const { selectedOptions, isMultiSelect } = useSelectedOptionsContext()
+    const isSelected = selectedEntries.some((selected) => isSameOption(selected.option, entry.option))
+    if (isMultiSelect) {
+      handleSelectionChange(
+        isSelected
+          ? selectedEntries.filter((selected) => !isSameOption(selected.option, entry.option))
+          : [...selectedEntries, entry]
+      )
+    } else {
+      handleSelectionChange(isSelected ? null : entry)
+    }
+  }
 
-  const { error: { hasError } = {}, focusInput, inputProps, inputRef, size } = useInputContext()
-
-  const _disabled = disabled || inputProps.disabled
-
-  const mergedInputRef = useMergeRefs(inputRef, ref)
+  const inputElement = (
+    <input
+      {...inputProps}
+      {...formInputProps}
+      ref={(element) => {
+        inputRef.current = element
+        if (typeof forwardedRef === 'function') {
+          forwardedRef(element)
+        } else if (forwardedRef) {
+          forwardedRef.current = element
+        }
+      }}
+      id={id}
+      name={undefined}
+      form={resolvedForm}
+      placeholder={isMultiSelect && selectedOptions.length > 0 ? undefined : inputProps.placeholder}
+      value={inputValue}
+      disabled={isDisabled}
+      required={!isMultiSelect && isRequired}
+      aria-invalid={hasError || formInputProps['aria-invalid'] || undefined}
+      aria-describedby={[formInputProps['aria-describedby'], errorId].filter(Boolean).join(' ') || undefined}
+      aria-activedescendant={activeIndex >= 0 ? `${id}-${activeIndex}` : undefined}
+      aria-controls={`${id}-listbox`}
+      aria-expanded={isOpen}
+      aria-autocomplete={
+        shouldAutocomplete && matchedEntries.some(({ option }) => isPartOfText(searchTerm, option.label))
+          ? 'both'
+          : 'list'
+      }
+      role='combobox'
+      autoComplete='off'
+      className={cl(
+        'eds-combobox__input',
+        `eds-body-text--${size === 'small' ? 'small' : 'medium'}`,
+        inputClassName
+      )}
+      onFocus={(event) => {
+        onFocus?.(event)
+        handleOpenChange(true)
+      }}
+      onBlur={handleBlur}
+      onChange={handleInputChange}
+      onKeyDown={handleInputKeyDown}
+      onClick={onClick}
+      onMouseDown={() => handleOpenChange(true)}
+    />
+  )
 
   return (
-    <ComboboxWrapper
-      className={className}
-      hasError={!!hasError}
-      inputProps={inputProps}
-      inputSize={size}
-      toggleIsListOpen={toggleIsListOpen}
-      toggleListButtonRef={toggleListButtonRef}
-    >
-      <div className='eds-combobox__wrapper'>
+    <Root open={isOpen} onOpenChange={handleOpenChange}>
+      <Anchor asChild>
         <div
-          className={cl('eds-combobox__wrapper-inner', `eds-combobox__wrapper-inner--${size}`, {
-            'eds-combobox__wrapper-inner--virtually-unfocused': activeDecendantId !== undefined,
-            'eds-combobox__wrapper-inner--disabled': _disabled,
-            'eds-combobox__wrapper-inner--single': !isMultiSelect,
-            'eds-combobox__wrapper-inner--multiple': isMultiSelect
-          })}
-          onClick={() => {
-            if (inputProps.disabled) {
+          ref={wrapperRef}
+          className={cl(
+            'eds-combobox__wrapper',
+            'eds-combobox',
+            `eds-form-item--${size}`,
+            className,
+            hasError && 'eds-combobox--error',
+            isDisabled && 'eds-combobox--disabled',
+            hasFocusWithin && 'eds-combobox--focused'
+          )}
+          onFocusCapture={(event) => {
+            setHasFocusWithin(true)
+            if (event.target === inputRef.current) {
+              handleOpenChange(true)
+            }
+          }}
+          onBlurCapture={(event) => {
+            if (!wrapperRef.current?.contains(event.relatedTarget as Node | null)) {
+              setHasFocusWithin(false)
+            }
+          }}
+          onClick={(event) => {
+            if (isDisabled || (event.target as HTMLElement).closest('button')) {
               return
             }
-            // always open the list when clicking on the wrapper
-            toggleIsListOpen(true)
-            focusInput()
+            handleOpenChange(true)
+            inputRef.current?.focus()
           }}
         >
-          {!shouldShowSelectedOptions ? (
-            <Input
-              id={inputProps.id}
-              ref={mergedInputRef}
-              inputClassName={inputClassName}
-              disabled={_disabled}
-              {...rest}
-            />
-          ) : (
-            <SelectedOptions selectedOptions={selectedOptions} size={size} disabled={_disabled}>
-              <Input
-                id={inputProps.id}
-                ref={mergedInputRef}
-                inputClassName={inputClassName}
-                disabled={_disabled}
-                {...rest}
-              />
-            </SelectedOptions>
-          )}
-          <div className='eds-combobox__buttons'>
-            {toggleListButton && (
-              <ToggleListButton toggleListButtonLabel={toggleListButtonLabel} ref={toggleListButtonRef} />
-            )}
-          </div>
+          <ComboboxInputGroup
+            clearButton={clearButton}
+            clearButtonLabel={clearButtonLabel}
+            disabled={isDisabled}
+            inputElement={inputElement}
+            inputValue={inputValue}
+            isMultiSelect={isMultiSelect}
+            isOpen={isOpen}
+            onToggleList={() => {
+              inputRef.current?.focus()
+              handleOpenChange(!isOpen)
+            }}
+            onClearInput={clearInput}
+            onRemoveSelectedOption={removeSelectedOption}
+            remainingSelectedCount={remainingSelectedCount}
+            shouldShowSelectedOptions={shouldShowSelectedOptions}
+            size={size}
+            toggleListButton={toggleListButton}
+            toggleListButtonLabel={toggleListButtonLabel}
+            visibleSelectedOptions={visibleSelectedOptions}
+          />
+          {children}
         </div>
-        <FilteredOptions className={listClassName} />
-      </div>
-    </ComboboxWrapper>
+      </Anchor>
+      <ComboboxPopup
+        activeIndex={activeIndex}
+        anchorRef={wrapperRef}
+        entries={displayedEntries}
+        id={id}
+        isMultiSelect={isMultiSelect}
+        isLimitReached={isLimitReached}
+        isLoading={isLoading}
+        listClassName={listClassName}
+        listEnd={listEnd}
+        listRef={listRef}
+        listStart={listStart}
+        maxSelected={maxSelected}
+        noResultsLabel={noResultsLabel}
+        onHighlight={handleOptionHighlight}
+        onSelect={handleItemSelect}
+        onScroll={handleScroll}
+        optionOffsets={optionOffsets}
+        selectedCount={selectedOptions.length}
+        selectedEntries={selectedEntries}
+        size={size}
+      />
+      {resolvedName &&
+        selectedEntries.map((entry) => (
+          <input
+            key={entry.key}
+            type='hidden'
+            name={resolvedName}
+            value={entry.option.value}
+            form={resolvedForm}
+            disabled={isDisabled}
+          />
+        ))}
+    </Root>
   )
 })
 
