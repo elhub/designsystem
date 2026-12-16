@@ -79,10 +79,6 @@ export interface ComboboxProps
    */
   listClassName?: string | undefined
   /**
-   * Controlled open/closed state for the dropdown list
-   */
-  isListOpen?: boolean
-  /**
    * Set to `true` when doing an async search and waiting for new filteredOptions.
    *
    * Will show a spinner in the dropdown and announce to screen readers that it is loading.
@@ -96,9 +92,11 @@ export interface ComboboxProps
    */
   isMultiSelect?: boolean
   /**
-   * Callback function triggered whenever the value of the input field is triggered.
+   * Called when the input value changes. `value` is provided when the value changes without a native input event,
+   * such as when the input is cleared or a selected label is restored on blur.
    *
    * @param event
+   * @param value
    */
   onChange?: (event: ChangeEvent<HTMLInputElement> | null, value?: string) => void
   /**

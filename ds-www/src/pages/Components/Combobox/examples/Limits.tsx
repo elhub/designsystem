@@ -16,11 +16,10 @@ const updateSelection = (
   currentOptions: ComboboxOption[],
   option: string,
   isSelected: boolean
-): ComboboxOption[] => {
-  return isSelected
+): ComboboxOption[] =>
+  isSelected
     ? [...currentOptions, ...options.filter(({ value }) => value === option)]
     : currentOptions.filter(({ value }) => value !== option)
-}
 
 export const ComboboxLimitsExample = () => {
   const [limitedSelections, setLimitedSelections] = useState<ComboboxOption[]>([options[0]])

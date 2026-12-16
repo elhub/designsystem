@@ -1,0 +1,76 @@
+.eds-combobox__positioner {
+    z-index: var(--eds-z-index-popover);
+    width: var(--anchor-width);
+}
+
+.eds-combobox__popup {
+    display: flex;
+    flex-direction: column;
+    max-height: min(290px, var(--available-height));
+    overflow: hidden;
+    border: var(--eds-size-0-25) solid var(--eds-combobox-list-border-color);
+    border-radius: var(--eds-border-radius-medium);
+    background-color: var(--eds-combobox-list-background-color);
+    box-shadow: 0 0 0 var(--eds-size-0-25) var(--eds-combobox-list-border-color);
+    color: var(--eds-combobox-list-text);
+}
+
+.eds-combobox__list-viewport--virtualized {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 290px;
+    overflow-y: auto;
+}
+
+.eds-combobox__list--virtualized {
+    position: relative;
+    padding: 0;
+}
+
+.eds-combobox__list--virtualized > .eds-combobox__list-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.eds-combobox__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--eds-size-2);
+    padding: var(--eds-size-2-5) var(--eds-size-4);
+    background-color: var(--eds-combobox-list-item-background-color);
+    cursor: pointer;
+}
+
+.eds-combobox__item + .eds-combobox__item {
+    border-top: var(--eds-size-0-25) solid var(--eds-combobox-list-border-color);
+}
+
+.eds-combobox__item[data-highlighted] {
+    background-color: var(--eds-combobox-list-item-hover-background-color);
+}
+
+.eds-combobox__item[data-selected] {
+    background-color: var(--eds-combobox-list-item-selected-background-color);
+    color: var(--eds-combobox-list-item-selected-text-color);
+}
+
+.eds-combobox__item[data-selected][data-highlighted] {
+    background-color: var(--eds-combobox-list-item-selected-hover-background-color);
+}
+
+.eds-combobox__item[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+.eds-combobox__empty {
+    padding: var(--eds-size-2-5) var(--eds-size-4);
+}
+
+.eds-combobox__empty:empty {
+    display: none;
+}
