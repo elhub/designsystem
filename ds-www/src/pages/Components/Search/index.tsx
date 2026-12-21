@@ -1,6 +1,6 @@
 import { BodyText, Heading, Table, VerticalSpace } from '@elhub/ds-components'
 import DemoableDiv from 'components/DemoableDiv/DemoableDiv'
-import React from 'react'
+import type React from 'react'
 import { SearchSuggestionsExample } from './examples/Suggestions'
 import searchSuggestionsSource from './examples/Suggestions.tsx?raw'
 import { SearchControlledExample } from './examples/Controlled'
@@ -16,23 +16,22 @@ const ComponentsSearch: React.FC = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='search' level='1' spacing>
+      <Heading size="large" id="search" level="1" spacing>
         Search
       </Heading>
       <VerticalSpace />
       <BodyText>
-        The <code>Search</code> component attaches a text field with a submit button, and some utilities like
-        a clear button and/or a suggestion menu.
+        The <code>Search</code> component attaches a text field with a submit button, and some utilities like a clear button and/or a suggestion menu.
       </BodyText>
       <VerticalSpace />
 
-      <Heading className='toc' size='medium' id='search-suggestions' level='2' spacing>
+      <Heading className="toc" size="medium" id="search-suggestions" level="2" spacing>
         Composability
       </Heading>
       <VerticalSpace />
       <BodyText>
-        The Search component is composable. You can pass children to it, and it will render them inside a
-        popover, yielding the results of the search. The component is built based on the following components:
+        The Search component is composable. You can pass children to it, and it will render them inside a popover, yielding the results of the search. The
+        component is built based on the following components:
       </BodyText>
       <VerticalSpace />
       <ul>
@@ -40,8 +39,7 @@ const ComponentsSearch: React.FC = () => {
           <code>Search.SuggestionSection</code>: A section of suggestions.
         </li>
         <li>
-          <code>Search.SuggestionItem</code>: A suggestion item. A li-tag with an OverridableComponent inside
-          so you can render your own custom link or button.
+          <code>Search.SuggestionItem</code>: A suggestion item. A li-tag with an OverridableComponent inside so you can render your own custom link or button.
         </li>
         <li>
           <code>Search.NoResults</code>: A no results message.
@@ -54,31 +52,29 @@ const ComponentsSearch: React.FC = () => {
         You can also pass a <code>loading</code> prop to show a spinner while the suggestions are loading
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={searchSuggestionsSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={searchSuggestionsSource} codeHighlighter="shiki">
         <SearchSuggestionsExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='search-controlled' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="search-controlled" level="2" spacing>
         Controlled
       </Heading>
       <VerticalSpace />
       <BodyText>
-        You can pass <code>onClear</code>, <code>onChange</code> and <code>onSubmit</code> callback functions
-        ot the Search component, to handle those events.
+        You can pass <code>onClear</code>, <code>onChange</code> and <code>onSubmit</code> callback functions ot the Search component, to handle those events.
       </BodyText>
 
       <BodyText>
-        Note that the ESC key also triggers the <code>onClear</code> callback, and the ENTER key will trigger
-        the <code>onSubmit</code> callback.
+        Note that the ESC key also triggers the <code>onClear</code> callback, and the ENTER key will trigger the <code>onSubmit</code> callback.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={searchControlledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={searchControlledSource} codeHighlighter="shiki">
         <SearchControlledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='search-error' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="search-error" level="2" spacing>
         Error
       </Heading>
       <VerticalSpace />
@@ -87,12 +83,12 @@ const ComponentsSearch: React.FC = () => {
         The <code>error</code> prop sets the text field with a error border.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={searchErrorSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={searchErrorSource} codeHighlighter="shiki">
         <SearchErrorExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='search-disabled' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="search-disabled" level="2" spacing>
         Disabled
       </Heading>
       <VerticalSpace />
@@ -100,29 +96,29 @@ const ComponentsSearch: React.FC = () => {
         The <code>disabled</code> prop deactivates the component.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={searchDisabledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={searchDisabledSource} codeHighlighter="shiki">
         <SearchDisabledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='search-disabled' level='2' spacing>
+      <Heading className="toc" size="medium" id="search-disabled" level="2" spacing>
         max length
       </Heading>
       <VerticalSpace />
 
-      <DemoableDiv alignContent='center' code={searchMaxLengthSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={searchMaxLengthSource} codeHighlighter="shiki">
         <SearchMaxLengthExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='large' id='properties' level='2' spacing>
+      <Heading className="toc" size="large" id="properties" level="2" spacing>
         Props table
       </Heading>
 
       <VerticalSpace />
-      <Heading className='toc' size='medium' id='properties' level='3' spacing>
+      <Heading className="toc" size="medium" id="properties" level="3" spacing>
         Search
       </Heading>
 
@@ -265,8 +261,8 @@ const ComponentsSearch: React.FC = () => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='properties-section' level='3' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="properties-section" level="3" spacing>
         Search.SuggestionSection
       </Heading>
 
@@ -330,8 +326,8 @@ const ComponentsSearch: React.FC = () => {
         </Table.Body>
       </Table>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='properties-item' level='3' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="properties-item" level="3" spacing>
         Search.SuggestionItem
       </Heading>
 
@@ -394,7 +390,7 @@ const ComponentsSearch: React.FC = () => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

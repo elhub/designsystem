@@ -4,28 +4,28 @@ export const RadioGroupSizesExample = () => {
   return (
     <>
       <div style={{ display: 'flex', gap: 16 }}>
-        <FormItem size='large'>
+        <FormItem size="large">
           <FormItemLabel>Large shopping list</FormItemLabel>
           <RadioGroup>
-            <Radio value='Eggs'>Eggs</Radio>
-            <Radio value='Milk'>Milk</Radio>
-            <Radio value='Coffee'>Coffee</Radio>
+            <Radio value="Eggs">Eggs</Radio>
+            <Radio value="Milk">Milk</Radio>
+            <Radio value="Coffee">Coffee</Radio>
           </RadioGroup>
         </FormItem>
-        <FormItem size='medium'>
+        <FormItem size="medium">
           <FormItemLabel>Medium shopping list</FormItemLabel>
           <RadioGroup>
-            <Radio value='Eggs'>Eggs</Radio>
-            <Radio value='Milk'>Milk</Radio>
-            <Radio value='Coffee'>Coffee</Radio>
+            <Radio value="Eggs">Eggs</Radio>
+            <Radio value="Milk">Milk</Radio>
+            <Radio value="Coffee">Coffee</Radio>
           </RadioGroup>
         </FormItem>
-        <FormItem size='small'>
+        <FormItem size="small">
           <FormItemLabel>Small shopping list</FormItemLabel>
           <RadioGroup>
-            <Radio value='Eggs'>Eggs</Radio>
-            <Radio value='Milk'>Milk</Radio>
-            <Radio value='Coffee'>Coffee</Radio>
+            <Radio value="Eggs">Eggs</Radio>
+            <Radio value="Milk">Milk</Radio>
+            <Radio value="Coffee">Coffee</Radio>
           </RadioGroup>
         </FormItem>
       </div>

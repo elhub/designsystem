@@ -2,7 +2,8 @@
 
 ## Project Overview
 
-This is a **monorepo design system** with 6 npm workspaces managed by Changesets for versioning and publishing to npm. Each workspace builds independently but shares common infrastructure (tokens, icons, CSS).
+This is a **monorepo design system** with 6 npm workspaces managed by Changesets for versioning and publishing to npm.
+Each workspace builds independently but shares common infrastructure (tokens, icons, CSS).
 
 **Key workspaces:**
 - `ds-components` - React component library (Vite + React SWC, styled-components, Vitest)
@@ -20,7 +21,8 @@ ds-www, ds-components, ds-graph → ds-css → ds-tokens
 ds-components → ds-icons → extracted from Figma
 ```
 
-**Critical pattern:** Tokens are the source of truth. CSS builds depend on `ds-tokens` output. When changing design tokens, run `npm run ds-tokens:build` before building other workspaces, or use `npm run build` from root to build all in correct order.
+**Critical pattern:** Tokens are the source of truth. CSS builds depend on `ds-tokens` output.
+When changing design tokens, run `npm run ds-tokens:build` before building other workspaces, or use `npm run build` from root to build all in correct order.
 
 ### Component Structure
 Components follow a **barrel export pattern** per `ds-components/src/dist.ts`:
@@ -61,11 +63,10 @@ npm run build          # Build all workspaces in dependency order
 ```bash
 npm run test           # Run tests in all workspaces (Vitest)
 npm run test:ci        # Run tests once (no watch)
-npm run lint           # ESLint all workspaces
-npm run lint:fix       # Auto-fix lint issues
-npm run prettier:fix   # Format code (config in root `.prettierrc`)
+npm run lint           # Knip + Biome + Stylelint
+npm run lint:fix       # Auto-fix Biome and Stylelint issues
 npm run typecheck      # tsc --noEmit in all workspaces
-npm run checktidy      # Lint + prettier + typecheck + test (full check)
+npm run checktidy      # Lint + typecheck + test (full check)
 npm run knip           # Check for unused dependencies
 ```
 
@@ -84,9 +85,8 @@ A GitHub Action creates the release PR and handles publishing automatically afte
 - **Path imports:** Import from `components/button` not `../components/button` (configured via baseUrl)
 
 ### Linting & Formatting
-- **ESLint:** `eslint.config.mjs` (flat config format) with Prettier plugin for consistency
-- **Prettier:** Root `.prettierrc` shared across workspaces
-- **StyleLint:** For CSS files in `ds-css` (enforces BEM-like selectors)
+- **Biome:** `biome.json` (aligned with `elhub/devxp-lint-configuration`) for JS/JSX/TS/TSX linting and formatting
+- **Stylelint:** `ds-css/.stylelintrc.js` for CSS files (enforces BEM-like selectors, aligned with CI `CSS_STYLELINT`)
 - **No unit test checks** beyond linting in most workspaces; CSS/tokens have empty test scripts
 
 ### Component Naming
@@ -119,7 +119,8 @@ A GitHub Action creates the release PR and handles publishing automatically afte
 
 ### Version Management
 - **Changesets workflow:** Create and commit `.changeset/*.md` files when a change should be released in a published package
-- **Publishing registry:** npmjs.org - packages are published automatically via GitHub Actions on pushes to `main` using `changesets/action` with OIDC trusted publishing
+- **Publishing registry:** npmjs.org - packages are published automatically via GitHub Actions on pushes to `main`
+  using `changesets/action` with OIDC trusted publishing
 
 ## Common Tasks & Patterns
 
@@ -165,15 +166,17 @@ root/
   ds-icons/                   # Figma-extracted SVG icons as React components
   ds-www/                     # Component documentation site (React, Vite)
   ds-graph/                   # Graph visualization library
-  eslint.config.mjs           # Flat ESLint config (all workspaces)
+  biome.json                  # Biome config (all workspaces)
   package.json                # Root workspace config, npm scripts
 ```
 
 ## Known Quirks & Gotchas
 
-1. **Token generation required:** Changing design tokens requires `npm run ds-tokens:build` before other builds see the changes. CSS imports generated token files.
+1. **Token generation required:** Changing design tokens requires `npm run ds-tokens:build` before other builds see the changes.
+   CSS imports generated token files.
 2. **No path resolution at workspace root:** Each workspace has its own tsconfig; root tsconfig applies only to scripts at root level.
-3. **No styled-components:** Old components may reference styled-components but this pattern is deprecated. Use `clsx` for className composition and define styles in `ds-css` with BEM naming.
+3. **No styled-components:** Old components may reference styled-components but this pattern is deprecated.
+   Use `clsx` for className composition and define styles in `ds-css` with BEM naming.
 4. **Icon props:** Components that accept icons expect `React.ComponentType<SvgIconProps>`, not SVG strings or URLs.
 5. **CSS class coupling:** Component behavior tied to CSS classes from `ds-css`; changing selector names breaks functionality.
 6. **No barrel exports per component folder:** Use explicit imports from `@elhub/ds-components` with named exports, not `./components/button` defaults.
@@ -184,6 +187,6 @@ root/
 |------|---------|
 | Full setup | `npm run install:all && npm run build` |
 | Dev loop | `npm run start -w ds-www` |
-| Pre-commit check | `npm run tidy` (lint + prettier + typecheck) |
-| Full QA before PR | `npm run checktidy` (lint + prettier + typecheck + test) |
+| Pre-commit check | `npm run tidy` (lint:fix + typecheck) |
+| Full QA before PR | `npm run checktidy` (lint + typecheck + test) |
 | Clean rebuild | `npm run clean && npm run install:all && npm run build` |

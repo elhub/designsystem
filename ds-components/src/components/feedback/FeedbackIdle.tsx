@@ -1,5 +1,5 @@
 import cl from 'clsx'
-import React from 'react'
+import type React from 'react'
 import FeedbackIdleButton, { type FeedbackIdleButtonProps } from './FeedbackIdleButton'
 import FeedbackIdleButtonGroup, { type FeedbackIdleButtonGroupProps } from './FeedbackIdleButtonGroup'
 import { useFeedbackContext } from './useFeedbackContext'

@@ -4,7 +4,7 @@ import { IconBean } from '@elhub/ds-icons'
 const recipes = [
   { recipe: 'Banana cake', difficulty: 'Beginner', time: 20 },
   { recipe: 'Chocolate cake', difficulty: 'Medium', time: 30 },
-  { recipe: 'Cheesecake', difficulty: 'Expert', time: 40 }
+  { recipe: 'Cheesecake', difficulty: 'Expert', time: 40 },
 ]
 
 export const TableDefaultExample = () => {
@@ -12,15 +12,15 @@ export const TableDefaultExample = () => {
     <Table>
       <Table.Header>
         <Table.Row>
-          <Table.ColumnHeader scope='col'>Recipe</Table.ColumnHeader>
-          <Table.ColumnHeader scope='col'>Difficulty</Table.ColumnHeader>
-          <Table.ColumnHeader scope='col'>Time</Table.ColumnHeader>
+          <Table.ColumnHeader scope="col">Recipe</Table.ColumnHeader>
+          <Table.ColumnHeader scope="col">Difficulty</Table.ColumnHeader>
+          <Table.ColumnHeader scope="col">Time</Table.ColumnHeader>
         </Table.Row>
       </Table.Header>
       <Table.Body>
         {recipes.map(({ recipe, difficulty, time }) => (
           <Table.Row key={recipe}>
-            <Table.DataCell scope='row'>
+            <Table.DataCell scope="row">
               <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
                 <Checkbox />
                 <IconBean />

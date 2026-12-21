@@ -6,9 +6,9 @@ import {
   offset as flOffset,
   type Placement as FloatingPlacement,
   shift,
-  useFloating
+  useFloating,
 } from '@floating-ui/react-dom'
-import { type Placement } from '@popperjs/core'
+import type { Placement } from '@popperjs/core'
 import cl from 'clsx'
 import React, { forwardRef, type HTMLAttributes, useCallback, useEffect, useMemo, useRef } from 'react'
 import { mergeRefs } from 'react-merge-refs'
@@ -70,7 +70,6 @@ export interface PopoverProps extends HTMLAttributes<HTMLDivElement> {
   variant?: PopoverVariant
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const useEventLister = (event: string, callback: any) => {
   useEffect(() => {
     document.addEventListener(event, callback)
@@ -80,29 +79,14 @@ const useEventLister = (event: string, callback: any) => {
   }, [event, callback])
 }
 
-interface PopoverComponent extends React.ForwardRefExoticComponent<
-  PopoverProps & React.RefAttributes<HTMLDivElement>
-> {
+interface PopoverComponent extends React.ForwardRefExoticComponent<PopoverProps & React.RefAttributes<HTMLDivElement>> {
   Content: PopoverContentType
 }
 
 const Popover = forwardRef<HTMLDivElement, PopoverProps>(
   (
-    {
-      className,
-      children,
-      anchorEl,
-      arrow = true,
-      open,
-      onClose,
-      placement = 'right',
-      offset,
-      strategy = 'absolute',
-      variant = 'primary',
-      style,
-      ...rest
-    },
-    ref
+    { className, children, anchorEl, arrow = true, open, onClose, placement = 'right', offset, strategy = 'absolute', variant = 'primary', style, ...rest },
+    ref,
   ) => {
     const popoverRef = useRef<HTMLDivElement | null>(null)
     const arrowRef = useRef<HTMLDivElement | null>(null)
@@ -121,8 +105,8 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(
             close()
           }
         },
-        [anchorEl, close]
-      )
+        [anchorEl, close],
+      ),
     )
 
     useEventLister(
@@ -133,8 +117,8 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(
             close()
           }
         },
-        [close]
-      )
+        [close],
+      ),
     )
 
     useEventLister(
@@ -145,16 +129,13 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(
             close()
           }
         },
-        [anchorEl, close]
-      )
+        [anchorEl, close],
+      ),
     )
 
     // Popper.js "auto" placements map to the Floating UI autoPlacement middleware.
     const isAutoPlacement = placement.startsWith('auto')
-    const autoAlignment = { 'auto-start': 'start', 'auto-end': 'end' }[placement as string] as
-      | 'start'
-      | 'end'
-      | undefined
+    const autoAlignment = { 'auto-start': 'start', 'auto-end': 'end' }[placement as string] as 'start' | 'end' | undefined
 
     const {
       floatingStyles,
@@ -162,7 +143,7 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(
       refs,
       elements,
       update,
-      middlewareData: { arrow: { x: arrowX, y: arrowY } = {} }
+      middlewareData: { arrow: { x: arrowX, y: arrowY } = {} },
     } = useFloating({
       open,
       strategy,
@@ -172,8 +153,8 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(
         flOffset(offset ?? (arrow ? 12 : 4)),
         isAutoPlacement ? autoPlacement({ alignment: autoAlignment }) : flip(),
         shift(),
-        flArrow({ element: arrowRef, padding: 16 })
-      ]
+        flArrow({ element: arrowRef, padding: 16 }),
+      ],
     })
 
     useEffect(() => {
@@ -195,9 +176,9 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(
           'eds-popover',
           `eds-popover--${variant}`,
           {
-            'eds-popover--hidden': !open || !anchorEl
+            'eds-popover--hidden': !open || !anchorEl,
           },
-          className
+          className,
         )}
         aria-hidden={!open || !anchorEl}
         tabIndex={-1}
@@ -212,14 +193,14 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(
             style={{
               position: 'absolute',
               left: arrowX != null ? `${arrowX}px` : undefined,
-              top: arrowY != null ? `${arrowY}px` : undefined
+              top: arrowY != null ? `${arrowY}px` : undefined,
             }}
-            className='eds-popover__arrow'
+            className="eds-popover__arrow"
           />
         )}
       </div>
     )
-  }
+  },
 ) as PopoverComponent
 
 Popover.Content = PopoverContent

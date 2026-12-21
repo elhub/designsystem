@@ -8,14 +8,10 @@ export const RadioGroupControlledExample = () => {
     <>
       <FormItem>
         <FormItemLabel>Shopping list</FormItemLabel>
-        <RadioGroup
-          value={shoppingList}
-          defaultValue='Milk'
-          onChange={(value) => setShoppingList(String(value))}
-        >
-          <Radio value='Eggs'>Eggs</Radio>
-          <Radio value='Milk'>Milk</Radio>
-          <Radio value='Coffee'>Coffee</Radio>
+        <RadioGroup value={shoppingList} defaultValue="Milk" onChange={(value) => setShoppingList(String(value))}>
+          <Radio value="Eggs">Eggs</Radio>
+          <Radio value="Milk">Milk</Radio>
+          <Radio value="Coffee">Coffee</Radio>
         </RadioGroup>
         <BodyText>Chosen item: {shoppingList}</BodyText>
       </FormItem>

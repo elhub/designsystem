@@ -1,8 +1,9 @@
 import cl from 'clsx'
-import React, { createContext, forwardRef } from 'react'
-import AccordionContent, { AccordionContentType } from './AccordionContent'
-import AccordionHeader, { AccordionHeaderType } from './AccordionHeader'
-import AccordionItem, { AccordionItemType } from './AccordionItem'
+import type React from 'react'
+import { createContext, forwardRef } from 'react'
+import AccordionContent, { type AccordionContentType } from './AccordionContent'
+import AccordionHeader, { type AccordionHeaderType } from './AccordionHeader'
+import AccordionItem, { type AccordionItemType } from './AccordionItem'
 
 export type AccordionVariant = 'primary' | 'secondary' | 'tertiary'
 
@@ -39,9 +40,7 @@ export type AccordionProps = React.HTMLAttributes<HTMLDivElement> & {
   variant?: AccordionVariant
 }
 
-interface AccordionComponent extends React.ForwardRefExoticComponent<
-  AccordionProps & React.RefAttributes<HTMLDivElement>
-> {
+interface AccordionComponent extends React.ForwardRefExoticComponent<AccordionProps & React.RefAttributes<HTMLDivElement>> {
   Item: AccordionItemType
   Header: AccordionHeaderType
   Content: AccordionContentType
@@ -62,7 +61,7 @@ const Accordion: AccordionComponent = forwardRef<HTMLDivElement, AccordionProps>
         value={{
           arrow,
           border,
-          size
+          size,
         }}
       >
         <div
@@ -74,14 +73,14 @@ const Accordion: AccordionComponent = forwardRef<HTMLDivElement, AccordionProps>
             `eds-accordion--${size}`,
             {
               'eds-accordion--border': border,
-              'eds-accordion--arrow': arrow
+              'eds-accordion--arrow': arrow,
             },
-            className
+            className,
           )}
         />
       </AccordionContext.Provider>
     )
-  }
+  },
 ) as AccordionComponent
 
 Accordion.Header = AccordionHeader

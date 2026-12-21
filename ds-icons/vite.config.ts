@@ -13,7 +13,7 @@ export default defineConfig({
     lib: {
       // this is the entry point for the library
       entry: resolve(__dirname, 'src/dist.ts'),
-      name: 'ds-icons'
+      name: 'ds-icons',
     },
     rollupOptions: {
       // make sure to externalize deps that shouldn't be bundled
@@ -22,9 +22,9 @@ export default defineConfig({
         globals: {
           'react-dom': 'ReactDom',
           react: 'React',
-          'react/jsx-runtime': 'ReactJsxRuntime'
-        }
-      }
-    }
-  }
+          'react/jsx-runtime': 'ReactJsxRuntime',
+        },
+      },
+    },
+  },
 })

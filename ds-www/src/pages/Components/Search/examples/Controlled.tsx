@@ -7,8 +7,8 @@ export const SearchControlledExample = () => {
   return (
     <>
       <Search
-        clearButtonLabel='Clear'
-        label='Controlled search'
+        clearButtonLabel="Clear"
+        label="Controlled search"
         hideLabel={false}
         placeholder={message}
         onSubmit={(value) => {

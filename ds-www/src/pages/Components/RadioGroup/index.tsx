@@ -15,66 +15,65 @@ const ComponentsRadiogroup = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='Radiogroup' level='1' spacing>
+      <Heading size="large" id="Radiogroup" level="1" spacing>
         RadioGroup
       </Heading>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
       <BodyText>
-        The <code>RadioGroup</code> component groups and handles a list of radio elements. You can also wrap
-        it inside a <code>FormItem</code> for more consistent layouts and accessibility.
+        The <code>RadioGroup</code> component groups and handles a list of radio elements. You can also wrap it inside a <code>FormItem</code> for more
+        consistent layouts and accessibility.
       </BodyText>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='Radio-default' level='2' spacing>
+      <Heading className="toc" size="medium" id="Radio-default" level="2" spacing>
         Default component
       </Heading>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <DemoableDiv alignContent='center' code={radioGroupDefaultSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={radioGroupDefaultSource} codeHighlighter="shiki">
         <RadioGroupDefaultExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='checkboc-controlled' level='2' spacing>
+      <Heading className="toc" size="medium" id="checkboc-controlled" level="2" spacing>
         Controlling
       </Heading>
 
       <VerticalSpace />
 
       <BodyText>
-        Use the <code>onChange</code> and <code>value</code> props to control a radio group. You can also
-        provide a default value using the <code>defaultValue</code> prop. The example below demonstrates
-        controlled usage within a <code>FormItem</code>.
+        Use the <code>onChange</code> and <code>value</code> props to control a radio group. You can also provide a default value using the{' '}
+        <code>defaultValue</code> prop. The example below demonstrates controlled usage within a <code>FormItem</code>.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={radioGroupControlledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={radioGroupControlledSource} codeHighlighter="shiki">
         <RadioGroupControlledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='Radio-size' level='2' spacing>
+      <Heading className="toc" size="medium" id="Radio-size" level="2" spacing>
         Size
       </Heading>
 
       <VerticalSpace />
 
       <BodyText>
-        The size of the radio buttons is inferred from the size of the <code>FormItem</code> component. You
-        can also set the size of the <code>FormItem</code> component to change the size of the radio
+        The size of the radio buttons is inferred from the size of the <code>FormItem</code> component. You can also set the size of the <code>FormItem</code>{' '}
+        component to change the size of the radio
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={radioGroupSizesSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={radioGroupSizesSource} codeHighlighter="shiki">
         <RadioGroupSizesExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='radiogroup-disable' level='2' spacing>
+      <Heading className="toc" size="medium" id="radiogroup-disable" level="2" spacing>
         Disable
       </Heading>
 
@@ -84,34 +83,33 @@ const ComponentsRadiogroup = () => {
         Use the <code>disabled</code> prop to disable the entire group or specific checkboxes.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={radioGroupDisabledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={radioGroupDisabledSource} codeHighlighter="shiki">
         <RadioGroupDisabledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='Radio-error' level='2' spacing>
+      <Heading className="toc" size="medium" id="Radio-error" level="2" spacing>
         Error
       </Heading>
 
       <VerticalSpace />
 
       <BodyText>
-        Use the <code>error</code> prop on the <code>FormItem</code> or <code>RadioGroup</code> to indicate an
-        error state.
+        Use the <code>error</code> prop on the <code>FormItem</code> or <code>RadioGroup</code> to indicate an error state.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={radioGroupErrorSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={radioGroupErrorSource} codeHighlighter="shiki">
         <RadioGroupErrorExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='large' id='properties' level='2' spacing>
+      <Heading className="toc" size="large" id="properties" level="2" spacing>
         Props table
       </Heading>
 
-      <Heading className='toc' size='medium' id='Radiogroup-props' level='3' spacing>
+      <Heading className="toc" size="medium" id="Radiogroup-props" level="3" spacing>
         RadioGroup props
       </Heading>
 
@@ -261,9 +259,9 @@ const ComponentsRadiogroup = () => {
         </Table.Body>
       </Table>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='Radio-props' level='3' spacing>
+      <Heading className="toc" size="medium" id="Radio-props" level="3" spacing>
         Radio props
       </Heading>
 
@@ -334,7 +332,7 @@ const ComponentsRadiogroup = () => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

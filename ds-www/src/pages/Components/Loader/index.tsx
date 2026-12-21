@@ -1,7 +1,7 @@
 import { BodyText, Heading, Link, Table, VerticalSpace } from '@elhub/ds-components'
 import CodeDiv from 'components/CodeDiv/CodeDiv'
 import DemoableDiv from 'components/DemoableDiv/DemoableDiv'
-import React from 'react'
+import type React from 'react'
 import { LoaderDefaultExample } from './examples/Default'
 import loaderDefaultSource from './examples/Default.tsx?raw'
 import { LoaderSizesExample } from './examples/Sizes'
@@ -13,7 +13,7 @@ const ComponentsLoader: React.FC = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='loader' level='1' spacing>
+      <Heading size="large" id="loader" level="1" spacing>
         Loader
       </Heading>
       <VerticalSpace />
@@ -22,20 +22,20 @@ const ComponentsLoader: React.FC = () => {
         The <code>Loader</code> component renders a spinning circular image, using SVG elements.
       </BodyText>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='loader-default' level='2' spacing>
+      <Heading className="toc" size="medium" id="loader-default" level="2" spacing>
         Default component
       </Heading>
       <VerticalSpace />
 
       <BodyText spacing>The default component uses a primary variant, medium size.</BodyText>
 
-      <DemoableDiv alignContent='center' code={loaderDefaultSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={loaderDefaultSource} codeHighlighter="shiki">
         <LoaderDefaultExample />
       </DemoableDiv>
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='loader-size' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="loader-size" level="2" spacing>
         Size
       </Heading>
       <VerticalSpace />
@@ -44,7 +44,7 @@ const ComponentsLoader: React.FC = () => {
         The <code>size</code> prop can be one of the following 3 strings:
       </BodyText>
 
-      <CodeDiv expand={false} highlighter='shiki' spacing>
+      <CodeDiv expand={false} highlighter="shiki" spacing>
         export type LoaderSize = 'large' | 'medium' | 'small' ;
       </CodeDiv>
 
@@ -97,12 +97,12 @@ const ComponentsLoader: React.FC = () => {
         </Table.Body>
       </Table>
 
-      <DemoableDiv alignContent='center' code={loaderSizesSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={loaderSizesSource} codeHighlighter="shiki">
         <LoaderSizesExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='loader-transparent' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="loader-transparent" level="2" spacing>
         Variant
       </Heading>
       <VerticalSpace />
@@ -111,7 +111,7 @@ const ComponentsLoader: React.FC = () => {
         The <code>variant</code> prop can be one of the following 3 strings:
       </BodyText>
 
-      <CodeDiv expand={false} highlighter='shiki' spacing>
+      <CodeDiv expand={false} highlighter="shiki" spacing>
         export type LoaderVariant = 'primary' | 'secondary' | 'inverted';
       </CodeDiv>
 
@@ -119,21 +119,19 @@ const ComponentsLoader: React.FC = () => {
         You can use the exported type <code>LoaderVariant</code> from <code>@elhub/ds-components</code>
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={loaderVariantsSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={loaderVariantsSource} codeHighlighter="shiki">
         <LoaderVariantsExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='large' id='properties' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="large" id="properties" level="2" spacing>
         Props table
       </Heading>
       <VerticalSpace />
 
       <BodyText spacing>
-        The <code>LoaderProps</code> interface extends <code>React.SVGProps&lt;SVGSVGElement&gt;</code>, as
-        the top level uses a <code>svg</code> tag. As such, you can pass{' '}
-        <Link href='https://developer.mozilla.org/en-US/docs/Web/API/SVGSVGElement'>SVGSVGElement</Link>{' '}
-        props.
+        The <code>LoaderProps</code> interface extends <code>React.SVGProps&lt;SVGSVGElement&gt;</code>, as the top level uses a <code>svg</code> tag. As such,
+        you can pass <Link href="https://developer.mozilla.org/en-US/docs/Web/API/SVGSVGElement">SVGSVGElement</Link> props.
       </BodyText>
 
       <VerticalSpace />
@@ -191,7 +189,7 @@ const ComponentsLoader: React.FC = () => {
         </Table.Body>
       </Table>
 
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

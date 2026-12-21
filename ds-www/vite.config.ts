@@ -12,7 +12,7 @@ export default defineConfig({
     // this ensures that the browser opens upon server start
     open: true,
     // this sets a default port to 4444
-    port: 4444
+    port: 4444,
   },
   build: {
     outDir: 'build',
@@ -21,17 +21,17 @@ export default defineConfig({
       output: {
         globals: {
           react: 'React',
-          'react-dom': 'ReactDOM'
-        }
-      }
-    }
+          'react-dom': 'ReactDOM',
+        },
+      },
+    },
   },
   resolve: {
     alias: {
       '@elhub/ds-components': resolve(__dirname, '../ds-components/src/dist.ts'),
       '@elhub/ds-css': resolve(__dirname, '../ds-css/src/index.css'),
       '@elhub/ds-graph': resolve(__dirname, '../ds-graph/src/index.ts'),
-      '@elhub/ds-icons': resolve(__dirname, '../ds-icons/src/dist.ts')
-    }
-  }
+      '@elhub/ds-icons': resolve(__dirname, '../ds-icons/src/dist.ts'),
+    },
+  },
 })

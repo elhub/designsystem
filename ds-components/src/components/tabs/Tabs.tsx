@@ -1,9 +1,10 @@
 import * as RadixTabs from '@radix-ui/react-tabs'
 import cl from 'clsx'
-import React, { forwardRef, HTMLAttributes } from 'react'
-import Tab, { TabType } from './Tab'
-import TabList, { TabListType } from './TabList'
-import TabPanel, { TabPanelType } from './TabPanel'
+import type React from 'react'
+import { forwardRef, type HTMLAttributes } from 'react'
+import Tab, { type TabType } from './Tab'
+import TabList, { type TabListType } from './TabList'
+import TabPanel, { type TabPanelType } from './TabPanel'
 
 export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'dir'> {
   children: React.ReactNode
@@ -26,29 +27,25 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChang
   selectionFollowsFocus?: boolean
 }
 
-interface TabsComponent extends React.ForwardRefExoticComponent<
-  TabsProps & React.RefAttributes<HTMLDivElement>
-> {
+interface TabsComponent extends React.ForwardRefExoticComponent<TabsProps & React.RefAttributes<HTMLDivElement>> {
   Tab: TabType
   List: TabListType
   Panel: TabPanelType
 }
 
-const Tabs = forwardRef<HTMLDivElement, TabsProps>(
-  ({ className, children, onChange, selectionFollowsFocus = false, ...rest }, ref) => {
-    return (
-      <RadixTabs.Root
-        {...rest}
-        ref={ref}
-        className={cl('eds-tabs', className)}
-        activationMode={selectionFollowsFocus ? 'automatic' : 'manual'}
-        onValueChange={onChange}
-      >
-        {children}
-      </RadixTabs.Root>
-    )
-  }
-) as TabsComponent
+const Tabs = forwardRef<HTMLDivElement, TabsProps>(({ className, children, onChange, selectionFollowsFocus = false, ...rest }, ref) => {
+  return (
+    <RadixTabs.Root
+      {...rest}
+      ref={ref}
+      className={cl('eds-tabs', className)}
+      activationMode={selectionFollowsFocus ? 'automatic' : 'manual'}
+      onValueChange={onChange}
+    >
+      {children}
+    </RadixTabs.Root>
+  )
+}) as TabsComponent
 
 Tabs.Tab = Tab
 Tabs.List = TabList

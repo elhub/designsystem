@@ -1,8 +1,8 @@
-import { ChangeEvent, useContext } from 'react'
-import { type CheckboxProps } from './Checkbox'
+import { type ChangeEvent, useContext } from 'react'
+import type { CheckboxProps } from './Checkbox'
 import { CheckboxGroupContext } from './CheckboxGroup'
 import { useFormItemContext } from '../form-item/useFormItemContext'
-import { type FormItemContextType } from '../form-item/FormItem'
+import type { FormItemContextType } from '../form-item/FormItem'
 
 type ExtendedInputProps = FormItemContextType['inputProps'] & {
   name?: string
@@ -31,7 +31,7 @@ const useCheckbox = (props: CheckboxProps): UseCheckboxProps => {
   if (checkboxGroup) {
     if (props.checked) {
       console.warn(
-        '`checked` is unsupported on <Checkbox> elements within a <CheckboxGroup>. Please set a `value` or `defaultValue` on <CheckboxGroup> instead.'
+        '`checked` is unsupported on <Checkbox> elements within a <CheckboxGroup>. Please set a `value` or `defaultValue` on <CheckboxGroup> instead.',
       )
     }
     if (props.value === undefined) {
@@ -46,17 +46,15 @@ const useCheckbox = (props: CheckboxProps): UseCheckboxProps => {
       ...inputProps,
       disabled: props.disabled || inputProps.disabled,
       checked: checkboxGroup?.value ? checkboxGroup.value.includes(props.value) : props.checked,
-      defaultChecked: checkboxGroup?.defaultValue
-        ? checkboxGroup.defaultValue.includes(props.value)
-        : props.defaultChecked,
+      defaultChecked: checkboxGroup?.defaultValue ? checkboxGroup.defaultValue.includes(props.value) : props.defaultChecked,
       onChange: (e: ChangeEvent<HTMLInputElement>): void => {
         props.onChange?.(e)
         if (checkboxGroup) {
           checkboxGroup.toggleValue(props.value)
         }
       },
-      type: 'checkbox'
-    }
+      type: 'checkbox',
+    },
   }
 }
 

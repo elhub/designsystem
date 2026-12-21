@@ -6,12 +6,12 @@ const outputStream = fs.createWriteStream('src/fonts/fonts-embed.css')
 
 const rl = readline.createInterface({
   input: inputStream,
-  crlfDelay: Infinity
+  crlfDelay: Infinity,
 })
 
 const reg = /^(.+url\(')(.+)('\) format\(')(.+)('\);)$/
 
-rl.on('line', function (line: string) {
+rl.on('line', (line: string) => {
   const match = line.match(reg)
   if (!match) {
     outputStream.write(line + '\n')
@@ -19,14 +19,6 @@ rl.on('line', function (line: string) {
     const file = match[2]
     const bitmap = fs.readFileSync('src/fonts/' + file)
     const converted = Buffer.from(bitmap).toString('base64')
-    outputStream.write(
-      match[1] +
-        'data:application/x-font-ttf;charset=utf-8;base64,' +
-        converted +
-        match[3] +
-        match[4] +
-        match[5] +
-        '\n'
-    )
+    outputStream.write(match[1] + 'data:application/x-font-ttf;charset=utf-8;base64,' + converted + match[3] + match[4] + match[5] + '\n')
   }
 })

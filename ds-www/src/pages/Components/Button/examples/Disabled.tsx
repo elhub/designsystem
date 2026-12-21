@@ -5,15 +5,15 @@ export const ButtonDisabledExample = () => {
     <FlexBaseSpacedDiv>
       <Button disabled>Submit recipe</Button>
       <HorizontalSpace />
-      <Button variant='secondary' disabled>
+      <Button variant="secondary" disabled>
         Submit recipe
       </Button>
       <HorizontalSpace />
-      <Button variant='tertiary' disabled>
+      <Button variant="tertiary" disabled>
         Submit recipe
       </Button>
       <HorizontalSpace />
-      <Button variant='caution' disabled>
+      <Button variant="caution" disabled>
         Delete recipe
       </Button>
     </FlexBaseSpacedDiv>

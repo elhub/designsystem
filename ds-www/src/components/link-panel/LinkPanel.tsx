@@ -1,10 +1,11 @@
 import { IconChevronRight as Next } from '@elhub/ds-icons'
 import cl, { type ClassValue } from 'clsx'
 import { Panel } from '@elhub/ds-components'
-import React, { forwardRef } from 'react'
+import type React from 'react'
+import { forwardRef } from 'react'
 import LinkPanelDescription, { type LinkPanelDescriptionType } from './LinkPanelDescription'
 import LinkPanelTitle, { type LinkPanelTitleType } from './LinkPanelTitle'
-import { type OverridableComponent } from '../../../../ds-components/src/util/index'
+import type { OverridableComponent } from '../../../../ds-components/src/util/index'
 import './link-panel.css'
 
 type LinkPanelVariant = 'primary' | 'secondary' | 'tertiary'
@@ -33,28 +34,26 @@ type LinkPanelComponent = OverridableComponent<LinkPanelProps> & {
   Description: LinkPanelDescriptionType
 }
 
-const LinkPanel: OverridableComponent<LinkPanelProps> = forwardRef(
-  ({ children, as = 'a', variant = 'primary', spacing = false, className, ...rest }, ref) => {
-    return (
-      <Panel
-        {...rest}
-        ref={ref}
-        as={as}
-        className={cl(
-          'eds-link-panel',
-          `eds-link-panel--${variant}`,
-          {
-            'eds-link-panel--spacing': spacing
-          },
-          className as ClassValue
-        )}
-      >
-        <div className='eds-link-panel__content'>{children}</div>
-        <Next size='medium' className='eds-link-panel__chevron' aria-hidden />
-      </Panel>
-    )
-  }
-)
+const LinkPanel: OverridableComponent<LinkPanelProps> = forwardRef(({ children, as = 'a', variant = 'primary', spacing = false, className, ...rest }, ref) => {
+  return (
+    <Panel
+      {...rest}
+      ref={ref}
+      as={as}
+      className={cl(
+        'eds-link-panel',
+        `eds-link-panel--${variant}`,
+        {
+          'eds-link-panel--spacing': spacing,
+        },
+        className as ClassValue,
+      )}
+    >
+      <div className="eds-link-panel__content">{children}</div>
+      <Next size="medium" className="eds-link-panel__chevron" aria-hidden />
+    </Panel>
+  )
+})
 
 LinkPanel.displayName = 'LinkPanel'
 

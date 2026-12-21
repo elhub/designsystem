@@ -59,19 +59,9 @@ export interface FormItemProps {
 }
 
 const FormItem = React.forwardRef<HTMLDivElement, FormItemProps>(
-  (
-    {
-      id: customId,
-      className,
-      error,
-      hideLabel = false,
-      size = 'medium',
-      inputProps,
-      children
-    }: FormItemProps,
-    ref
-  ) => {
-    const id = customId ?? useId()
+  ({ id: customId, className, error, hideLabel = false, size = 'medium', inputProps, children }: FormItemProps, ref) => {
+    const generatedId = useId()
+    const id = customId ?? generatedId
     const errorId = `${id}-error`
     const descriptionId = `${id}-description`
 
@@ -84,30 +74,29 @@ const FormItem = React.forwardRef<HTMLDivElement, FormItemProps>(
           error: {
             id: errorId,
             hasError,
-            message: error
+            message: error,
           },
           size,
           hideLabel,
           inputProps: {
             ...inputProps,
             'aria-invalid': hasError || undefined,
-            'aria-describedby':
-              [descriptionId, hasError ? errorId : null].filter(Boolean).join(' ') || undefined
+            'aria-describedby': [descriptionId, hasError ? errorId : null].filter(Boolean).join(' ') || undefined,
           },
-          descriptionId
+          descriptionId,
         }}
       >
         <div ref={ref} className={cl('eds-form-item', className)}>
           {children}
           {hasError && (
-            <div id={errorId} aria-relevant='additions removals' aria-live='polite'>
-              <ErrorMessage size='small'>{error}</ErrorMessage>
+            <div id={errorId} aria-relevant="additions removals" aria-live="polite">
+              <ErrorMessage size="small">{error}</ErrorMessage>
             </div>
           )}
         </div>
       </FormItemContext.Provider>
     )
-  }
+  },
 )
 
 FormItem.displayName = 'FormItem'

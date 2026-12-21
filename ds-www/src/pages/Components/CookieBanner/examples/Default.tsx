@@ -6,7 +6,7 @@ import {
   CookieBannerContent,
   CookieBannerDescription,
   CookieBannerTitle,
-  Link
+  Link,
 } from '@elhub/ds-components'
 import { useState } from 'react'
 
@@ -20,16 +20,15 @@ export const CookieBannerDefaultExample = () => {
         <CookieBanner>
           <CookieBannerTitle>Only necessary cookies - simple and straightforward</CookieBannerTitle>
           <CookieBannerDescription>
-            We only use cookies that are necessary for the website to function properly. By continuing to use
-            the site, you agree to their use.
+            We only use cookies that are necessary for the website to function properly. By continuing to use the site, you agree to their use.
           </CookieBannerDescription>
           <CookieBannerContent>
-            <Link external href='https://elhub.no/personvern-og-sikkerhet/'>
+            <Link external href="https://elhub.no/personvern-og-sikkerhet/">
               Learn more about privacy and cookies
             </Link>
           </CookieBannerContent>
-          <CookieBannerActions className='eds-cookie-banner__actions'>
-            <Button variant='primary' onClick={() => setShowBanner(false)}>
+          <CookieBannerActions className="eds-cookie-banner__actions">
+            <Button variant="primary" onClick={() => setShowBanner(false)}>
               Close
             </Button>
           </CookieBannerActions>

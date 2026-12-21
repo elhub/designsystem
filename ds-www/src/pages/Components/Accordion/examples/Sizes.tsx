@@ -35,15 +35,15 @@ export const AccordionSizesExample = () => {
     <FlexDiv style={{ justifyContent: 'space-evenly', width: '100%' }}>
       <PileCenterDiv>
         <BodyText>Medium</BodyText>
-        <RecipeAccordion size='medium' />
+        <RecipeAccordion size="medium" />
       </PileCenterDiv>
       <PileCenterDiv>
         <BodyText>Small</BodyText>
-        <RecipeAccordion size='small' />
+        <RecipeAccordion size="small" />
       </PileCenterDiv>
       <PileCenterDiv>
         <BodyText>Xsmall</BodyText>
-        <RecipeAccordion size='xsmall' />
+        <RecipeAccordion size="xsmall" />
       </PileCenterDiv>
     </FlexDiv>
   )

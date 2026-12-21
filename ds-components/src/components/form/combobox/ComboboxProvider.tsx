@@ -1,11 +1,11 @@
-import React, { forwardRef, useId } from 'react'
+import { forwardRef, useId } from 'react'
 import Combobox from './Combobox'
 import { FilteredOptionsProvider } from './FilteredOptions/filteredOptionsContext'
 import { InputContextProvider } from './Input/inputContext'
 import { SelectedOptionsProvider } from './SelectedOptions/SelectedOptionsContext'
 import { mapToComboboxOptionArray } from './combobox-utils'
 import { CustomOptionsProvider } from './customOptionsContext'
-import { type ComboboxProps } from './types'
+import type { ComboboxProps } from './types'
 
 /**
  * A component that allows the user to search in a list of options
@@ -55,7 +55,8 @@ const ComboboxProvider = forwardRef<HTMLInputElement, ComboboxProps>((props, ref
     ...rest
   } = props
 
-  const _id = id ?? useId()
+  const generatedId = useId()
+  const _id = id ?? generatedId
   const options = mapToComboboxOptionArray(externalOptions) ?? []
   const filteredOptions = mapToComboboxOptionArray(externalFilteredOptions)
   const selectedOptions = mapToComboboxOptionArray(externalSelectedOptions)
@@ -70,7 +71,7 @@ const ComboboxProvider = forwardRef<HTMLInputElement, ComboboxProps>((props, ref
         onChange,
         onClear,
         shouldAutocomplete,
-        size
+        size,
       }}
     >
       <CustomOptionsProvider value={{ isMultiSelect }}>
@@ -82,7 +83,7 @@ const ComboboxProvider = forwardRef<HTMLInputElement, ComboboxProps>((props, ref
             maxSelected,
             maxShown,
             onToggleSelected,
-            options
+            options,
           }}
         >
           <FilteredOptionsProvider
@@ -92,7 +93,7 @@ const ComboboxProvider = forwardRef<HTMLInputElement, ComboboxProps>((props, ref
               noResultsLabel,
               isListOpen,
               isLoading,
-              options
+              options,
             }}
           >
             <Combobox ref={ref} {...rest}>

@@ -1,6 +1,7 @@
 import { Button } from '@elhub/ds-components'
 import { IconValidationCheck as IconCheck } from '@elhub/ds-icons'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 
 interface CopyClipboardButtonProps {
   label?: string
@@ -9,12 +10,7 @@ interface CopyClipboardButtonProps {
   text: string | React.ReactNode
 }
 
-const CopyClipboardButton: React.FC<CopyClipboardButtonProps> = ({
-  label = 'Copy to clipboard',
-  size = 'small',
-  iconPosition = 'left',
-  text
-}) => {
+const CopyClipboardButton: React.FC<CopyClipboardButtonProps> = ({ label = 'Copy to clipboard', size = 'small', iconPosition = 'left', text }) => {
   const [copied, setCopied] = useState<boolean>(false)
 
   const copyClipboard = async (t: string | React.ReactNode): Promise<void> => {

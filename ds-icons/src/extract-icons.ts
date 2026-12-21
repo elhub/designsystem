@@ -35,8 +35,8 @@ const figma = async <T>(endpoint: string): Promise<T> => {
 
   const response = await fetch(`https://api.figma.com/v1/${endpoint}`, {
     headers: {
-      'X-Figma-Token': process.argv[2]
-    }
+      'X-Figma-Token': process.argv[2],
+    },
   })
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`)
@@ -54,19 +54,17 @@ const exportIcons = (): void => {
       --ref \
       --svgo-config "svgo.config.cjs" \
       --out-dir src/icons \
-      ../${iconsPathFromRoot}/svg`
+      ../${iconsPathFromRoot}/svg`,
   )
 }
 
 const toTitleCase = (str: string): string => {
-  return str
-    .replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.slice(1).toLowerCase())
-    .replace(/\s/g, '')
+  return str.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.slice(1).toLowerCase()).replace(/\s/g, '')
 }
 
 void (async () => {
-  const iconsRes = await figma<FigmaIconResponse>(`files/${figmaFileId}/nodes?ids=${figmaIconsId}`).catch(
-    (err) => console.error(`Failed to fetch nodes: ${err.message} (${err.status ?? 'Unknown status'})`)
+  const iconsRes = await figma<FigmaIconResponse>(`files/${figmaFileId}/nodes?ids=${figmaIconsId}`).catch((err) =>
+    console.error(`Failed to fetch nodes: ${err.message} (${err.status ?? 'Unknown status'})`),
   )
 
   if (!iconsRes?.nodes) {
@@ -83,13 +81,13 @@ void (async () => {
 
     return {
       id: node.id,
-      name: namePrefix + baseName
+      name: namePrefix + baseName,
     }
   })
 
   const iconIds = icons.map((icon) => icon.id).join(',')
-  const filesRes = await figma<FigmaImagesResponse>(`images/${figmaFileId}?ids=${iconIds}&format=svg`).catch(
-    (err) => console.error(`Failed to fetch files: ${err.message} (${err.status ?? 'Unknown status'})`)
+  const filesRes = await figma<FigmaImagesResponse>(`images/${figmaFileId}?ids=${iconIds}&format=svg`).catch((err) =>
+    console.error(`Failed to fetch files: ${err.message} (${err.status ?? 'Unknown status'})`),
   )
 
   const images = filesRes?.images
@@ -124,7 +122,7 @@ void (async () => {
       // Write to ds-icons/src/icons/svg/Icon.svg
       const filePath = path.join(svgFolder, `${matchingIcon.name.trim()}.svg`)
       fs.writeFileSync(filePath, imageRes)
-    })
+    }),
   )
 
   // Write TSX files

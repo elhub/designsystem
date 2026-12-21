@@ -1,7 +1,8 @@
 import cl, { type ClassValue } from 'clsx'
-import React, { forwardRef } from 'react'
+import type React from 'react'
+import { forwardRef } from 'react'
 import { IconNewtab } from '@elhub/ds-icons'
-import { type OverridableComponent } from 'util/index'
+import type { OverridableComponent } from 'util/index'
 
 type LinkVariant = 'default' | 'alternative'
 
@@ -30,30 +31,27 @@ export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement>
 }
 
 const Link: OverridableComponent<LinkProps> = forwardRef(
-  (
-    { as: Component = 'a', variant = 'default', external = false, children, disabled, className, ...rest },
-    ref
-  ) => (
+  ({ as: Component = 'a', variant = 'default', external = false, children, disabled, className, ...rest }, ref) => (
     <Component
       {...rest}
       href={disabled ? undefined : rest.href}
-      role='link'
+      role="link"
       aria-disabled={disabled}
       ref={ref}
       className={cl(
         'eds-link',
         {
           'eds-link--disabled': disabled,
-          'eds-link--alternative': variant === 'alternative'
+          'eds-link--alternative': variant === 'alternative',
         },
-        className as ClassValue
+        className as ClassValue,
       )}
       target={external ? '_blank' : '_self'}
     >
       {children}
-      {external && <IconNewtab size='xsmall' aria-hidden />}
+      {external && <IconNewtab size="xsmall" aria-hidden />}
     </Component>
-  )
+  ),
 )
 
 Link.displayName = 'Link'

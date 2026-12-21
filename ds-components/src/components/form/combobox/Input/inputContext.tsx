@@ -8,10 +8,10 @@ import React, {
   useRef,
   useState,
   type ReactNode,
-  useId
+  useId,
 } from 'react'
 import { useClientLayoutEffect } from '../../../../util'
-import { type FormItemProps, type FormItemContextType, FormItemSize } from '../../form-item/FormItem'
+import type { FormItemProps, FormItemContextType, FormItemSize } from '../../form-item/FormItem'
 import { useFormItemContext } from 'components/form/form-item/useFormItemContext'
 
 interface InputContextType extends FormItemContextType {
@@ -49,7 +49,7 @@ export const InputContextProvider = ({ children, value: props }: InputContextPro
     onChange: externalOnChange,
     onClear,
     size,
-    shouldAutocomplete
+    shouldAutocomplete,
   } = props
 
   const { id, inputProps, ...rest } = useFormItemContext()
@@ -58,9 +58,10 @@ export const InputContextProvider = ({ children, value: props }: InputContextPro
 
   const value = useMemo(() => String(externalValue ?? internalValue), [externalValue, internalValue])
 
+  const generatedId = useId()
   const _disabled = disabled || inputProps.disabled
   const _size = size ?? rest.size
-  const _id = externalId || id || useId()
+  const _id = externalId || id || generatedId
 
   const [searchTerm, setSearchTerm] = useState(value)
 
@@ -80,15 +81,12 @@ export const InputContextProvider = ({ children, value: props }: InputContextPro
       externalOnChange?.(event)
       setSearchTerm(newValue)
     },
-    [externalOnChange, externalValue]
+    [externalOnChange, externalValue],
   )
 
-  const setValue = useCallback(
-    (text: string) => {
-      setInternalValue(text)
-    },
-    [setInternalValue]
-  )
+  const setValue = useCallback((text: string) => {
+    setInternalValue(text)
+  }, [])
 
   const clearInput = useCallback(
     (event: React.KeyboardEvent<HTMLElement> | React.MouseEvent<HTMLElement>) => {
@@ -100,7 +98,7 @@ export const InputContextProvider = ({ children, value: props }: InputContextPro
       setInternalValue('')
       setSearchTerm('')
     },
-    [onClear]
+    [externalOnChange, onClear, setValue],
   )
 
   const focusInput = useCallback(() => {
@@ -120,7 +118,7 @@ export const InputContextProvider = ({ children, value: props }: InputContextPro
         id: _id,
         inputProps: {
           ...inputProps,
-          disabled: _disabled
+          disabled: _disabled,
         },
         size: _size,
         clearInput,
@@ -131,7 +129,7 @@ export const InputContextProvider = ({ children, value: props }: InputContextPro
         onChange,
         searchTerm,
         setSearchTerm,
-        shouldAutocomplete
+        shouldAutocomplete,
       }}
     >
       {children}

@@ -19,24 +19,20 @@ const ComponentsCombobox = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='Combobox' level='1' spacing>
+      <Heading size="large" id="Combobox" level="1" spacing>
         Combobox
       </Heading>
 
       <BodyText>
-        The Combobox component is a dropdown list for selecting options. It can be used for both single and
-        multiple selection. Long option lists are virtualized so only visible options are rendered.
+        The Combobox component is a dropdown list for selecting options. It can be used for both single and multiple selection. Long option lists are
+        virtualized so only visible options are rendered.
       </BodyText>
       <VerticalSpace />
-      <BodyText>
-        There are several features that make this component preferrable over the standard select component:
-      </BodyText>
+      <BodyText>There are several features that make this component preferrable over the standard select component:</BodyText>
       <VerticalSpace />
       <ul>
         <li>
-          <BodyText>
-            Allow de-selection of items. This means that we do not need to add a "none" option to the list.
-          </BodyText>
+          <BodyText>Allow de-selection of items. This means that we do not need to add a "none" option to the list.</BodyText>
         </li>
         <li>
           <BodyText> Allow creation of new items, if necessary </BodyText>
@@ -45,94 +41,88 @@ const ComponentsCombobox = () => {
           <BodyText> limit the number of options, either selected, or visible</BodyText>
         </li>
         <li>
-          <BodyText>
-            Compact multiple selected options into a single chip, so the component does not expand if
-            necessary
-          </BodyText>
+          <BodyText>Compact multiple selected options into a single chip, so the component does not expand if necessary</BodyText>
         </li>
       </ul>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='Combobox-type' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="Combobox-type" level="2" spacing>
         Combobox type
       </Heading>
 
-      <DemoableDiv alignContent='center' code={comboboxTypesAndSizesSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={comboboxTypesAndSizesSource} codeHighlighter="shiki">
         <ComboboxTypesAndSizesExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='Combobox-messages' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="Combobox-messages" level="2" spacing>
         Combobox messages
       </Heading>
 
-      <DemoableDiv alignContent='center' code={comboboxErrorMessageSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={comboboxErrorMessageSource} codeHighlighter="shiki">
         <ComboboxErrorMessageExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='Combobox-limits' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="Combobox-limits" level="2" spacing>
         Combobox limits
       </Heading>
 
-      <DemoableDiv alignContent='center' code={comboboxLimitsSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={comboboxLimitsSource} codeHighlighter="shiki">
         <ComboboxLimitsExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='Combobox-width-limit' level='2' spacing>
+      <Heading className="toc" size="medium" id="Combobox-width-limit" level="2" spacing>
         Combobox width limit
       </Heading>
 
-      <DemoableDiv alignContent='center' code={comboboxWidthLimitSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={comboboxWidthLimitSource} codeHighlighter="shiki">
         <ComboboxWidthLimitExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='Combobox-disabled' level='2' spacing>
+      <Heading className="toc" size="medium" id="Combobox-disabled" level="2" spacing>
         Combobox disabled
       </Heading>
 
-      <DemoableDiv alignContent='center' code={comboboxDisabledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={comboboxDisabledSource} codeHighlighter="shiki">
         <ComboboxDisabledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='Combobox-option-description' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="Combobox-option-description" level="2" spacing>
         Option description
       </Heading>
 
       <BodyText>
-        Give an option a <code>description</code> to show a second line below the label. Use it to tell
-        options with the same name apart. The input field shows only the label after selection. The filter
-        also matches the description.
+        Give an option a <code>description</code> to show a second line below the label. Use it to tell options with the same name apart. The input field shows
+        only the label after selection. The filter also matches the description.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={comboboxOptionDescriptionSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={comboboxOptionDescriptionSource} codeHighlighter="shiki">
         <ComboboxOptionDescriptionExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='Combobox-virtualization' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="Combobox-virtualization" level="2" spacing>
         Virtualization
       </Heading>
 
-      <BodyText>
-        This Combobox contains 10,000 options, but only the options around the visible viewport are rendered.
-      </BodyText>
+      <BodyText>This Combobox contains 10,000 options, but only the options around the visible viewport are rendered.</BodyText>
 
-      <DemoableDiv alignContent='center' code={comboboxVirtualizationSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={comboboxVirtualizationSource} codeHighlighter="shiki">
         <ComboboxVirtualizationExample />
       </DemoableDiv>
 
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
 
-      <Heading className='toc' size='large' id='properties' level='2' spacing>
+      <Heading className="toc" size="large" id="properties" level="2" spacing>
         Props table
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <Table>
         <Table.Header>
@@ -152,9 +142,7 @@ const ComponentsCombobox = () => {
             <Table.DataCell>
               <code>{`string[] | {label: string, value: string, description?: string}[]`}</code>
             </Table.DataCell>
-            <Table.DataCell>
-              Options in the list. The optional description shows on a second line below the label.
-            </Table.DataCell>
+            <Table.DataCell>Options in the list. The optional description shows on a second line below the label.</Table.DataCell>
             <Table.DataCell>Yes</Table.DataCell>
             <Table.DataCell></Table.DataCell>
           </Table.Row>

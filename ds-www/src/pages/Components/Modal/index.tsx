@@ -1,6 +1,6 @@
 import { BodyText, Heading, Link, Table, VerticalSpace } from '@elhub/ds-components'
 import DemoableDiv from 'components/DemoableDiv/DemoableDiv'
-import React from 'react'
+import type React from 'react'
 import { ModalAnchoredExample } from './examples/Anchored'
 import modalAnchoredSource from './examples/Anchored.tsx?raw'
 import { ModalDefaultExample } from './examples/Default'
@@ -10,18 +10,17 @@ const ComponentsHome: React.FC = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='modal' level='1' spacing>
+      <Heading size="large" id="modal" level="1" spacing>
         Modal
       </Heading>
       <VerticalSpace />
       <BodyText>
-        The <code>Modal</code> component 'steals' the user attention to solve a situation before proceeding.
-        Modals are aggressive elements that interrupt the user's workflow, so use them if there is something
-        important to address, otherwise think of other wfays to prompt the user.
+        The <code>Modal</code> component 'steals' the user attention to solve a situation before proceeding. Modals are aggressive elements that interrupt the
+        user's workflow, so use them if there is something important to address, otherwise think of other wfays to prompt the user.
       </BodyText>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='modal-composition' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="modal-composition" level="2" spacing>
         Composition
       </Heading>
       <BodyText>
@@ -30,61 +29,58 @@ const ComponentsHome: React.FC = () => {
       <BodyText>
         <ul>
           <li>
-            <code>Modal.Header</code>: This is the top section of the modal, containing the title of the
-            modal. It helps users understand the purpose of the modal. It can also contain a description of
-            the modal's content.
+            <code>Modal.Header</code>: This is the top section of the modal, containing the title of the modal. It helps users understand the purpose of the
+            modal. It can also contain a description of the modal's content.
           </li>
           <li>
-            <code>Modal.Content</code>: This is the main content area of the modal. It can contain any type of
-            content, such as text, forms, images, etc. This is where you provide the information or inputs
-            that the user needs.
+            <code>Modal.Content</code>: This is the main content area of the modal. It can contain any type of content, such as text, forms, images, etc. This
+            is where you provide the information or inputs that the user needs.
           </li>
           <li>
-            <code>Modal.Footer</code>: This is the bottom section of the modal. It usually contains actions
-            related to the modal's content, such as buttons to submit a form, or to close the modal.
+            <code>Modal.Footer</code>: This is the bottom section of the modal. It usually contains actions related to the modal's content, such as buttons to
+            submit a form, or to close the modal.
           </li>
           <li>
-            <code>Close button</code>: This is a button that allows the user to close the modal. It placed in
-            the top right corner of the modal and is set by default and toggled by the <em>closeButton</em>{' '}
-            prop
+            <code>Close button</code>: This is a button that allows the user to close the modal. It placed in the top right corner of the modal and is set by
+            default and toggled by the <em>closeButton</em> prop
           </li>
         </ul>
       </BodyText>
       <VerticalSpace />
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='modal-default' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="modal-default" level="2" spacing>
         Default component
       </Heading>
       <VerticalSpace />
 
       <BodyText>The default modal attaches itself at the body element level.</BodyText>
 
-      <DemoableDiv alignContent='center' code={modalDefaultSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={modalDefaultSource} codeHighlighter="shiki">
         <ModalDefaultExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='modal-container' level='2' spacing>
+      <Heading className="toc" size="medium" id="modal-container" level="2" spacing>
         Anchoring modal's container
       </Heading>
 
       <VerticalSpace />
 
-      <DemoableDiv alignContent='center' code={modalAnchoredSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={modalAnchoredSource} codeHighlighter="shiki">
         <ModalAnchoredExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='large' id='properties' level='2' spacing>
+      <Heading className="toc" size="large" id="properties" level="2" spacing>
         Props table
       </Heading>
       <VerticalSpace />
       <BodyText>
         The <code>ModalProps</code> uses the <code>ReactModal</code> component from the{' '}
-        <Link href='https://www.npmjs.com/package/react-modal'>react-modal package</Link>.
+        <Link href="https://www.npmjs.com/package/react-modal">react-modal package</Link>.
       </BodyText>
       <VerticalSpace />
       <Table>
@@ -218,7 +214,7 @@ const ComponentsHome: React.FC = () => {
         </Table.Body>
       </Table>
 
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

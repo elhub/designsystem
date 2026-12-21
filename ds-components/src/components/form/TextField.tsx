@@ -4,7 +4,7 @@ import { BodyText } from 'components/typography'
 import { omit } from 'util/index'
 import { IconViewOff, IconViewOn, type SvgIconProps } from '@elhub/ds-icons'
 import { useFormItemContext } from './form-item/useFormItemContext'
-import { type FormItemProps } from './form-item'
+import type { FormItemProps } from './form-item'
 
 export interface TextFieldProps extends FormItemProps, Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
   /**
@@ -39,12 +39,7 @@ export interface TextFieldProps extends FormItemProps, Omit<InputHTMLAttributes<
 }
 
 const TextField = forwardRef<HTMLInputElement, TextFieldProps>((props, ref) => {
-  const {
-    id: contextId,
-    error: { hasError: formItemError } = {},
-    size: formItemSize,
-    inputProps
-  } = useFormItemContext()
+  const { id: contextId, error: { hasError: formItemError } = {}, size: formItemSize, inputProps } = useFormItemContext()
 
   const { id, disabled, error, className, htmlSize, unit, icon: Icon, size, type = 'text', ...rest } = props
 
@@ -65,32 +60,32 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>((props, ref) => {
         'eds-form-item',
         `eds-form-item--${_size}`,
         {
-          'eds-text-field--error': hasError
+          'eds-text-field--error': hasError,
         },
-        className
+        className,
       )}
     >
-      <div className='eds-text-field__input-container'>
+      <div className="eds-text-field__input-container">
         {!!Icon && (
-          <div className='eds-text-field__icon'>
+          <div className="eds-text-field__icon">
             <Icon />
           </div>
         )}
         {!!unit && (
-          <BodyText as='span' size='small' className='eds-text-field__unit'>
+          <BodyText as="span" size="small" className="eds-text-field__unit">
             {unit}
           </BodyText>
         )}
         {type === 'password' && (
           <button
-            type='button'
+            type="button"
             onClick={() => {
               setPasswordVisible(!isPasswordVisible)
             }}
-            className='eds-text-field__toggle-password'
+            className="eds-text-field__toggle-password"
             aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}
           >
-            {isPasswordVisible ? <IconViewOff size='xsmall' /> : <IconViewOn size='xsmall' />}
+            {isPasswordVisible ? <IconViewOff size="xsmall" /> : <IconViewOn size="xsmall" />}
           </button>
         )}
         <input
@@ -104,7 +99,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>((props, ref) => {
             'eds-text-field__input',
             'eds-body-text',
             `eds-body-text--${_size === 'small' ? 'small' : 'medium'}`,
-            `eds-text-field__input--${_size}`
+            `eds-text-field__input--${_size}`,
           )}
           size={htmlSize}
         />

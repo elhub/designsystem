@@ -1,5 +1,6 @@
 import cl from 'clsx'
-import React, { useRef, useState } from 'react'
+import type React from 'react'
+import { useRef, useState } from 'react'
 
 interface ComboboxWrapperProps {
   children: React.ReactNode
@@ -13,15 +14,7 @@ interface ComboboxWrapperProps {
   toggleListButtonRef: React.RefObject<HTMLButtonElement | null>
 }
 
-const ComboboxWrapper: React.FC<ComboboxWrapperProps> = ({
-  children,
-  className,
-  hasError,
-  inputProps,
-  inputSize,
-  toggleIsListOpen,
-  toggleListButtonRef
-}) => {
+const ComboboxWrapper: React.FC<ComboboxWrapperProps> = ({ children, className, hasError, inputProps, inputSize, toggleIsListOpen, toggleListButtonRef }) => {
   const wrapperRef = useRef<HTMLDivElement | null>(null)
   const [hasFocusWithin, setHasFocusWithin] = useState(false)
 
@@ -40,12 +33,13 @@ const ComboboxWrapper: React.FC<ComboboxWrapperProps> = ({
   }
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: container tracks focus-within of child controls
     <div
       ref={wrapperRef}
       className={cl(className, 'eds-form-item', `eds-form-item--${inputSize}`, {
         'eds-combobox--error': hasError,
         'eds-combobox--disabled': !!inputProps.disabled,
-        'eds-combobox--focused': hasFocusWithin
+        'eds-combobox--focused': hasFocusWithin,
       })}
       onFocus={onFocusInsideWrapper}
       onBlur={onBlurWrapper}

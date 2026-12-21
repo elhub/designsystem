@@ -4,9 +4,9 @@ export const TextFieldUnitExample = () => {
   return (
     <>
       <FlexStartDiv>
-        <FormItem id='unit'>
+        <FormItem id="unit">
           <FormItemLabel>Large</FormItemLabel>
-          <TextField unit='kWh' />
+          <TextField unit="kWh" />
         </FormItem>
       </FlexStartDiv>
     </>

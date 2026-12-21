@@ -1,15 +1,6 @@
 import { arrow as flArrow, autoUpdate, flip, hide, shift, useFloating } from '@floating-ui/react-dom'
 import cl from 'clsx'
-import React, {
-  cloneElement,
-  forwardRef,
-  type HTMLAttributes,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState
-} from 'react'
+import React, { cloneElement, forwardRef, type HTMLAttributes, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { mergeRefs } from 'react-merge-refs'
 import { composeEventHandlers, useEventListener, useId } from 'util/index'
 import Portal from './portal'
@@ -61,20 +52,8 @@ export interface TooltipProps extends Omit<HTMLAttributes<HTMLDivElement>, 'cont
 
 const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
   (
-    {
-      children,
-      className,
-      arrow: _arrow = true,
-      placement: _placement = 'top',
-      open,
-      defaultOpen = false,
-      offset: _offset,
-      content,
-      delay = 150,
-      id,
-      ...rest
-    },
-    ref
+    { children, className, arrow: _arrow = true, placement: _placement = 'top', open, defaultOpen = false, offset: _offset, content, delay = 150, id, ...rest },
+    ref,
   ) => {
     const arrowRef = useRef<HTMLDivElement | null>(null)
     const mainRef = useRef<HTMLDivElement | null>(null)
@@ -91,18 +70,14 @@ const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
       update,
       placement,
       refs,
-      middlewareData: { arrow: { x: arrowX, y: arrowY } = {}, hide: { referenceHidden } = {} }
+      middlewareData: { arrow: { x: arrowX, y: arrowY } = {}, hide: { referenceHidden } = {} },
     } = useFloating({
       placement: _placement,
-      middleware: [
-        shift(),
-        flip({ padding: 5, fallbackPlacements: ['bottom', 'top'] }),
-        flArrow({ element: arrowRef, padding: 5 }),
-        hide()
-      ]
+      middleware: [shift(), flip({ padding: 5, fallbackPlacements: ['bottom', 'top'] }), flArrow({ element: arrowRef, padding: 5 }), hide()],
     })
 
     /* https://floating-ui.com/docs/react-dom#updating */
+    // biome-ignore lint/correctness/useExhaustiveDependencies: re-attach autoUpdate when tooltip opens
     useEffect(() => {
       if (!refs.reference.current || !refs.floating.current) {
         return
@@ -116,7 +91,7 @@ const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
       window.clearTimeout(openTimerRef.current)
       window.clearTimeout(leaveTimerRef.current)
       setIsOpen(true)
-    }, [setIsOpen])
+    }, [])
 
     const handleDelayedOpen = useCallback(() => {
       window.clearTimeout(openTimerRef.current)
@@ -124,14 +99,14 @@ const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
       openTimerRef.current = window.setTimeout(() => {
         setIsOpen(true)
       }, delay)
-    }, [delay, setIsOpen])
+    }, [delay])
 
     const handleClose = useCallback(() => {
       window.clearTimeout(openTimerRef.current)
       leaveTimerRef.current = window.setTimeout(() => {
         setIsOpen(false)
       }, 50)
-    }, [setIsOpen])
+    }, [])
 
     const handleMouseUp = useCallback(() => (isMouseDownRef.current = false), [])
 
@@ -149,7 +124,7 @@ const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
 
     useEventListener(
       'keydown',
-      useCallback((e: KeyboardEvent) => e.key === 'Escape' && handleClose(), [handleClose])
+      useCallback((e: KeyboardEvent) => e.key === 'Escape' && handleClose(), [handleClose]),
     )
 
     /* https://floating-ui.com/docs/react-dom#stable-ref-prop */
@@ -162,13 +137,10 @@ const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
     }
 
     return (
-      <div className='eds-tooltip-wrapper' ref={mainRef}>
+      <div className="eds-tooltip-wrapper" ref={mainRef}>
         {cloneElement(children, {
           ...children.props,
-          'aria-describedby':
-            (open ?? isOpen)
-              ? cl(ariaId, children?.props['aria-describedby'])
-              : children?.props['aria-describedby'],
+          'aria-describedby': (open ?? isOpen) ? cl(ariaId, children?.props['aria-describedby']) : children?.props['aria-describedby'],
           ref: mergeRefs([children.props.ref, refs.reference]),
           onMouseEnter: composeEventHandlers(children.props.onMouseEnter, handleDelayedOpen),
           onMouseLeave: composeEventHandlers(children.props.onMouseLeave, handleClose),
@@ -177,15 +149,12 @@ const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
             return (
               document &&
               document.addEventListener('mouseup', handleMouseUp, {
-                once: true
+                once: true,
               })
             )
           }),
-          onFocus: composeEventHandlers(
-            children.props.onFocus,
-            () => !isMouseDownRef.current && handleOpen()
-          ),
-          onBlur: composeEventHandlers(children.props.onBlur, handleClose)
+          onFocus: composeEventHandlers(children.props.onFocus, () => !isMouseDownRef.current && handleOpen()),
+          onBlur: composeEventHandlers(children.props.onBlur, handleClose),
         })}
         {(open ?? isOpen) && (
           <Portal anchorEl={mainRef.current}>
@@ -195,26 +164,26 @@ const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
               className={cl('eds-tooltip', 'eds-body-text eds-body-text--small', className)}
               onMouseEnter={handleOpen}
               onMouseLeave={handleClose}
-              role='tooltip'
+              role="tooltip"
               id={ariaId}
               style={{
                 position: 'absolute',
                 top: y ?? '',
                 left: x ?? '',
-                visibility: referenceHidden ? 'hidden' : 'visible'
+                visibility: referenceHidden ? 'hidden' : 'visible',
               }}
               data-side={placement}
             >
               <div
-                className='eds-tooltip__inner'
+                className="eds-tooltip__inner"
                 style={{
                   // @ts-expect-error - placement is always a valid value
                   [{
                     top: 'marginBottom',
                     right: 'marginLeft',
                     bottom: 'marginTop',
-                    left: 'marginRight'
-                  }[placement]]: _offset || (_arrow ? 6 : 2)
+                    left: 'marginRight',
+                  }[placement]]: _offset || (_arrow ? 6 : 2),
                 }}
               >
                 {content}
@@ -223,7 +192,7 @@ const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
                     ref={(node) => {
                       arrowRef.current = node
                     }}
-                    className='eds-tooltip__arrow'
+                    className="eds-tooltip__arrow"
                     style={{
                       left: arrowX != null ? `${arrowX}px` : '',
                       top: arrowY != null ? `${arrowY}px` : '',
@@ -234,8 +203,8 @@ const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
                         top: 'bottom',
                         right: 'left',
                         bottom: 'top',
-                        left: 'right'
-                      }[placement]]: '-3.5px'
+                        left: 'right',
+                      }[placement]]: '-3.5px',
                     }}
                   />
                 )}
@@ -245,7 +214,7 @@ const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
         )}
       </div>
     )
-  }
+  },
 )
 
 Tooltip.displayName = 'Tooltip'

@@ -1,17 +1,17 @@
 import { BodyText, Heading, VerticalSpace, Table } from '@elhub/ds-components'
 import DemoableDiv from 'components/DemoableDiv/DemoableDiv'
-import React from 'react'
+import type React from 'react'
 import { DropdownDefaultExample } from './examples/Default'
 import dropdownDefaultSource from './examples/Default.tsx?raw'
 
 const ComponentsDropdown: React.FC = () => {
   return (
     <>
-      <VerticalSpace size='3' />
-      <Heading size='large' id='Dropdown' level='1' spacing>
+      <VerticalSpace size="3" />
+      <Heading size="large" id="Dropdown" level="1" spacing>
         Dropdown
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
       <BodyText>
         The <code>Dropdown</code> component generates a contextual menu.
       </BodyText>
@@ -26,8 +26,7 @@ const ComponentsDropdown: React.FC = () => {
         </li>
         <li>
           <BodyText>
-            <code>Dropdown.Menu</code>, for the contextual menu container, based on the <code>Popover</code>{' '}
-            component.
+            <code>Dropdown.Menu</code>, for the contextual menu container, based on the <code>Popover</code> component.
           </BodyText>
         </li>
         <li>
@@ -37,20 +36,17 @@ const ComponentsDropdown: React.FC = () => {
         </li>
         <li>
           <BodyText>
-            <code>Dropdown.Menu.GroupedList</code>, for a grouped menu list, based on the <code>dl</code>{' '}
-            element.
+            <code>Dropdown.Menu.GroupedList</code>, for a grouped menu list, based on the <code>dl</code> element.
           </BodyText>
         </li>
         <li>
           <BodyText>
-            <code>Dropdown.Menu.GroupedList.Heading</code>, for a grouped menu list header, based on the{' '}
-            <code>dt</code> element.
+            <code>Dropdown.Menu.GroupedList.Heading</code>, for a grouped menu list header, based on the <code>dt</code> element.
           </BodyText>
         </li>
         <li>
           <BodyText>
-            <code>Dropdown.Menu.GroupedList.Item</code>, for a grouped menu list item, based on the{' '}
-            <code>dd</code> element.
+            <code>Dropdown.Menu.GroupedList.Item</code>, for a grouped menu list item, based on the <code>dd</code> element.
           </BodyText>
         </li>
         <li>
@@ -65,24 +61,24 @@ const ComponentsDropdown: React.FC = () => {
         </li>
       </ul>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='Dropdown-default' level='2' spacing>
+      <Heading className="toc" size="medium" id="Dropdown-default" level="2" spacing>
         Default component
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <BodyText>
         This example illustrates how all the <code>Dropdown</code> components work.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={dropdownDefaultSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={dropdownDefaultSource} codeHighlighter="shiki">
         <DropdownDefaultExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='large' id='properties' level='2' spacing>
+      <Heading className="toc" size="large" id="properties" level="2" spacing>
         Props table
       </Heading>
 
@@ -128,9 +124,9 @@ const ComponentsDropdown: React.FC = () => {
         </Table.Body>
       </Table>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='properties-menu' level='2' spacing>
+      <Heading className="toc" size="medium" id="properties-menu" level="2" spacing>
         Menu Props table
       </Heading>
 
@@ -168,8 +164,7 @@ const ComponentsDropdown: React.FC = () => {
               <code>'fixed' | 'absolute'</code>
             </Table.DataCell>
             <Table.DataCell>
-              Popover positioning strategy - use 'fixed' if you have problems with the component when parent
-              container has a position property not relative.
+              Popover positioning strategy - use 'fixed' if you have problems with the component when parent container has a position property not relative.
             </Table.DataCell>
             <Table.DataCell>No</Table.DataCell>
             <Table.DataCell>
@@ -182,8 +177,8 @@ const ComponentsDropdown: React.FC = () => {
             </Table.DataCell>
             <Table.DataCell>
               <code>
-                'top' | 'bottom' | 'right' | 'left' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end'
-                | 'right-start' | 'right-end' | 'left-start' | 'left-end'
+                'top' | 'bottom' | 'right' | 'left' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end' | 'right-start' | 'right-end' | 'left-start' |
+                'left-end'
               </code>
             </Table.DataCell>
             <Table.DataCell>Default dialog-placement on open</Table.DataCell>
@@ -208,7 +203,7 @@ const ComponentsDropdown: React.FC = () => {
         </Table.Body>
       </Table>
 
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

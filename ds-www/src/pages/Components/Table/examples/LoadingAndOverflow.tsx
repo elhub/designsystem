@@ -2,7 +2,7 @@ import { Table } from '@elhub/ds-components'
 
 export const TableLoadingAndOverflowExample = () => (
   <Table.ScrollContainer>
-    <Table fit='content' aria-busy='true'>
+    <Table fit="content" aria-busy="true">
       <Table.Header>
         <Table.Row>
           <Table.ColumnHeader>Settlement period</Table.ColumnHeader>

@@ -19,8 +19,8 @@
     font-size: var(--www-demoablediv-font-size);
     color: var(--www-demoablediv-color-text);
     border: 1px solid var(--www-demoablediv-color-border);
-
 }
+
 .www-demoablediv .area--transparent {
     background: repeating-conic-gradient(
             var(--www-demoablediv-color-background-2) 0 90deg,

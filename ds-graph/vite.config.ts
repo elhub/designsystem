@@ -14,13 +14,13 @@ export default defineConfig({
     // this ensures that the browser opens upon server start
     open: true,
     // this sets a default port to 5555
-    port: 5555
+    port: 5555,
   },
   build: {
     lib: {
       // this is the entry point for the library
       entry: resolve(__dirname, 'src/dist.ts'),
-      name: 'ds-graph'
+      name: 'ds-graph',
     },
     rollupOptions: {
       // make sure to externalize deps that shouldn't be bundled
@@ -30,9 +30,9 @@ export default defineConfig({
           react: 'React',
           'react-dom': 'ReactDOM',
           'react/jsx-runtime': 'ReactJsxRuntime',
-          'styled-components': 'styled'
-        }
-      }
-    }
-  }
+          'styled-components': 'styled',
+        },
+      },
+    },
+  },
 })

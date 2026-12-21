@@ -5,7 +5,7 @@ export const TextAreaDisabledExample = () => {
     <>
       <FormItem>
         <FormItemLabel>Disabled</FormItemLabel>
-        <Textarea placeholder='This is placeholder text' disabled />
+        <Textarea placeholder="This is placeholder text" disabled />
       </FormItem>
     </>
   )

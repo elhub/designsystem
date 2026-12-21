@@ -10,7 +10,7 @@ import {
   SelectContent,
   SelectItem,
   Switch,
-  TextField
+  TextField,
 } from '@elhub/ds-components'
 import { useState } from 'react'
 
@@ -22,7 +22,7 @@ const options = [
   { label: 'Boat', value: 'boat' },
   { label: 'Airplane', value: 'airplane' },
   { label: 'Helicopter', value: 'helicopter' },
-  { label: 'Submarine', value: 'submarine' }
+  { label: 'Submarine', value: 'submarine' },
 ]
 
 export const FormItemDisabledExample = () => {
@@ -39,19 +39,17 @@ export const FormItemDisabledExample = () => {
         <FormItemLabel>Combobox</FormItemLabel>
         <Combobox
           options={options}
-          onToggleSelected={(option: string, isSelected: boolean) =>
-            setSelectedOptions(isSelected ? [option] : [])
-          }
+          onToggleSelected={(option: string, isSelected: boolean) => setSelectedOptions(isSelected ? [option] : [])}
           selectedOptions={options.filter((option) => selectedOptions.includes(option.value))}
         />
       </FormItem>
       <FormItem inputProps={inputProps}>
         <FormItemLabel>Provide some feedback</FormItemLabel>
-        <Select placeholder='Select a cake'>
+        <Select placeholder="Select a cake">
           <SelectContent>
-            <SelectItem value='chocolateCake'>Chocolate cake</SelectItem>
-            <SelectItem value='cheeseCake'>Cheesecake</SelectItem>
-            <SelectItem value='carrotCake'>Carrot cake</SelectItem>
+            <SelectItem value="chocolateCake">Chocolate cake</SelectItem>
+            <SelectItem value="cheeseCake">Cheesecake</SelectItem>
+            <SelectItem value="carrotCake">Carrot cake</SelectItem>
           </SelectContent>
         </Select>
       </FormItem>

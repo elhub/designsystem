@@ -4,12 +4,12 @@ export const LoaderVariantsExample = () => {
   return (
     <FlexEndDiv>
       <PileCenterDiv>
-        <Loader size='large' variant='primary' />
+        <Loader size="large" variant="primary" />
         <span>Primary</span>
       </PileCenterDiv>
       <HorizontalSpace />
       <PileCenterDiv>
-        <Loader size='large' variant='secondary' />
+        <Loader size="large" variant="secondary" />
         <span>Secondary</span>
       </PileCenterDiv>
     </FlexEndDiv>

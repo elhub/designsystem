@@ -22,7 +22,7 @@ const options: ComboboxOption[] = [
   { label: 'Boat', value: 'boat' },
   { label: 'Airplane', value: 'airplane' },
   { label: 'Helicopter', value: 'helicopter' },
-  { label: 'Submarine', value: 'submarine' }
+  { label: 'Submarine', value: 'submarine' },
 ]
 
 export const ComboboxWidthLimitExample = () => {
@@ -32,18 +32,16 @@ export const ComboboxWidthLimitExample = () => {
     <FormItem>
       <FormItemLabel>400px combobox with a wider dropdown list</FormItemLabel>
       <StyledCombobox
-        size='medium'
+        size="medium"
         options={options}
-        listClassName='wide-options'
+        listClassName="wide-options"
         isMultiSelect
-        placeholder='Select an option'
-        noResultsLabel='No results'
+        placeholder="Select an option"
+        noResultsLabel="No results"
         selectedOptions={selectedOptions}
         onToggleSelected={(option, isSelected) =>
           setSelectedOptions((currentOptions) =>
-            isSelected
-              ? [...currentOptions, ...options.filter(({ value }) => value === option)]
-              : currentOptions.filter(({ value }) => value !== option)
+            isSelected ? [...currentOptions, ...options.filter(({ value }) => value === option)] : currentOptions.filter(({ value }) => value !== option),
           )
         }
       />

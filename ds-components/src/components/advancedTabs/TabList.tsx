@@ -1,6 +1,7 @@
 import { TabsList } from '@radix-ui/react-tabs'
 import cl from 'clsx'
-import React, { forwardRef } from 'react'
+import type React from 'react'
+import { forwardRef } from 'react'
 
 interface TabListProps extends React.HTMLAttributes<HTMLDivElement> {
   /**

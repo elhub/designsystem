@@ -3,7 +3,7 @@ import React, { forwardRef, useId, type InputHTMLAttributes } from 'react'
 import { omit } from 'util/index'
 import useCheckbox from './useCheckbox'
 import { FormItemLabel, type FormItemProps } from '../form-item'
-import { type AllowedCheckboxValue } from './CheckboxGroup'
+import type { AllowedCheckboxValue } from './CheckboxGroup'
 
 export type CheckboxProps = FormItemProps &
   Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'value' | 'defaultValue'> & {
@@ -32,7 +32,8 @@ export type CheckboxProps = FormItemProps &
 const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>((props, ref) => {
   const { inputProps, error, hideLabel, size } = useCheckbox(props)
 
-  const _id = props.id ?? useId()
+  const generatedId = useId()
+  const _id = props.id ?? generatedId
   const _disabled = props.disabled || inputProps.disabled
   const _error = props.error || !!error?.hasError
   const _hideLabel = props.hideLabel ?? hideLabel
@@ -41,21 +42,12 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>((props, ref) => {
     <div
       className={cl(props.className, 'eds-checkbox', `eds-checkbox--${size}`, {
         'eds-checkbox--error': _error,
-        'eds-checkbox--disabled': _disabled
+        'eds-checkbox--disabled': _disabled,
       })}
       style={props.style ?? {}}
     >
       <input
-        {...omit(props, [
-          'children',
-          'size',
-          'error',
-          'warning',
-          'description',
-          'hideLabel',
-          'indeterminate',
-          'errorId'
-        ])}
+        {...omit(props, ['children', 'size', 'error', 'warning', 'description', 'hideLabel', 'indeterminate', 'errorId'])}
         {...inputProps}
         id={_id}
         ref={(el) => {
@@ -68,11 +60,11 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>((props, ref) => {
             ref.current = el
           }
         }}
-        type='checkbox'
-        className='eds-checkbox__input'
+        type="checkbox"
+        className="eds-checkbox__input"
         aria-checked={props.indeterminate ? 'mixed' : inputProps.checked}
       />
-      <FormItemLabel htmlFor={_id} size={size} weight='regular' className='eds-checkbox__label'>
+      <FormItemLabel htmlFor={_id} size={size} weight="regular" className="eds-checkbox__label">
         <div className={cl('eds-checkbox__content', { 'eds-sr-only': _hideLabel })}>{props.children}</div>
       </FormItemLabel>
     </div>

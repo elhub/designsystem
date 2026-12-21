@@ -1,7 +1,8 @@
-import React, { forwardRef } from 'react'
+import type React from 'react'
+import { forwardRef } from 'react'
 import cl from 'clsx'
-import GroupedHeading, { GroupedHeadingType } from './Heading'
-import GroupedItem, { GroupedItemType } from './Item'
+import GroupedHeading, { type GroupedHeadingType } from './Heading'
+import GroupedItem, { type GroupedItemType } from './Item'
 
 interface GroupedListProps extends React.HTMLAttributes<HTMLDListElement> {
   /**
@@ -10,9 +11,7 @@ interface GroupedListProps extends React.HTMLAttributes<HTMLDListElement> {
   children: React.ReactNode
 }
 
-export interface GroupedListType extends React.ForwardRefExoticComponent<
-  GroupedListProps & React.RefAttributes<HTMLDListElement>
-> {
+export interface GroupedListType extends React.ForwardRefExoticComponent<GroupedListProps & React.RefAttributes<HTMLDListElement>> {
   Heading: GroupedHeadingType
   Item: GroupedItemType
 }

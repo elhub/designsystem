@@ -6,7 +6,8 @@ import ToC from 'components/ToC/ToC'
 import useHeadings, { type HeadingElement } from 'hooks/useHeadings'
 import useScrollSpy from 'hooks/useScrollSpy'
 import { isEmpty } from 'lodash'
-import React, { useRef } from 'react'
+import type React from 'react'
+import { useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import styled from 'styled-components'
 
@@ -53,8 +54,8 @@ const TopContainer: React.FC<TopContainerProps> = ({ children }: TopContainerPro
     {
       root: null, // default, use viewport
       rootMargin: '0px',
-      threshold: 0.5 // half of item height
-    }
+      threshold: 0.5, // half of item height
+    },
   )
 
   const currentPage = pathname.split('/')[1] ?? ''
@@ -68,7 +69,7 @@ const TopContainer: React.FC<TopContainerProps> = ({ children }: TopContainerPro
         <FlexCenterDiv style={{ flex: 1, justifyContent: 'space-between' }}>
           <Link
             style={{ textDecoration: 'none' }}
-            href='#home'
+            href="#home"
             onClick={() => {
               navigate('/')
             }}

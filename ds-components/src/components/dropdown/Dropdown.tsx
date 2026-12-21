@@ -48,7 +48,7 @@ const Dropdown = (({ children, onSelect, closeOnSelect = true }) => {
           if (closeOnSelect) {
             setIsOpen(false)
           }
-        }
+        },
       }}
     >
       {children}

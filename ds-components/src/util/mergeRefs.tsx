@@ -27,5 +27,6 @@ export function mergeRefs<T>(refs: PossibleRef<T>[]): React.RefCallback<T> {
  * @param refs
  */
 export function useMergeRefs<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {
+  // biome-ignore lint/correctness/useExhaustiveDependencies: variadic refs array
   return React.useCallback(mergeRefs(refs), refs)
 }

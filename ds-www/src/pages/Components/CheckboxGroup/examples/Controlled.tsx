@@ -15,9 +15,9 @@ export const CheckboxGroupControlledExample = () => {
             setShoppingList(value)
           }}
         >
-          <Checkbox value='Eggs'>Eggs</Checkbox>
-          <Checkbox value='Milk'>Milk</Checkbox>
-          <Checkbox value='Coffee'>Coffee</Checkbox>
+          <Checkbox value="Eggs">Eggs</Checkbox>
+          <Checkbox value="Milk">Milk</Checkbox>
+          <Checkbox value="Coffee">Coffee</Checkbox>
         </CheckboxGroup>
       </FormItem>
       <BodyText>You need {shoppingList.join(', ')}</BodyText>

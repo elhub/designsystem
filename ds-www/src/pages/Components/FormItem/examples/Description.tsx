@@ -11,7 +11,7 @@ import {
   SelectContent,
   SelectItem,
   Switch,
-  TextField
+  TextField,
 } from '@elhub/ds-components'
 import { useState } from 'react'
 
@@ -23,7 +23,7 @@ const options = [
   { label: 'Boat', value: 'boat' },
   { label: 'Airplane', value: 'airplane' },
   { label: 'Helicopter', value: 'helicopter' },
-  { label: 'Submarine', value: 'submarine' }
+  { label: 'Submarine', value: 'submarine' },
 ]
 
 export const FormItemDescriptionExample = () => {
@@ -39,11 +39,11 @@ export const FormItemDescriptionExample = () => {
       <FormItem>
         <FormItemLabel>Choose a cake</FormItemLabel>
         <FormItemDescription>Do you like cake?</FormItemDescription>
-        <Select placeholder='Select a cake'>
+        <Select placeholder="Select a cake">
           <SelectContent>
-            <SelectItem value='chocolateCake'>Chocolate cake</SelectItem>
-            <SelectItem value='cheeseCake'>Cheesecake</SelectItem>
-            <SelectItem value='carrotCake'>Carrot cake</SelectItem>
+            <SelectItem value="chocolateCake">Chocolate cake</SelectItem>
+            <SelectItem value="cheeseCake">Cheesecake</SelectItem>
+            <SelectItem value="carrotCake">Carrot cake</SelectItem>
           </SelectContent>
         </Select>
       </FormItem>
@@ -52,9 +52,7 @@ export const FormItemDescriptionExample = () => {
         <FormItemDescription>Do you like cake?</FormItemDescription>
         <Combobox
           options={options}
-          onToggleSelected={(option: string, isSelected: boolean) =>
-            setSelectedOptions(isSelected ? [option] : [])
-          }
+          onToggleSelected={(option: string, isSelected: boolean) => setSelectedOptions(isSelected ? [option] : [])}
           selectedOptions={options.filter((option) => selectedOptions.includes(option.value))}
         />
       </FormItem>

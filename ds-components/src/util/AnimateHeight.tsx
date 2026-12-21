@@ -1,5 +1,6 @@
 /* https://github.com/Stanko/react-animate-height/blob/v3/src/index.tsx */
-import React, { CSSProperties, useEffect, useRef, useState } from 'react'
+import type React from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 
 // ------------------ Types
 
@@ -16,11 +17,7 @@ function isNumber(n: string) {
 
 function isPercentage(height: Height) {
   // Percentage height
-  return (
-    typeof height === 'string' &&
-    height[height.length - 1] === '%' &&
-    isNumber(height.substring(0, height.length - 1))
-  )
+  return typeof height === 'string' && height[height.length - 1] === '%' && isNumber(height.substring(0, height.length - 1))
 }
 
 function hideContent(element: HTMLDivElement | null, height: Height) {
@@ -66,9 +63,7 @@ const AnimateHeight: React.FC<AnimateHeightProps> = ({
 
   const isBrowser = typeof window !== 'undefined'
 
-  const prefersReducedMotion = useRef<boolean>(
-    isBrowser && window.matchMedia ? window.matchMedia('(prefers-reduced-motion)').matches : false
-  )
+  const prefersReducedMotion = useRef<boolean>(isBrowser && window.matchMedia ? window.matchMedia('(prefers-reduced-motion)').matches : false)
 
   const duration = prefersReducedMotion.current ? 0 : userDuration
 
@@ -90,6 +85,7 @@ const AnimateHeight: React.FC<AnimateHeightProps> = ({
   const [useTransitions, setUseTransitions] = useState<boolean>(false)
 
   // ------------------ Did mount
+  // biome-ignore lint/correctness/useExhaustiveDependencies: run only on mount
   useEffect(() => {
     // Hide content if height is 0 (to prevent tabbing into it)
     hideContent(contentElement.current, currentHeight)
@@ -98,6 +94,7 @@ const AnimateHeight: React.FC<AnimateHeightProps> = ({
   }, [])
 
   // ------------------ Height update
+  // biome-ignore lint/correctness/useExhaustiveDependencies: run only on height change
   useEffect(() => {
     if (height !== prevHeight.current && contentElement.current) {
       showContent(contentElement.current, prevHeight.current)
@@ -205,7 +202,7 @@ const AnimateHeight: React.FC<AnimateHeightProps> = ({
 
   const componentStyle: CSSProperties = {
     height: currentHeight,
-    overflow
+    overflow,
   }
 
   if (useTransitions) {

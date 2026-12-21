@@ -1,15 +1,12 @@
 import * as RadixToggleGroup from '@radix-ui/react-toggle-group'
 import cl from 'clsx'
-import { type FormItemSize } from 'components/form'
+import type { FormItemSize } from 'components/form'
 import React, { createContext, forwardRef, type HTMLAttributes, useState } from 'react'
 import { useId } from 'util/index'
 import ToggleItem, { type ToggleItemType } from './ToggleItem'
 import { BodyText } from '../typography'
 
-export interface ToggleGroupProps<T> extends Omit<
-  HTMLAttributes<HTMLDivElement>,
-  'onChange' | 'dir' | 'defaultValue' | 'value'
-> {
+export interface ToggleGroupProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'dir' | 'defaultValue' | 'value'> {
   /**
    * Toggles.Item elements
    */
@@ -47,9 +44,8 @@ interface ToggleGroupMultipleProps extends ToggleGroupProps<string[]> {
   type: 'multiple'
 }
 
-interface ToggleGroupComponent extends React.ForwardRefExoticComponent<
-  (ToggleGroupSingleProps | ToggleGroupMultipleProps) & React.RefAttributes<HTMLDivElement>
-> {
+interface ToggleGroupComponent
+  extends React.ForwardRefExoticComponent<(ToggleGroupSingleProps | ToggleGroupMultipleProps) & React.RefAttributes<HTMLDivElement>> {
   Item: ToggleItemType
 }
 
@@ -61,27 +57,11 @@ interface ToggleContextProps {
 export const ToggleGroupContext = createContext<ToggleContextProps | null>(null)
 
 const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupSingleProps | ToggleGroupMultipleProps>(
-  (
-    {
-      className,
-      children,
-      onChange,
-      type,
-      size = 'medium',
-      label,
-      value,
-      defaultValue,
-      'aria-describedby': desc,
-      ...rest
-    },
-    ref
-  ) => {
+  ({ className, children, onChange, type, size = 'medium', label, value, defaultValue, 'aria-describedby': desc, ...rest }, ref) => {
     const [groupValue, setGroupValue] = useState(defaultValue)
     const labelId = `toggle-group-label-${useId()}`
 
-    const handleValueChange = (
-      v: ToggleGroupSingleProps['value'] | ToggleGroupMultipleProps['value']
-    ): void => {
+    const handleValueChange = (v: ToggleGroupSingleProps['value'] | ToggleGroupMultipleProps['value']): void => {
       if (type === 'single' && typeof v === 'string') {
         setGroupValue(v)
         onChange?.(v)
@@ -93,7 +73,7 @@ const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupSingleProps | ToggleGr
 
     const describeBy = cl({
       [desc ?? '']: !!desc,
-      [labelId]: !!label
+      [labelId]: !!label,
     })
 
     if (!value && !defaultValue) {
@@ -105,12 +85,12 @@ const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupSingleProps | ToggleGr
       <ToggleGroupContext.Provider
         value={{
           size,
-          labelSize
+          labelSize,
         }}
       >
-        <div className='eds-form-field'>
+        <div className="eds-form-field">
           {label && (
-            <BodyText size={size} as='label' className='eds-toggle-group__label' id={labelId}>
+            <BodyText size={size} as="label" className="eds-toggle-group__label" id={labelId}>
               {label}
             </BodyText>
           )}
@@ -123,8 +103,8 @@ const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupSingleProps | ToggleGr
               value={value ?? groupValue}
               defaultValue={defaultValue}
               {...(describeBy && { 'aria-describedby': describeBy })}
-              role='radiogroup'
-              type='multiple'
+              role="radiogroup"
+              type="multiple"
             >
               {children}
             </RadixToggleGroup.Root>
@@ -137,8 +117,8 @@ const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupSingleProps | ToggleGr
               value={value ?? groupValue}
               defaultValue={defaultValue}
               {...(describeBy && { 'aria-describedby': describeBy })}
-              role='radiogroup'
-              type='single'
+              role="radiogroup"
+              type="single"
             >
               {children}
             </RadixToggleGroup.Root>
@@ -146,7 +126,7 @@ const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupSingleProps | ToggleGr
         </div>
       </ToggleGroupContext.Provider>
     )
-  }
+  },
 ) as ToggleGroupComponent
 
 ToggleGroup.Item = ToggleItem

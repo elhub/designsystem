@@ -6,13 +6,13 @@ export const FilterPanelIconsExample = () => {
   const options = [
     { value: 'warning', icon: IconWarningTriangle, iconColor: 'orange' as const },
     { value: 'error', icon: IconWarningCircle, iconColor: 'red' as const },
-    { value: 'success', icon: IconCheckCircle, iconColor: 'green' as const }
+    { value: 'success', icon: IconCheckCircle, iconColor: 'green' as const },
   ]
   const [selected, setSelected] = useState(['warning'])
 
   return (
     <>
-      <FilterPanel size='medium' aria-label='medium icons'>
+      <FilterPanel size="medium" aria-label="medium icons">
         {options.map((option) => (
           <FilterPanel.Chip
             key={option.value}
@@ -20,11 +20,7 @@ export const FilterPanelIconsExample = () => {
             iconColor={option.iconColor}
             selected={selected.includes(option.value)}
             onClick={() => {
-              setSelected(
-                selected.includes(option.value)
-                  ? selected.filter((x) => x !== option.value)
-                  : [...selected, option.value]
-              )
+              setSelected(selected.includes(option.value) ? selected.filter((x) => x !== option.value) : [...selected, option.value])
             }}
           />
         ))}

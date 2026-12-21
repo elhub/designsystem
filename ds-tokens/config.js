@@ -1,70 +1,62 @@
 module.exports = {
-  source: [
-    "src/size.ts",
-    "src/zindex.json",
-    "src/border.json",
-    "src/displays.json",
-    "src/font.ts",
-    "src/global.ts",
-    "src/semantic.ts",
-  ],
+  source: ['src/size.ts', 'src/zindex.json', 'src/border.json', 'src/displays.json', 'src/font.ts', 'src/global.ts', 'src/semantic.ts'],
   platforms: {
     json: {
-      transformGroup: "web",
-      buildPath: "dist/",
+      transformGroup: 'web',
+      buildPath: 'dist/',
       files: [
         {
-          destination: "tokens.json",
-          format: "json/flat",
-        }
-      ]
+          destination: 'tokens.json',
+          format: 'json/flat',
+        },
+      ],
     },
     scss: {
-      transformGroup: "scss",
-      buildPath: "dist/",
+      transformGroup: 'scss',
+      buildPath: 'dist/',
       files: [
         {
-          destination: "tokens.scss",
-          format: "scss/variables",
-        }
-      ]
+          destination: 'tokens.scss',
+          format: 'scss/variables',
+        },
+      ],
     },
     less: {
-      transformGroup: "less",
-      buildPath: "dist/",
+      transformGroup: 'less',
+      buildPath: 'dist/',
       files: [
         {
-          destination: "tokens.less",
-          format: "less/variables",
-        }
-      ]
+          destination: 'tokens.less',
+          format: 'less/variables',
+        },
+      ],
     },
     css: {
-      transformGroup: "css",
-      buildPath: "dist/",
+      transformGroup: 'css',
+      buildPath: 'dist/',
       files: [
         {
-          destination: "tokens.css",
-          format: "css/variables",
+          destination: 'tokens.css',
+          format: 'css/variables',
           options: {
             outputReferences: true,
-          }
-        }
-      ]
+          },
+        },
+      ],
     },
     js: {
-      transformGroup: "js",
-      buildPath: "dist/",
+      transformGroup: 'js',
+      buildPath: 'dist/',
       files: [
         {
-          destination: "tokens.js",
-          format: "javascript/es6",
+          destination: 'tokens.js',
+          format: 'javascript/es6',
         },
         {
-          destination: "tokens-cjs.js",
-          format: "javascript/module-flat",
-        }
-      ]
-    }
-  }
+          destination: 'tokens-cjs.js',
+          format: 'javascript/module-flat',
+        },
+      ],
+    },
+  },
 }

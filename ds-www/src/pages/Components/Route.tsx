@@ -1,10 +1,11 @@
-﻿import { Accordion, BodyText, Button, PileDiv, VerticalSpace } from '@elhub/ds-components'
+import { Accordion, BodyText, Button, PileDiv, VerticalSpace } from '@elhub/ds-components'
 import { NavDiv } from 'components/styled'
 import ToC from 'components/ToC/ToC'
 import { IconChevronLeft as KeyboardArrowLeft } from '@elhub/ds-icons'
 import useHeadings from 'hooks/useHeadings'
 import useScrollSpy from 'hooks/useScrollSpy'
-import React, { useRef } from 'react'
+import type React from 'react'
+import { useRef } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 
 const Route: React.FC = () => {
@@ -17,8 +18,8 @@ const Route: React.FC = () => {
     {
       root: null, // default, use viewport
       rootMargin: '0px',
-      threshold: 0.5 // half of item height
-    }
+      threshold: 0.5, // half of item height
+    },
   )
 
   const paths = location.pathname.split('/')
@@ -60,12 +61,12 @@ const Route: React.FC = () => {
     { label: 'TextField', value: 'textfield' },
     { label: 'ToggleGroup', value: 'togglegroup' },
     { label: 'Tooltip', value: 'tooltip' },
-    { label: 'Typography', value: 'typography' }
+    { label: 'Typography', value: 'typography' },
   ]
   const layouts = [
     { label: 'Containers', value: 'containers' },
     { label: 'Spacing', value: 'spacing' },
-    { label: 'Grids', value: 'grids' }
+    { label: 'Grids', value: 'grids' },
   ]
 
   return (
@@ -74,9 +75,9 @@ const Route: React.FC = () => {
         {paths.length > 2 && (
           <div style={{ margin: '1rem 0' }}>
             <Button
-              variant='secondary'
+              variant="secondary"
               icon={KeyboardArrowLeft}
-              iconPosition='left'
+              iconPosition="left"
               onClick={() => {
                 navigate('/components')
               }}
@@ -86,12 +87,12 @@ const Route: React.FC = () => {
           </div>
         )}
         <div style={{ padding: '0.25rem 0.5rem' }}>
-          <BodyText size='large' weight='bold'>
+          <BodyText size="large" weight="bold">
             Components
           </BodyText>
         </div>
         <hr />
-        <Accordion size='small' arrow={false}>
+        <Accordion size="small" arrow={false}>
           {components.map((el) => (
             <Accordion.Item key={el.value} open={el.value === paths[2]}>
               <Accordion.Header
@@ -99,7 +100,7 @@ const Route: React.FC = () => {
                   navigate(`/components/${el.value}`)
                 }}
               >
-                <BodyText weight='bold'>{el.label}</BodyText>
+                <BodyText weight="bold">{el.label}</BodyText>
               </Accordion.Header>
               <Accordion.Content style={{ padding: '0' }}>
                 <ToC headings={headings} activeId={activeId} />
@@ -109,10 +110,10 @@ const Route: React.FC = () => {
         </Accordion>
         <VerticalSpace />
         <div style={{ padding: '0.5rem' }}>
-          <BodyText size='small'>Layouts</BodyText>
+          <BodyText size="small">Layouts</BodyText>
         </div>
         <hr />
-        <Accordion size='small' arrow={false}>
+        <Accordion size="small" arrow={false}>
           {layouts.map((el) => (
             <Accordion.Item key={el.value} open={el.value === paths[2]}>
               <Accordion.Header
@@ -129,7 +130,7 @@ const Route: React.FC = () => {
           ))}
         </Accordion>
       </NavDiv>
-      <PileDiv flex='4' ref={contentRef}>
+      <PileDiv flex="4" ref={contentRef}>
         <Outlet />
       </PileDiv>
     </div>

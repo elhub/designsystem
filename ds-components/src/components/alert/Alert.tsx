@@ -3,12 +3,13 @@ import {
   IconCross,
   IconInformationCircle as Info,
   IconWarningCircle as Warning,
-  IconWarningTriangle as Error
+  IconWarningTriangle as ErrorIcon,
 } from '@elhub/ds-icons'
 import cl from 'clsx'
 import { PileDiv } from 'layout/grid'
 import { BodyText } from 'components/typography'
-import React, { forwardRef } from 'react'
+import type React from 'react'
+import { forwardRef } from 'react'
 
 export type AlertVariant = 'error' | 'warning' | 'info' | 'success'
 
@@ -44,55 +45,47 @@ export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: AlertVariant
 }
 
-const Icon = ({
-  variant,
-  ...props
-}: {
-  variant: AlertVariant
-  className: string
-}): React.ReactNode | null => {
+const Icon = ({ variant, ...props }: { variant: AlertVariant; className: string }): React.ReactNode | null => {
   switch (variant) {
     case 'error':
-      return <Error title='Error' size='small' {...props} />
+      return <ErrorIcon title="Error" size="small" {...props} />
     case 'warning':
-      return <Warning title='Warning' size='small' {...props} />
+      return <Warning title="Warning" size="small" {...props} />
     case 'info':
-      return <Info title='Information' size='small' {...props} />
+      return <Info title="Information" size="small" {...props} />
     case 'success':
-      return <Success title='Success' size='small' {...props} />
+      return <Success title="Success" size="small" {...props} />
     default:
       return null
   }
 }
 
-const Alert = forwardRef<HTMLDivElement, AlertProps>(
-  ({ children, className, variant = 'info', onClose, size = 'medium', spacing = false, ...rest }, ref) => (
-    <div
-      {...rest}
-      ref={ref}
-      className={cl(
-        'eds-alert',
-        `eds-alert--${variant}`,
-        `eds-alert--${size}`,
-        {
-          'eds-alert--spacing': spacing
-        },
-        className
-      )}
-    >
-      <Icon variant={variant} className='eds-alert__icon' />
-      <PileDiv>
-        <BodyText weight='bold' as='div' size={size} className='eds-alert__wrapper'>
-          {children}
-        </BodyText>
-      </PileDiv>
-      {!!onClose && (
-        <button className='eds-alert__clear-button' onClick={onClose}>
-          <IconCross size='xsmall' />
-        </button>
-      )}
-    </div>
-  )
-)
+const Alert = forwardRef<HTMLDivElement, AlertProps>(({ children, className, variant = 'info', onClose, size = 'medium', spacing = false, ...rest }, ref) => (
+  <div
+    {...rest}
+    ref={ref}
+    className={cl(
+      'eds-alert',
+      `eds-alert--${variant}`,
+      `eds-alert--${size}`,
+      {
+        'eds-alert--spacing': spacing,
+      },
+      className,
+    )}
+  >
+    <Icon variant={variant} className="eds-alert__icon" />
+    <PileDiv>
+      <BodyText weight="bold" as="div" size={size} className="eds-alert__wrapper">
+        {children}
+      </BodyText>
+    </PileDiv>
+    {!!onClose && (
+      <button type="button" className="eds-alert__clear-button" onClick={onClose}>
+        <IconCross size="xsmall" />
+      </button>
+    )}
+  </div>
+))
 Alert.displayName = 'Alert'
 export default Alert

@@ -9,7 +9,7 @@ const options: ComboboxOption[] = [
   { label: 'Boat', value: 'boat' },
   { label: 'Airplane', value: 'airplane' },
   { label: 'Helicopter', value: 'helicopter' },
-  { label: 'Submarine', value: 'submarine' }
+  { label: 'Submarine', value: 'submarine' },
 ]
 
 export const ComboboxTypesAndSizesExample = () => {
@@ -22,9 +22,7 @@ export const ComboboxTypesAndSizesExample = () => {
 
   const toggleMultiple = (option: string, isSelected: boolean) => {
     setSelectedMultipleOptions((selectedOptions) =>
-      isSelected
-        ? [...selectedOptions, ...options.filter(({ value }) => value === option)]
-        : selectedOptions.filter(({ value }) => value !== option)
+      isSelected ? [...selectedOptions, ...options.filter(({ value }) => value === option)] : selectedOptions.filter(({ value }) => value !== option),
     )
   }
 
@@ -37,8 +35,8 @@ export const ComboboxTypesAndSizesExample = () => {
             <Combobox
               size={size}
               options={options}
-              placeholder='Select an option'
-              noResultsLabel='No results'
+              placeholder="Select an option"
+              noResultsLabel="No results"
               onToggleSelected={toggleSingle}
               selectedOptions={options.filter(({ value }) => selectedSingleOptions.includes(value))}
             />
@@ -50,8 +48,8 @@ export const ComboboxTypesAndSizesExample = () => {
               size={size}
               options={options}
               isMultiSelect
-              placeholder='Select an option'
-              noResultsLabel='No results'
+              placeholder="Select an option"
+              noResultsLabel="No results"
               selectedOptions={selectedMultipleOptions}
               onToggleSelected={toggleMultiple}
             />

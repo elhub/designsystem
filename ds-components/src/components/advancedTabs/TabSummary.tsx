@@ -1,5 +1,6 @@
 import cl from 'clsx'
-import React, { forwardRef } from 'react'
+import type React from 'react'
+import { forwardRef } from 'react'
 import { Tag } from '../tag'
 
 export type TabStatus = 'success' | 'warning' | 'error'
@@ -37,29 +38,27 @@ type TabSummaryType = React.ForwardRefExoticComponent<TabSummaryProps & React.Re
  * Predefined tab content following the design: label, status, heading, sub-heading and detail.
  * Only <span> elements are used, since a tab is a <button> and may only contain inline content.
  */
-const TabSummary = forwardRef<HTMLSpanElement, TabSummaryProps>(
-  ({ className, label, status, statusLabel, heading, subheading, detail, ...rest }, ref) => (
-    <span {...rest} ref={ref} className={cl('eds-advanced-tabs__summary', className)}>
-      {(label || status) && (
-        <span className='eds-advanced-tabs__summary-top'>
-          {label && <span className='eds-advanced-tabs__summary-label'>{label}</span>}
-          {status && (
-            <Tag variant={status} size='small' className='eds-advanced-tabs__summary-status'>
-              {statusLabel}
-            </Tag>
-          )}
-        </span>
-      )}
-      {(heading || subheading) && (
-        <span className='eds-advanced-tabs__summary-main'>
-          {heading && <span className='eds-advanced-tabs__summary-heading'>{heading}</span>}
-          {subheading && <span className='eds-advanced-tabs__summary-subheading'>{subheading}</span>}
-        </span>
-      )}
-      {detail && <span className='eds-advanced-tabs__summary-detail'>{detail}</span>}
-    </span>
-  )
-) as TabSummaryType
+const TabSummary = forwardRef<HTMLSpanElement, TabSummaryProps>(({ className, label, status, statusLabel, heading, subheading, detail, ...rest }, ref) => (
+  <span {...rest} ref={ref} className={cl('eds-advanced-tabs__summary', className)}>
+    {(label || status) && (
+      <span className="eds-advanced-tabs__summary-top">
+        {label && <span className="eds-advanced-tabs__summary-label">{label}</span>}
+        {status && (
+          <Tag variant={status} size="small" className="eds-advanced-tabs__summary-status">
+            {statusLabel}
+          </Tag>
+        )}
+      </span>
+    )}
+    {(heading || subheading) && (
+      <span className="eds-advanced-tabs__summary-main">
+        {heading && <span className="eds-advanced-tabs__summary-heading">{heading}</span>}
+        {subheading && <span className="eds-advanced-tabs__summary-subheading">{subheading}</span>}
+      </span>
+    )}
+    {detail && <span className="eds-advanced-tabs__summary-detail">{detail}</span>}
+  </span>
+)) as TabSummaryType
 
 TabSummary.displayName = 'AdvancedTabs.TabSummary'
 export default TabSummary

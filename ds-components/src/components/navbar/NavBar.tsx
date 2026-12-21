@@ -1,6 +1,6 @@
 import cl from 'clsx'
-import React, { createContext, forwardRef, HTMLAttributes, useState } from 'react'
-import Link, { LinkProps, LinkType } from './Link'
+import React, { createContext, forwardRef, type HTMLAttributes, useState } from 'react'
+import Link, { type LinkProps, type LinkType } from './Link'
 
 export type NavBarSize = 'medium' | 'small'
 
@@ -31,9 +31,7 @@ export interface NavBarProps extends Omit<HTMLAttributes<HTMLElement>, 'onChange
   value?: number
 }
 
-interface NavBarComponent extends React.ForwardRefExoticComponent<
-  NavBarProps & React.RefAttributes<HTMLElement>
-> {
+interface NavBarComponent extends React.ForwardRefExoticComponent<NavBarProps & React.RefAttributes<HTMLElement>> {
   Link: LinkType
 }
 
@@ -62,7 +60,7 @@ const NavBar: NavBarComponent = forwardRef<HTMLElement, NavBarProps>(
           value={{
             value: value ?? navValue,
             onValueChange: handleValueChange,
-            size
+            size,
           }}
         >
           {React.Children.map(children, (link) => {
@@ -71,14 +69,14 @@ const NavBar: NavBarComponent = forwardRef<HTMLElement, NavBarProps>(
               link?.type?.displayName === 'NavBar.Link'
               ? React.cloneElement(link, {
                   ...link.props,
-                  unsafeIndex: unsafeIndex++
+                  unsafeIndex: unsafeIndex++,
                 })
               : link
           })}
         </NavBarContext.Provider>
       </nav>
     )
-  }
+  },
 ) as NavBarComponent
 
 NavBar.Link = Link

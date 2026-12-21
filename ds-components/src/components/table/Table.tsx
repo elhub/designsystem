@@ -1,5 +1,6 @@
 import cl from 'clsx'
-import React, { createContext, forwardRef } from 'react'
+import type React from 'react'
+import { createContext, forwardRef } from 'react'
 import Body, { type BodyType } from './Body'
 import ColumnHeader, { type ColumnHeaderType } from './ColumnHeader'
 import DataCell, { type DataCellType } from './DataCell'
@@ -41,9 +42,7 @@ export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> 
   fit?: 'auto' | 'container' | 'content'
 }
 
-interface TableType extends React.ForwardRefExoticComponent<
-  TableProps & React.RefAttributes<HTMLTableElement>
-> {
+interface TableType extends React.ForwardRefExoticComponent<TableProps & React.RefAttributes<HTMLTableElement>> {
   Header: HeaderType
   Body: BodyType
   Row: RowType
@@ -63,11 +62,7 @@ interface TableContextProps {
 
 export const TableContext = createContext<TableContextProps | null>(null)
 
-const getNextSort = (
-  sort: SortState | undefined,
-  sortKey: string,
-  type?: SortType
-): SortState | undefined => {
+const getNextSort = (sort: SortState | undefined, sortKey: string, type?: SortType): SortState | undefined => {
   if (sort?.orderBy !== sortKey) {
     return { orderBy: sortKey, direction: 'ascending', type }
   }
@@ -87,11 +82,7 @@ const Table = forwardRef((props, ref) => {
 
   return (
     <TableContext.Provider value={{ size, requestSort, sort }}>
-      <table
-        {...rest}
-        ref={ref}
-        className={cl('eds-table', `eds-table--${size}`, `eds-table--fit-${fit}`, className)}
-      />
+      <table {...rest} ref={ref} className={cl('eds-table', `eds-table--${size}`, `eds-table--fit-${fit}`, className)} />
     </TableContext.Provider>
   )
 }) as TableType

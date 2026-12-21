@@ -55,12 +55,13 @@ import {
   TextField,
   ToggleGroup,
   Tooltip,
-  VerticalSpace
+  VerticalSpace,
 } from '@elhub/ds-components'
 import { IconCheckCircle, IconQualitiesCircle } from '@elhub/ds-icons'
 import ComponentPanel from 'components/ComponentPanel/ComponentPanel'
 
-import React, { useRef, useState } from 'react'
+import type React from 'react'
+import { useRef, useState } from 'react'
 
 type FeedbackActiveState = 'idle' | 'collecting' | 'isPending' | 'submitted' | 'error'
 type FeedbackType = 'happy' | 'neutral' | 'sad'
@@ -81,8 +82,7 @@ const ComponentsHome: React.FC = () => {
     {
       navigate: '/components/accordion',
       label: 'Accordion',
-      description:
-        'Accordions organize your content into sections that can expand and collapse individually.',
+      description: 'Accordions organize your content into sections that can expand and collapse individually.',
       el: (
         <Accordion border>
           <Accordion.Item>
@@ -111,51 +111,38 @@ const ComponentsHome: React.FC = () => {
             </Accordion.Content>
           </Accordion.Item>
         </Accordion>
-      )
+      ),
     },
     {
       navigate: '/components/advancedTabs',
       label: 'AdvancedTabs',
-      description:
-        'Tab menu that takes components as tabs, for switching between different panel contents, showing one at a time.',
+      description: 'Tab menu that takes components as tabs, for switching between different panel contents, showing one at a time.',
       el: (
-        <AdvancedTabs defaultValue='first'>
+        <AdvancedTabs defaultValue="first">
           <AdvancedTabs.List>
-            <AdvancedTabs.Tab
-              value='first'
-              label='Label'
-              heading='Heading'
-              subheading='Subheading'
-              detail='Detail'
-            />
-            <AdvancedTabs.Tab
-              value='second'
-              label='Label'
-              heading='Heading'
-              subheading='Subheading'
-              detail='Detail'
-            />
+            <AdvancedTabs.Tab value="first" label="Label" heading="Heading" subheading="Subheading" detail="Detail" />
+            <AdvancedTabs.Tab value="second" label="Label" heading="Heading" subheading="Subheading" detail="Detail" />
           </AdvancedTabs.List>
-          <AdvancedTabs.Panel value='first'>First tabs content here</AdvancedTabs.Panel>
-          <AdvancedTabs.Panel value='second'>Second tabs content here</AdvancedTabs.Panel>
+          <AdvancedTabs.Panel value="first">First tabs content here</AdvancedTabs.Panel>
+          <AdvancedTabs.Panel value="second">Second tabs content here</AdvancedTabs.Panel>
         </AdvancedTabs>
-      )
+      ),
     },
     {
       navigate: '/components/alert',
       label: 'Alert',
       description: 'Alert banners increase the visibility of notifications over app events to users.',
-      el: <Alert variant='success'>Recipe approved</Alert>
+      el: <Alert variant="success">Recipe approved</Alert>,
     },
     {
       navigate: '/components/badge',
       label: 'Badge',
       description: 'Used to inform users about the status of an object or a completed action.',
       el: (
-        <Badge icon={IconCheckCircle} size='small' status='approved' variant='block'>
+        <Badge icon={IconCheckCircle} size="small" status="approved" variant="block">
           Approved
         </Badge>
-      )
+      ),
     },
     {
       navigate: '/components/button',
@@ -163,12 +150,12 @@ const ComponentsHome: React.FC = () => {
       description: 'A collection of buttons for different kinds of user actions.',
       el: (
         <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(2, 1fr)' }}>
-          <Button variant='primary'>Bake a cake</Button>
-          <Button variant='secondary'>Download recipe</Button>
-          <Button variant='tertiary'>Share recipe</Button>
-          <Button variant='caution'>Delete recipe</Button>
+          <Button variant="primary">Bake a cake</Button>
+          <Button variant="secondary">Download recipe</Button>
+          <Button variant="tertiary">Share recipe</Button>
+          <Button variant="caution">Delete recipe</Button>
         </div>
-      )
+      ),
     },
     {
       navigate: '/components/checkbox',
@@ -178,7 +165,7 @@ const ComponentsHome: React.FC = () => {
         <FormItem>
           <Checkbox>Bake a cake today</Checkbox>
         </FormItem>
-      )
+      ),
     },
     {
       navigate: '/components/card',
@@ -192,31 +179,31 @@ const ComponentsHome: React.FC = () => {
               <CardDescription>It's a beautiful place</CardDescription>
             </CardHeaderContent>
             <CardHeaderActions>
-              <Badge status='approved' variant='block' size='small' icon={IconQualitiesCircle}>
+              <Badge status="approved" variant="block" size="small" icon={IconQualitiesCircle}>
                 Active
               </Badge>
             </CardHeaderActions>
           </CardHeader>
           <CardContent style={{ display: 'grid', gap: 16 }}>
             <div>
-              <BodyText weight='bold' size='small'>
+              <BodyText weight="bold" size="small">
                 Grid owner
               </BodyText>
-              <BodyText size='small'>Owner AS</BodyText>
+              <BodyText size="small">Owner AS</BodyText>
             </div>
             <div>
-              <BodyText weight='bold' size='small'>
+              <BodyText weight="bold" size="small">
                 Balance Supplier
               </BodyText>
-              <BodyText size='small'>Energi AS</BodyText>
+              <BodyText size="small">Energi AS</BodyText>
             </div>
           </CardContent>
           <CardFooter>
-            <Button variant='tertiary'>Details</Button>
-            <Button variant='tertiary'>Metering Values</Button>
+            <Button variant="tertiary">Details</Button>
+            <Button variant="tertiary">Metering Values</Button>
           </CardFooter>
         </Card>
-      )
+      ),
     },
     {
       navigate: '/components/checkboxgroup',
@@ -225,13 +212,13 @@ const ComponentsHome: React.FC = () => {
       el: (
         <FormItem>
           <FormItemLabel>Shopping list</FormItemLabel>
-          <CheckboxGroup size='small'>
-            <Checkbox value='Eggs'>Eggs</Checkbox>
-            <Checkbox value='Milk'>Milk</Checkbox>
-            <Checkbox value='Coffee'>Coffee</Checkbox>
+          <CheckboxGroup size="small">
+            <Checkbox value="Eggs">Eggs</Checkbox>
+            <Checkbox value="Milk">Milk</Checkbox>
+            <Checkbox value="Coffee">Coffee</Checkbox>
           </CheckboxGroup>
         </FormItem>
-      )
+      ),
     },
     {
       navigate: '/components/chips',
@@ -241,7 +228,7 @@ const ComponentsHome: React.FC = () => {
         <Chips>
           <Chips.Chip>Latte</Chips.Chip>
         </Chips>
-      )
+      ),
     },
     {
       navigate: '/components/combobox',
@@ -254,11 +241,11 @@ const ComponentsHome: React.FC = () => {
             options={[
               { label: 'Egg', value: 'egg' },
               { label: 'Milk', value: 'milk' },
-              { label: 'Sugar', value: 'sugar' }
+              { label: 'Sugar', value: 'sugar' },
             ]}
           />
         </FormItem>
-      )
+      ),
     },
     {
       navigate: '/components/code-snippet',
@@ -270,11 +257,11 @@ const ComponentsHome: React.FC = () => {
             { label: 'Default', url: 'https://api.elhub.no/energy-data/v0/grid-areas' },
             {
               label: 'Default with id',
-              url: 'https://api.elhub.no/energy-data/v0/grid-areas/50Y2VA2X6F00RRCT'
-            }
+              url: 'https://api.elhub.no/energy-data/v0/grid-areas/50Y2VA2X6F00RRCT',
+            },
           ]}
         />
-      )
+      ),
     },
     {
       navigate: '/components/cookie-banner',
@@ -283,19 +270,17 @@ const ComponentsHome: React.FC = () => {
       el: (
         <CookieBanner style={{ position: 'static' }}>
           <CookieBannerTitle>We use cookies</CookieBannerTitle>
-          <CookieBannerDescription>
-            We use cookies to improve your experience on our site. By using our site you consent to cookies.
-          </CookieBannerDescription>
+          <CookieBannerDescription>We use cookies to improve your experience on our site. By using our site you consent to cookies.</CookieBannerDescription>
           <CookieBannerContent>
-            <Link external href='https://elhub.no/personvern-og-sikkerhet/'>
+            <Link external href="https://elhub.no/personvern-og-sikkerhet/">
               Learn more
             </Link>
           </CookieBannerContent>
           <CookieBannerActions>
-            <Button variant='primary'>Close</Button>
+            <Button variant="primary">Close</Button>
           </CookieBannerActions>
         </CookieBanner>
-      )
+      ),
     },
     {
       navigate: '/components/datepicker',
@@ -306,13 +291,13 @@ const ComponentsHome: React.FC = () => {
           <FormItemLabel>Ingredients</FormItemLabel>
           <Datepicker />
         </FormItem>
-      )
+      ),
     },
     {
       navigate: '/components/divider',
       label: 'Divider',
       description: 'Divider for separating sections on screen.',
-      el: <Divider />
+      el: <Divider />,
     },
     {
       navigate: '/components/dropdown',
@@ -334,7 +319,7 @@ const ComponentsHome: React.FC = () => {
             </Dropdown.Menu.List>
           </Dropdown.Menu>
         </Dropdown>
-      )
+      ),
     },
     {
       navigate: '/components/filterpanel',
@@ -346,7 +331,7 @@ const ComponentsHome: React.FC = () => {
           <FilterPanel.Chip>Milk</FilterPanel.Chip>
           <FilterPanel.Chip>Flour</FilterPanel.Chip>
         </FilterPanel>
-      )
+      ),
     },
     {
       navigate: '/components/feedback',
@@ -356,11 +341,11 @@ const ComponentsHome: React.FC = () => {
         <Feedback>
           {activeState === 'idle' && (
             <Feedback.Idle>
-              <Heading size='small'>How was this page to use?</Heading>
-              <Feedback.Idle.ButtonGroup aria-label='Rate this page'>
+              <Heading size="small">How was this page to use?</Heading>
+              <Feedback.Idle.ButtonGroup aria-label="Rate this page">
                 <Feedback.Idle.Button
-                  size='large'
-                  type='happy'
+                  size="large"
+                  type="happy"
                   onClick={() => {
                     setSelectedFeedbackType('happy')
                     setActiveState('collecting')
@@ -369,8 +354,8 @@ const ComponentsHome: React.FC = () => {
                   Good
                 </Feedback.Idle.Button>
                 <Feedback.Idle.Button
-                  size='large'
-                  type='neutral'
+                  size="large"
+                  type="neutral"
                   onClick={() => {
                     setSelectedFeedbackType('neutral')
                     setActiveState('collecting')
@@ -379,8 +364,8 @@ const ComponentsHome: React.FC = () => {
                   Okay
                 </Feedback.Idle.Button>
                 <Feedback.Idle.Button
-                  size='large'
-                  type='sad'
+                  size="large"
+                  type="sad"
                   onClick={() => {
                     setSelectedFeedbackType('sad')
                     setActiveState('collecting')
@@ -394,23 +379,19 @@ const ComponentsHome: React.FC = () => {
 
           {activeState === 'collecting' && (
             <Feedback.Collecting>
-              <Heading size='small'>What made you feel this way? (Optional)</Heading>
+              <Heading size="small">What made you feel this way? (Optional)</Heading>
               <BodyText>Your answer helps us improve this page.</BodyText>
               <BodyText>Do not write any personal information.</BodyText>
 
-              <VerticalSpace size='1' />
+              <VerticalSpace size="1" />
 
-              <Textarea
-                placeholder='Do not write any personal information.'
-                value={comment}
-                onChange={(e) => setComment(e.target.value)}
-              />
+              <Textarea placeholder="Do not write any personal information." value={comment} onChange={(e) => setComment(e.target.value)} />
 
-              <VerticalSpace size='2' />
+              <VerticalSpace size="2" />
 
               <Feedback.Collecting.ButtonGroup>
                 <Button
-                  variant='primary'
+                  variant="primary"
                   onClick={async () => {
                     if (!selectedFeedbackType) return
                     console.log('Feedback submitted:', { selectedFeedbackType, comment })
@@ -421,7 +402,7 @@ const ComponentsHome: React.FC = () => {
                 >
                   Send feedback
                 </Button>
-                <Button variant='tertiary' onClick={() => setActiveState('idle')}>
+                <Button variant="tertiary" onClick={() => setActiveState('idle')}>
                   Cancel
                 </Button>
               </Feedback.Collecting.ButtonGroup>
@@ -432,16 +413,16 @@ const ComponentsHome: React.FC = () => {
 
           {activeState === 'error' && (
             <Feedback.Collecting>
-              <Heading size='small'>We could not submit your feedback right now.</Heading>
+              <Heading size="small">We could not submit your feedback right now.</Heading>
               <BodyText>Try again in a moment.</BodyText>
 
-              <VerticalSpace size='2' />
+              <VerticalSpace size="2" />
 
               <Feedback.Collecting.ButtonGroup>
-                <Button variant='primary' onClick={() => setActiveState('collecting')}>
+                <Button variant="primary" onClick={() => setActiveState('collecting')}>
                   Try again
                 </Button>
-                <Button variant='tertiary' onClick={() => setActiveState('idle')}>
+                <Button variant="tertiary" onClick={() => setActiveState('idle')}>
                   Back
                 </Button>
               </Feedback.Collecting.ButtonGroup>
@@ -450,12 +431,12 @@ const ComponentsHome: React.FC = () => {
 
           {activeState === 'submitted' && (
             <Feedback.Submitted>
-              <IconCheckCircle aria-hidden='true' className='eds-feedback__submitted-icon' />
-              <Heading size='small'>Thanks for your feedback!</Heading>
+              <IconCheckCircle aria-hidden="true" className="eds-feedback__submitted-icon" />
+              <Heading size="small">Thanks for your feedback!</Heading>
             </Feedback.Submitted>
           )}
         </Feedback>
-      )
+      ),
     },
     {
       navigate: '/components/form-item',
@@ -466,19 +447,19 @@ const ComponentsHome: React.FC = () => {
           <FormItemLabel>Form Item</FormItemLabel>
           <TextField />
         </FormItem>
-      )
+      ),
     },
     {
       navigate: '/components/link',
       label: 'Link',
       description: 'Styled anchor element suited for internal and external navigation links.',
-      el: <Link href='#a'>See shopping list</Link>
+      el: <Link href="#a">See shopping list</Link>,
     },
     {
       navigate: '/components/loader',
       label: 'Loader',
       description: 'Loader animation with a spinning circular SVG element with different styles and sizes.',
-      el: <Loader size='medium' />
+      el: <Loader size="medium" />,
     },
     {
       navigate: '/components/modal',
@@ -487,7 +468,7 @@ const ComponentsHome: React.FC = () => {
       el: (
         <>
           <Button
-            variant='secondary'
+            variant="secondary"
             onClick={() => {
               setOpenModal(!openModal)
             }}
@@ -499,7 +480,7 @@ const ComponentsHome: React.FC = () => {
               // @ts-expect-error ignore this
               parentSelector={() => containerRef?.current}
               open={openModal}
-              aria-label='Modal demo'
+              aria-label="Modal demo"
               closeButton={false}
               onClose={() => {
                 setOpenModal(!openModal)
@@ -528,7 +509,7 @@ const ComponentsHome: React.FC = () => {
             </Modal>
           )}
         </>
-      )
+      ),
     },
     {
       navigate: '/components/navbar',
@@ -540,16 +521,15 @@ const ComponentsHome: React.FC = () => {
           <NavBar.Link>Starters</NavBar.Link>
           <NavBar.Link>Desserts</NavBar.Link>
         </NavBar>
-      )
+      ),
     },
     {
       navigate: '/components/pagination',
       label: 'Pagination',
-      description:
-        'Navigation buttons for browsing pages of elements where only a slice them should be visible.',
+      description: 'Navigation buttons for browsing pages of elements where only a slice them should be visible.',
       el: (
         <Pagination
-          size='small'
+          size="small"
           page={pageState}
           onPageChange={(x: number) => {
             setPageState(x)
@@ -558,7 +538,7 @@ const ComponentsHome: React.FC = () => {
           boundaryCount={1}
           siblingCount={1}
         />
-      )
+      ),
     },
     {
       navigate: '/components/panel',
@@ -571,13 +551,12 @@ const ComponentsHome: React.FC = () => {
             <BodyText>Time: 15 min.</BodyText>
           </PileCenterDiv>
         </Panel>
-      )
+      ),
     },
     {
       navigate: '/components/popover',
       label: 'Popover',
-      description:
-        'tooltip component that displays as a balloon, next to any element, to show context information.',
+      description: 'tooltip component that displays as a balloon, next to any element, to show context information.',
       el: (
         <>
           <Button
@@ -589,7 +568,7 @@ const ComponentsHome: React.FC = () => {
             Put cake in the oven
           </Button>
           <Popover
-            placement='top'
+            placement="top"
             open={openState}
             onClose={() => {
               setOpenState(false)
@@ -599,7 +578,7 @@ const ComponentsHome: React.FC = () => {
             <Popover.Content>Make sure the oven is pre-heated</Popover.Content>
           </Popover>
         </>
-      )
+      ),
     },
     {
       navigate: '/components/radiogroup',
@@ -608,19 +587,19 @@ const ComponentsHome: React.FC = () => {
       el: (
         <FormItem>
           <FormItemLabel>Shopping list</FormItemLabel>
-          <RadioGroup defaultValue='milk'>
-            <Radio value='milk'>Milk</Radio>
-            <Radio value='egg'>Eggs</Radio>
-            <Radio value='flour'>Flour</Radio>
+          <RadioGroup defaultValue="milk">
+            <Radio value="milk">Milk</Radio>
+            <Radio value="egg">Eggs</Radio>
+            <Radio value="flour">Flour</Radio>
           </RadioGroup>
         </FormItem>
-      )
+      ),
     },
     {
       navigate: '/components/search',
       label: 'Search',
       description: 'Text field component coupled with a search button and optional search suggestions.',
-      el: <Search clearButtonLabel='Clear' hideLabel={false} label='Search recipes' size='medium' />
+      el: <Search clearButtonLabel="Clear" hideLabel={false} label="Search recipes" size="medium" />,
     },
     {
       navigate: '/components/select',
@@ -629,15 +608,15 @@ const ComponentsHome: React.FC = () => {
       el: (
         <FormItem>
           <FormItemLabel>Select a cake</FormItemLabel>
-          <Select placeholder='Choose your cake'>
+          <Select placeholder="Choose your cake">
             <SelectContent>
-              <SelectItem value='chocolateCake'>Chocolate cake</SelectItem>
-              <SelectItem value='cheeseCake'>Cheesecake</SelectItem>
-              <SelectItem value='carrotCake'>Carrot cake</SelectItem>
+              <SelectItem value="chocolateCake">Chocolate cake</SelectItem>
+              <SelectItem value="cheeseCake">Cheesecake</SelectItem>
+              <SelectItem value="carrotCake">Carrot cake</SelectItem>
             </SelectContent>
           </Select>
         </FormItem>
-      )
+      ),
     },
     {
       navigate: '/components/stepper',
@@ -648,11 +627,11 @@ const ComponentsHome: React.FC = () => {
           steps={[
             { value: 0, title: 'Cart' },
             { value: 1, title: 'Payment' },
-            { value: 2, title: 'Complete' }
+            { value: 2, title: 'Complete' },
           ]}
           activeStep={0}
         />
-      )
+      ),
     },
     {
       navigate: '/components/switch',
@@ -663,14 +642,14 @@ const ComponentsHome: React.FC = () => {
           <FormItemLabel>Get recipe updated</FormItemLabel>
           <Switch />
         </FormItem>
-      )
+      ),
     },
     {
       navigate: '/components/table',
       label: 'Table',
       description: 'Styled table elements with sortable column headers, expandable / selectable rows.',
       el: (
-        <Table size='small'>
+        <Table size="small">
           <Table.Header>
             <Table.Row>
               <Table.ColumnHeader>Amount</Table.ColumnHeader>
@@ -692,28 +671,27 @@ const ComponentsHome: React.FC = () => {
             </Table.Row>
           </Table.Body>
         </Table>
-      )
+      ),
     },
     {
       navigate: '/components/tabs',
       label: 'Tabs',
-      description:
-        'Label based Tab-style menu for switching between different panel contents, showing one at a time.',
+      description: 'Label based Tab-style menu for switching between different panel contents, showing one at a time.',
       el: (
-        <Tabs defaultValue='soups' size='small'>
+        <Tabs defaultValue="soups" size="small">
           <Tabs.List>
-            <Tabs.Tab value='soups' label='Soups' />
-            <Tabs.Tab value='main courses' label='Main courses' />
-            <Tabs.Tab value='desserts' label='Desserts' />
+            <Tabs.Tab value="soups" label="Soups" />
+            <Tabs.Tab value="main courses" label="Main courses" />
+            <Tabs.Tab value="desserts" label="Desserts" />
           </Tabs.List>
-          <Tabs.Panel value='soups'>
+          <Tabs.Panel value="soups">
             <VerticalSpace />
             <ul>
               <li>Chicken soup</li>
               <li>Vegetable soup</li>
             </ul>
           </Tabs.Panel>
-          <Tabs.Panel value='main courses'>
+          <Tabs.Panel value="main courses">
             <Panel noPadding={false}>
               <VerticalSpace />
               <ul>
@@ -722,7 +700,7 @@ const ComponentsHome: React.FC = () => {
               </ul>
             </Panel>
           </Tabs.Panel>
-          <Tabs.Panel value='desserts'>
+          <Tabs.Panel value="desserts">
             <VerticalSpace />
             <ul>
               <li>Chocolate cake</li>
@@ -730,13 +708,13 @@ const ComponentsHome: React.FC = () => {
             </ul>
           </Tabs.Panel>
         </Tabs>
-      )
+      ),
     },
     {
       navigate: '/components/tag',
       label: 'Tag',
       description: 'Styled labels for categorizing certain elements with the help of colors.',
-      el: <Tag variant='error'>Spicy</Tag>
+      el: <Tag variant="error">Spicy</Tag>,
     },
     {
       navigate: '/components/textarea',
@@ -745,9 +723,9 @@ const ComponentsHome: React.FC = () => {
       el: (
         <FormItem>
           <FormItemLabel>Comment</FormItemLabel>
-          <Textarea value='This is a great cake for a party' onChange={() => {}} />
+          <Textarea value="This is a great cake for a party" onChange={() => {}} />
         </FormItem>
-      )
+      ),
     },
     {
       navigate: '/components/textfield',
@@ -756,51 +734,45 @@ const ComponentsHome: React.FC = () => {
       el: (
         <FormItem>
           <FormItemLabel>Ingredient</FormItemLabel>
-          <TextField value='Butter' onChange={() => {}} />
+          <TextField value="Butter" onChange={() => {}} />
         </FormItem>
-      )
+      ),
     },
     {
       navigate: '/components/togglegroup',
       label: 'Toggle group',
       description: 'Styled toggle buttons group for picking a value among a list of options.',
       el: (
-        <ToggleGroup onChange={setToggleValue} value={toggleValue} size='small'>
-          <ToggleGroup.Item value='soups'>Soups</ToggleGroup.Item>
-          <ToggleGroup.Item value='maincourses'>Main courses</ToggleGroup.Item>
-          <ToggleGroup.Item value='desserts'>Desserts</ToggleGroup.Item>
+        <ToggleGroup onChange={setToggleValue} value={toggleValue} size="small">
+          <ToggleGroup.Item value="soups">Soups</ToggleGroup.Item>
+          <ToggleGroup.Item value="maincourses">Main courses</ToggleGroup.Item>
+          <ToggleGroup.Item value="desserts">Desserts</ToggleGroup.Item>
         </ToggleGroup>
-      )
+      ),
     },
     {
       navigate: '/components/Tooltip',
       label: 'Tooltip',
       description: 'Balloon tooltip on hover for quick descriptions over an element.',
       el: (
-        <Tooltip content='You have one cake in the oven' placement='top'>
-          <Button variant='secondary'>Cakes</Button>
+        <Tooltip content="You have one cake in the oven" placement="top">
+          <Button variant="secondary">Cakes</Button>
         </Tooltip>
-      )
-    }
+      ),
+    },
   ]
 
   return (
     <>
       <VerticalSpace />
-      <Heading level='1' size='xlarge'>
+      <Heading level="1" size="xlarge">
         Components library
       </Heading>
-      <VerticalSpace size='1' />
+      <VerticalSpace size="1" />
       <FlexDiv style={{ marginLeft: 8 }}>
-        <Search
-          label='Search components'
-          placeholder='Search components'
-          clearButtonLabel='Clear'
-          value={query}
-          onChange={setQuery}
-        />
+        <Search label="Search components" placeholder="Search components" clearButtonLabel="Clear" value={query} onChange={setQuery} />
       </FlexDiv>
-      <VerticalSpace size='1' />
+      <VerticalSpace size="1" />
       <FlexDiv ref={containerRef} style={{ flexWrap: 'wrap' }}>
         {elements
           .filter((el) => el.label.toLowerCase().match(query.toLowerCase()))

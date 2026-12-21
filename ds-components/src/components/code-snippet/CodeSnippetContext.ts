@@ -1,5 +1,5 @@
-﻿import { createContext, useContext } from 'react'
-import { type Language } from './generateSnippet'
+import { createContext, useContext } from 'react'
+import type { Language } from './generateSnippet'
 
 interface CodeSnippetContextType {
   resolvedCode: string

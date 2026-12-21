@@ -10,8 +10,8 @@ export const DatepickerDisabledAndErrorExample = () => {
         <FormItemLabel>Disabled Datepicker</FormItemLabel>
         <Datepicker selected={selectedDate} />
       </FormItem>
-      <VerticalSpace size='1' />
-      <FormItem error='Invalid date'>
+      <VerticalSpace size="1" />
+      <FormItem error="Invalid date">
         <FormItemLabel>Error Datepicker</FormItemLabel>
         <Datepicker selected={selectedDate} />
       </FormItem>

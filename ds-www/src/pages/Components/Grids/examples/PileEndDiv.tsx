@@ -5,9 +5,9 @@ export const GridsPileEndDivExample = () => {
   return (
     <Panel border style={{ display: 'flex', height: '150px', width: '300px' }}>
       <PileEndDiv style={{ width: '100%' }}>
-        <IconWarningCircle size='medium' />
-        <IconWarningCircle size='medium' />
-        <IconWarningCircle size='medium' />
+        <IconWarningCircle size="medium" />
+        <IconWarningCircle size="medium" />
+        <IconWarningCircle size="medium" />
       </PileEndDiv>
     </Panel>
   )

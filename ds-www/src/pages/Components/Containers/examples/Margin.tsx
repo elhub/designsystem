@@ -5,7 +5,7 @@ export const ContainersMarginExample = () => {
     <Container>
       <FlexDiv>
         <Margin>Margin</Margin>
-        <Content padding='0'>Content</Content>
+        <Content padding="0">Content</Content>
         <Margin>Margin</Margin>
       </FlexDiv>
     </Container>

@@ -13,13 +13,13 @@ const sizeToLineHeight = {
   24: GetSize(32),
   28: GetSize(36),
   30: GetSize(38),
-  36: GetSize(44)
+  36: GetSize(44),
 }
 const eds = {
   font: {
     heading: {
       family: {
-        value: 'roboto, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"'
+        value: 'roboto, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"',
       },
       line: {
         height: {
@@ -32,8 +32,8 @@ const eds = {
           'large-mobile': { value: sizeToLineHeight[20] },
           'medium-mobile': { value: sizeToLineHeight[18] },
           'small-mobile': { value: sizeToLineHeight[16] },
-          'xsmall-mobile': { value: sizeToLineHeight[14] }
-        }
+          'xsmall-mobile': { value: sizeToLineHeight[14] },
+        },
       },
       size: {
         xlarge: { value: GetSize(30) },
@@ -45,15 +45,15 @@ const eds = {
         'large-mobile': { value: GetSize(20) },
         'medium-mobile': { value: GetSize(18) },
         'small-mobile': { value: GetSize(16) },
-        'xsmall-mobile': { value: GetSize(14) }
+        'xsmall-mobile': { value: GetSize(14) },
       },
       weight: {
-        bold: { value: '700' }
-      }
+        bold: { value: '700' },
+      },
     },
     body: {
       family: {
-        value: 'roboto, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"'
+        value: 'roboto, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"',
       },
       line: {
         height: {
@@ -62,8 +62,8 @@ const eds = {
           small: { value: sizeToLineHeight[14] },
           'large-mobile': { value: sizeToLineHeight[16] },
           'medium-mobile': { value: sizeToLineHeight[14] },
-          'small-mobile': { value: sizeToLineHeight[12] }
-        }
+          'small-mobile': { value: sizeToLineHeight[12] },
+        },
       },
       size: {
         large: { value: GetSize(18) },
@@ -71,15 +71,15 @@ const eds = {
         small: { value: GetSize(14) },
         'large-mobile': { value: GetSize(16) },
         'medium-mobile': { value: GetSize(14) },
-        'small-mobile': { value: GetSize(12) }
+        'small-mobile': { value: GetSize(12) },
       },
       weight: {
         bold: { value: '700' },
         semibold: { value: '500' },
-        regular: { value: '400' }
-      }
-    }
-  }
+        regular: { value: '400' },
+      },
+    },
+  },
 }
 
 export { eds }

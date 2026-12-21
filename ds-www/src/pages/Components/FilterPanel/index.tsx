@@ -1,6 +1,6 @@
 import { BodyText, Heading, Table, VerticalSpace } from '@elhub/ds-components'
 import DemoableDiv from 'components/DemoableDiv/DemoableDiv'
-import React from 'react'
+import type React from 'react'
 import { FilterPanelSizesExample } from './examples/Sizes'
 import filterPanelSizesSource from './examples/Sizes.tsx?raw'
 import { FilterPanelDisabledExample } from './examples/Disabled'
@@ -16,98 +16,88 @@ const ComponentsFilterPanel: React.FC = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='FilterPanel' level='1'>
+      <Heading size="large" id="FilterPanel" level="1">
         FilterPanel
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <BodyText>
-        FilterPanel is used to show the user toggling chips that filter among a list of items.
-      </BodyText>
+      <BodyText>FilterPanel is used to show the user toggling chips that filter among a list of items.</BodyText>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='FilterPanel-size' level='2'>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="FilterPanel-size" level="2">
         Size
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <BodyText>
-        The Filter size prop have one of the following 3 strings: <code>large</code>, <code>medium</code> and{' '}
-        <code>small</code>. The chips are 40px, 32px and 28px tall respectively, with 8px horizontal padding
-        and an 8px gap between icon and text.
+        The Filter size prop have one of the following 3 strings: <code>large</code>, <code>medium</code> and <code>small</code>. The chips are 40px, 32px and
+        28px tall respectively, with 8px horizontal padding and an 8px gap between icon and text.
       </BodyText>
       <VerticalSpace />
 
-      <DemoableDiv alignContent='center' code={filterPanelSizesSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={filterPanelSizesSource} codeHighlighter="shiki">
         <FilterPanelSizesExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='FilterPanel-disabled' level='2'>
+      <Heading className="toc" size="medium" id="FilterPanel-disabled" level="2">
         Disabled
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <BodyText>
-        When you want to disable FilterPanel chips, conveying the idea that the chip is off-limits, use the
-        disabled prop
-      </BodyText>
-      <DemoableDiv alignContent='center' code={filterPanelDisabledSource} codeHighlighter='shiki'>
+      <BodyText>When you want to disable FilterPanel chips, conveying the idea that the chip is off-limits, use the disabled prop</BodyText>
+      <DemoableDiv alignContent="center" code={filterPanelDisabledSource} codeHighlighter="shiki">
         <FilterPanelDisabledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='FilterPanel-readonly' level='2'>
+      <Heading className="toc" size="medium" id="FilterPanel-readonly" level="2">
         Read only
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
+      <BodyText>When you want to show the FilterPanel chips, but do not want interaction to happen while clicking on them.</BodyText>
       <BodyText>
-        When you want to show the FilterPanel chips, but do not want interaction to happen while clicking on
-        them.
-      </BodyText>
-      <BodyText>
-        This is a different look from disabled, as disabled describes options that are currently out of reach
-        for the user, but readOnly is just temporarily (for instance, can't deselect all elements, so the last
-        one toggles to readOnly)
+        This is a different look from disabled, as disabled describes options that are currently out of reach for the user, but readOnly is just temporarily
+        (for instance, can't deselect all elements, so the last one toggles to readOnly)
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={filterPanelReadOnlySource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={filterPanelReadOnlySource} codeHighlighter="shiki">
         <FilterPanelReadOnlyExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='FilterPanel-icons' level='2'>
+      <Heading className="toc" size="medium" id="FilterPanel-icons" level="2">
         No text, custom icons
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <BodyText>You can customize the icons, and text is optional</BodyText>
       <VerticalSpace />
 
-      <DemoableDiv alignContent='center' code={filterPanelIconsSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={filterPanelIconsSource} codeHighlighter="shiki">
         <FilterPanelIconsExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='FilterPanel-text-icons' level='2'>
+      <Heading className="toc" size="medium" id="FilterPanel-text-icons" level="2">
         Text and icons
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <DemoableDiv alignContent='center' code={filterPanelTextAndIconsSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={filterPanelTextAndIconsSource} codeHighlighter="shiki">
         <FilterPanelTextAndIconsExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='large' id='properties' level='2'>
+      <Heading className="toc" size="large" id="properties" level="2">
         FilterTable props
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <Table>
         <Table.Header>
@@ -135,12 +125,12 @@ const ComponentsFilterPanel: React.FC = () => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='large' id='properties' level='2'>
+      <Heading className="toc" size="large" id="properties" level="2">
         FilterTable.Chip props
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <Table>
         <Table.Header>
@@ -234,7 +224,7 @@ const ComponentsFilterPanel: React.FC = () => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

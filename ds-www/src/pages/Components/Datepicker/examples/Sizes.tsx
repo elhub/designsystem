@@ -7,15 +7,15 @@ export const DatepickerSizesExample = () => {
   return (
     <>
       <div style={{ display: 'flex', gap: '16px' }}>
-        <FormItem size='small'>
+        <FormItem size="small">
           <FormItemLabel>Small</FormItemLabel>
           <Datepicker selected={selectedDate} onSelect={setSelectedDate} />
         </FormItem>
-        <FormItem size='medium'>
+        <FormItem size="medium">
           <FormItemLabel>Medium</FormItemLabel>
           <Datepicker selected={selectedDate} onSelect={setSelectedDate} />
         </FormItem>
-        <FormItem size='large'>
+        <FormItem size="large">
           <FormItemLabel>Large</FormItemLabel>
           <Datepicker selected={selectedDate} onSelect={setSelectedDate} />
         </FormItem>

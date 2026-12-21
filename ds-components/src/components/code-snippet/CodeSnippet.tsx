@@ -1,5 +1,6 @@
-﻿import cl from 'clsx'
-import React, { forwardRef, useCallback, useState } from 'react'
+import cl from 'clsx'
+import type React from 'react'
+import { forwardRef, useCallback, useState } from 'react'
 import { FormItem, FormItemLabel } from 'components/form/form-item'
 import { Select, SelectContent, SelectItem } from 'components/form/select'
 import { CodeSnippetContext } from './CodeSnippetContext'
@@ -100,9 +101,7 @@ export interface CodeSnippetRenderCodeProps {
   variant: 'light' | 'dark'
 }
 
-interface CodeSnippetComponent extends React.ForwardRefExoticComponent<
-  CodeSnippetProps & React.RefAttributes<HTMLDivElement>
-> {
+interface CodeSnippetComponent extends React.ForwardRefExoticComponent<CodeSnippetProps & React.RefAttributes<HTMLDivElement>> {
   Toolbar: CodeSnippetToolbarType
   Code: CodeSnippetCodeType
   CopyButton: CodeSnippetCopyButtonType
@@ -121,7 +120,7 @@ const getActiveCodeSnippetBody = ({
   activeUrl,
   headers,
   activeCode,
-  selectedLanguage
+  selectedLanguage,
 }: {
   activeUrl: string
   headers: Record<string, string>
@@ -159,7 +158,7 @@ const CodeSnippet: CodeSnippetComponent = forwardRef<HTMLDivElement, CodeSnippet
       renderCode,
       ...rest
     },
-    ref
+    ref,
   ) => {
     const defaultLanguage = 'curl'
     const [selectedIndex, setSelectedIndex] = useState(0)
@@ -183,9 +182,7 @@ const CodeSnippet: CodeSnippetComponent = forwardRef<HTMLDivElement, CodeSnippet
     if (hasRequests) {
       availableLanguages = LANGUAGES
     } else if (hasCodeOptions) {
-      availableLanguages = LANGUAGES.filter(({ value }) =>
-        codeOptions.some((option) => Boolean(option.code[value]))
-      )
+      availableLanguages = LANGUAGES.filter(({ value }) => codeOptions.some((option) => Boolean(option.code[value])))
     }
 
     // Keep user-selected language if valid, otherwise fall back to the first available language.
@@ -201,7 +198,7 @@ const CodeSnippet: CodeSnippetComponent = forwardRef<HTMLDivElement, CodeSnippet
       activeUrl: activeUrl ?? '',
       headers,
       activeCode,
-      selectedLanguage
+      selectedLanguage,
     })
 
     const handleCopy = useCallback(() => {
@@ -223,27 +220,19 @@ const CodeSnippet: CodeSnippetComponent = forwardRef<HTMLDivElement, CodeSnippet
           copyLabel,
           copiedLabel,
           handleCopy,
-          language: resolvedLanguage
+          language: resolvedLanguage,
         }}
       >
-        <div
-          {...rest}
-          ref={ref}
-          className={cl('eds-code-snippet', `eds-code-snippet--${variant}`, className)}
-        >
+        <div {...rest} ref={ref} className={cl('eds-code-snippet', `eds-code-snippet--${variant}`, className)}>
           <CodeSnippetToolbar>
             {children}
             {hasSnippetSelector && (
               <FormItem>
                 <FormItemLabel>{snippetLabel}</FormItemLabel>
-                <Select
-                  value={String(selectedIndex)}
-                  onValueChange={(v) => setSelectedIndex(Number(v))}
-                  placeholder={snippetPlaceholder}
-                >
+                <Select value={String(selectedIndex)} onValueChange={(v) => setSelectedIndex(Number(v))} placeholder={snippetPlaceholder}>
                   <SelectContent>
                     {snippetOptions.map(({ label }, i) => (
-                      <SelectItem key={i} value={String(i)}>
+                      <SelectItem key={label} value={String(i)}>
                         {label}
                       </SelectItem>
                     ))}
@@ -254,11 +243,7 @@ const CodeSnippet: CodeSnippetComponent = forwardRef<HTMLDivElement, CodeSnippet
             {availableLanguages.length > 1 && (
               <FormItem>
                 <FormItemLabel>{languageLabel}</FormItemLabel>
-                <Select
-                  value={selectedLanguage}
-                  onValueChange={(v) => setLanguage(v as Language)}
-                  placeholder={languagePlaceholder}
-                >
+                <Select value={selectedLanguage} onValueChange={(v) => setLanguage(v as Language)} placeholder={languagePlaceholder}>
                   <SelectContent>
                     {availableLanguages.map(({ value, label }) => (
                       <SelectItem key={value} value={value}>
@@ -270,15 +255,11 @@ const CodeSnippet: CodeSnippetComponent = forwardRef<HTMLDivElement, CodeSnippet
               </FormItem>
             )}
           </CodeSnippetToolbar>
-          {renderCode ? (
-            renderCode({ resolvedCode, language: resolvedLanguage, variant })
-          ) : (
-            <CodeSnippetCode />
-          )}
+          {renderCode ? renderCode({ resolvedCode, language: resolvedLanguage, variant }) : <CodeSnippetCode />}
         </div>
       </CodeSnippetContext.Provider>
     )
-  }
+  },
 ) as CodeSnippetComponent
 
 CodeSnippet.Toolbar = CodeSnippetToolbar

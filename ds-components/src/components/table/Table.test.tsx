@@ -1,19 +1,13 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import Table, { type SortState } from './Table'
 
-const SortableTable = ({
-  sort,
-  onSortChange
-}: {
-  sort?: SortState
-  onSortChange?: (sort?: SortState) => void
-}) => (
+const SortableTable = ({ sort, onSortChange }: { sort?: SortState; onSortChange?: (sort?: SortState) => void }) => (
   <Table sort={sort} onSortChange={onSortChange}>
     <Table.Header>
       <Table.Row>
-        <Table.ColumnHeader sortable sortKey='name'>
+        <Table.ColumnHeader sortable sortKey="name">
           Name
         </Table.ColumnHeader>
       </Table.Row>
@@ -50,7 +44,7 @@ describe('Table', () => {
     expect(onSortChange).toHaveBeenCalledWith({
       orderBy: 'name',
       direction: 'ascending',
-      type: 'string'
+      type: 'string',
     })
     expect(screen.getByRole('columnheader').getAttribute('aria-sort')).toBe('none')
   })
@@ -59,7 +53,7 @@ describe('Table', () => {
     const { container } = render(
       <Table>
         <Table.Skeleton rows={2} columns={4} />
-      </Table>
+      </Table>,
     )
 
     expect(container.querySelectorAll('.eds-table__skeleton .eds-table__row')).toHaveLength(2)

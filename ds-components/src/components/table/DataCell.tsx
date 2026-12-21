@@ -1,5 +1,6 @@
 import cl from 'clsx'
-import React, { forwardRef, useContext } from 'react'
+import type React from 'react'
+import { forwardRef, useContext } from 'react'
 import { BodyText } from 'components/typography'
 import { TableContext } from './Table'
 
@@ -11,9 +12,7 @@ interface DataCellProps extends React.TdHTMLAttributes<HTMLTableCellElement> {
   align?: 'left' | 'center' | 'right'
 }
 
-export type DataCellType = React.ForwardRefExoticComponent<
-  DataCellProps & React.RefAttributes<HTMLTableCellElement>
->
+export type DataCellType = React.ForwardRefExoticComponent<DataCellProps & React.RefAttributes<HTMLTableCellElement>>
 
 const DataCell: DataCellType = forwardRef(({ className, children = '', align, ...rest }, ref) => {
   const context = useContext(TableContext)
@@ -25,11 +24,11 @@ const DataCell: DataCellType = forwardRef(({ className, children = '', align, ..
       className={cl(
         'eds-table__data-cell',
         {
-          [`eds-table__data-cell--align-${align}`]: align
+          [`eds-table__data-cell--align-${align}`]: align,
         },
-        className
+        className,
       )}
-      as='td'
+      as="td"
       size={context?.size}
     >
       {children}

@@ -14,8 +14,7 @@ type SearchClearEvent =
     }
   | { trigger: 'Escape'; event: React.KeyboardEvent<HTMLElement> }
 
-export interface SearchProps
-  extends FormItemProps, Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'onChange' | 'onSubmit'> {
+export interface SearchProps extends FormItemProps, Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'onChange' | 'onSubmit'> {
   children?: React.ReactNode
 
   /**
@@ -76,7 +75,7 @@ interface SearchContextProps {
 const SearchContext = React.createContext<SearchContextProps>({
   onSubmit: () => {},
   popoverOpen: false,
-  setPopoverOpen: () => {}
+  setPopoverOpen: () => {},
 })
 
 export const useSearchContext: () => SearchContextProps = () => {
@@ -121,7 +120,7 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>((props, ref) => 
       }
       onChange?.(v)
     },
-    [onChange, value]
+    [onChange, value],
   )
 
   const handleClear = useCallback(
@@ -132,7 +131,7 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>((props, ref) => 
         ref?.current?.focus?.()
       }
     },
-    [ref, handleChange, onClear]
+    [ref, handleChange, onClear],
   )
 
   const handleKeyDown = useCallback(
@@ -155,7 +154,7 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>((props, ref) => 
       const focusNextElement = (direction: 1 | -1): void => {
         const activeElement = document.activeElement as HTMLElement
         const tabbableItems = popoverRef?.current?.querySelectorAll(
-          '.eds-search__results-item, .eds-search__results-expand-button'
+          '.eds-search__results-item, .eds-search__results-expand-button',
         ) as NodeListOf<HTMLElement> | null
 
         if (tabbableItems && activeElement) {
@@ -190,9 +189,7 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>((props, ref) => 
         const isWrapperElement = activeElement === wrapperRef?.current
 
         if (popoverRef?.current && (!activeElement || isWrapperElement)) {
-          const firstTabbableItem = popoverRef.current.querySelector<HTMLElement>(
-            '.eds-search__results-item, .eds-search__results-expand-button'
-          )
+          const firstTabbableItem = popoverRef.current.querySelector<HTMLElement>('.eds-search__results-item, .eds-search__results-expand-button')
           firstTabbableItem?.focus()
         } else {
           focusNextElement(1)
@@ -203,7 +200,7 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>((props, ref) => 
         focusNextElement(-1)
       }
     },
-    [internalValue, wrapperRef, popoverRef, onSubmit, ref, handleChange, onClear]
+    [internalValue, onSubmit, ref, handleChange, onClear, handleClear, popoverOpen],
   )
 
   useEventListener('keydown', handleKeyDown)
@@ -211,31 +208,31 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>((props, ref) => 
   return (
     <SearchContext.Provider value={{ popoverOpen, setPopoverOpen, onSubmit, disabled }}>
       <FormItem
-        size='small'
+        size="small"
         ref={wrapperRef}
         error={error}
         className={cl(
           'eds-search',
           {
             'eds-search--error': !!error,
-            'eds-search--disabled': !!disabled
+            'eds-search--disabled': !!disabled,
           },
-          className
+          className,
         )}
         inputProps={inputProps}
       >
         <FormItemLabel hideLabel={hideLabel}>{label}</FormItemLabel>
-        <div className='eds-search__wrapper'>
-          <div className='eds-search__wrapper-inner'>
+        <div className="eds-search__wrapper">
+          <div className="eds-search__wrapper-inner">
             <button
-              type='submit'
+              type="submit"
               className={cl('eds-button', 'eds-search__button-search', 'eds-search__search-icon')}
               disabled={!!disabled}
               onClick={() => {
                 onSubmit?.(internalValue.toString())
               }}
             >
-              <SearchIcon size='small' aria-hidden />
+              <SearchIcon size="small" aria-hidden />
             </button>
             <input
               ref={ref}
@@ -252,21 +249,20 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>((props, ref) => 
                 }
               }}
               id={id}
-              type='search'
-              role='searchbox'
+              type="search"
               disabled={disabled}
               className={cl('eds-search__input', 'eds-text-field__input', 'eds-body-text', className)}
             />
             {(value ?? internalValue) && (
               <button
-                type='button'
+                type="button"
                 onClick={(e) => {
                   handleClear({ trigger: 'Click', event: e })
                 }}
-                className='eds-search__button-clear'
+                className="eds-search__button-clear"
               >
-                {clearButtonLabel && <span className='eds-sr-only'>{clearButtonLabel}</span>}
-                <Close aria-hidden size='xsmall' />
+                {clearButtonLabel && <span className="eds-sr-only">{clearButtonLabel}</span>}
+                <Close aria-hidden size="xsmall" />
               </button>
             )}
           </div>
@@ -276,21 +272,21 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>((props, ref) => 
             ref={popoverRef}
             anchorEl={wrapperRef?.current}
             style={{
-              width: wrapperRef?.current?.clientWidth
+              width: wrapperRef?.current?.clientWidth,
             }}
-            variant='secondary'
+            variant="secondary"
             arrow={false}
-            strategy='fixed'
-            placement='bottom'
+            strategy="fixed"
+            placement="bottom"
             open={popoverOpen}
             onClose={() => {
               setPopoverOpen(false)
             }}
-            className='eds-search__popover'
+            className="eds-search__popover"
           >
             {loading && (
-              <div className='eds-search__loading'>
-                <Loader size='small' />
+              <div className="eds-search__loading">
+                <Loader size="small" />
                 {loadingText && <BodyText>{loadingText}</BodyText>}
               </div>
             )}

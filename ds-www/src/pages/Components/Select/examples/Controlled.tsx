@@ -13,12 +13,12 @@ export const SelectControlledExample = () => {
           onValueChange={(selectedValue) => {
             setValue(selectedValue)
           }}
-          placeholder='Select a cake'
+          placeholder="Select a cake"
         >
           <SelectContent>
-            <SelectItem value='chocolateCake'>Chocolate cake</SelectItem>
-            <SelectItem value='cheeseCake'>Cheesecake</SelectItem>
-            <SelectItem value='carrotCake'>Carrot cake</SelectItem>
+            <SelectItem value="chocolateCake">Chocolate cake</SelectItem>
+            <SelectItem value="cheeseCake">Cheesecake</SelectItem>
+            <SelectItem value="carrotCake">Carrot cake</SelectItem>
           </SelectContent>
         </Select>
         <BodyText>Selected cake: {value}</BodyText>

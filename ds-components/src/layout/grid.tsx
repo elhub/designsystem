@@ -180,5 +180,5 @@ export {
   HiddenDiv,
   PaddedDiv,
   PaddedHorizontallyDiv,
-  PaddedVerticallyDiv
+  PaddedVerticallyDiv,
 }

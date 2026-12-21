@@ -1,7 +1,8 @@
 import { IconChevronDown } from '@elhub/ds-icons'
 import cl from 'clsx'
 import { AccordionContext } from 'components/accordion/Accordion'
-import React, { forwardRef, useContext } from 'react'
+import type React from 'react'
+import { forwardRef, useContext } from 'react'
 import { AccordionItemContext } from './AccordionItem'
 
 interface AccordionHeaderProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -11,9 +12,7 @@ interface AccordionHeaderProps extends React.ButtonHTMLAttributes<HTMLButtonElem
   children: React.ReactNode
 }
 
-export type AccordionHeaderType = React.ForwardRefExoticComponent<
-  AccordionHeaderProps & React.RefAttributes<HTMLButtonElement>
->
+export type AccordionHeaderType = React.ForwardRefExoticComponent<AccordionHeaderProps & React.RefAttributes<HTMLButtonElement>>
 
 const AccordionHeader: AccordionHeaderType = forwardRef(({ children, className, onClick, ...rest }, ref) => {
   const context = useContext(AccordionItemContext)
@@ -39,16 +38,16 @@ const AccordionHeader: AccordionHeaderType = forwardRef(({ children, className, 
       className={cl(
         'eds-accordion__header',
         {
-          'eds-accordion__header--border': mainContext?.border
+          'eds-accordion__header--border': mainContext?.border,
         },
-        className
+        className,
       )}
-      type='button'
+      type="button"
       onClick={handleClick}
       aria-expanded={context.open}
     >
-      <span className='eds-accordion__header-content'>{children}</span>
-      {mainContext?.arrow && <IconChevronDown aria-hidden className='eds-accordion__expand-icon' />}
+      <span className="eds-accordion__header-content">{children}</span>
+      {mainContext?.arrow && <IconChevronDown aria-hidden className="eds-accordion__expand-icon" />}
     </button>
   )
 })

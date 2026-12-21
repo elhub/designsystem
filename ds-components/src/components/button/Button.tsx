@@ -1,9 +1,10 @@
 import cl, { type ClassValue } from 'clsx'
 import { Loader } from 'components/loader'
 import { BodyText } from 'components/typography'
-import React, { forwardRef, useMemo, useRef } from 'react'
+import type React from 'react'
+import { forwardRef, useMemo, useRef } from 'react'
 import { mergeRefs, type OverridableComponent } from 'util/index'
-import { type SvgIconProps } from '@elhub/ds-icons'
+import type { SvgIconProps } from '@elhub/ds-icons'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'caution' | 'invisible'
 
@@ -73,7 +74,7 @@ const Button: OverridableComponent<ButtonProps> = forwardRef(
       variant = 'primary',
       ...rest
     },
-    ref
+    ref,
   ) => {
     const buttonRef = useRef<HTMLButtonElement | null>(null)
 
@@ -92,48 +93,29 @@ const Button: OverridableComponent<ButtonProps> = forwardRef(
           {
             'eds-button--disabled': disabled || loading,
             'eds-button--loading': loading,
-            'eds-button--icon-only': !!Icon && !children
+            'eds-button--icon-only': !!Icon && !children,
           },
-          className as ClassValue
+          className as ClassValue,
         )}
         disabled={disabled || loading}
       >
-        {loading && (
-          <Loader
-            size='small'
-            variant={variant === 'primary' || variant === 'caution' ? 'secondary' : 'primary'}
-          />
-        )}
+        {loading && <Loader size="small" variant={variant === 'primary' || variant === 'caution' ? 'secondary' : 'primary'} />}
         <>
           {Icon && iconPosition === 'left' && (
-            <Icon
-              {...iconPropsRest}
-              size={size === 'small' ? 'xsmall' : 'small'}
-              className={cl('eds-button__icon', iconClassName as ClassValue)}
-            />
+            <Icon {...iconPropsRest} size={size === 'small' ? 'xsmall' : 'small'} className={cl('eds-button__icon', iconClassName as ClassValue)} />
           )}
           {children && (
-            <BodyText
-              className='eds-button__label'
-              as='span'
-              weight='bold'
-              size={size === 'small' ? 'small' : 'medium'}
-              aria-live='polite'
-            >
+            <BodyText className="eds-button__label" as="span" weight="bold" size={size === 'small' ? 'small' : 'medium'} aria-live="polite">
               {children}
             </BodyText>
           )}
           {Icon && iconPosition === 'right' && (
-            <Icon
-              {...iconPropsRest}
-              size={size === 'small' ? 'xsmall' : 'small'}
-              className={cl('eds-button__icon', iconClassName as ClassValue)}
-            />
+            <Icon {...iconPropsRest} size={size === 'small' ? 'xsmall' : 'small'} className={cl('eds-button__icon', iconClassName as ClassValue)} />
           )}
         </>
       </Component>
     )
-  }
+  },
 )
 
 Button.displayName = 'Button'

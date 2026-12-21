@@ -1,5 +1,5 @@
 /* https://github.com/radix-ui/primitives/blob/main/packages/react/portal/src/Portal.tsx */
-import React from 'react'
+import type React from 'react'
 import ReactDOM from 'react-dom'
 
 const Portal = ({ children, anchorEl }: { children: React.ReactNode; anchorEl: HTMLElement | null }) => {

@@ -17,102 +17,101 @@ const ComponentsTabs = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='Tabs' level='1'>
+      <Heading size="large" id="Tabs" level="1">
         Tabs
       </Heading>
       <BodyText>
         <code>Tabs</code> make it easy to switch between different views.
       </BodyText>
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='Tabs-default' level='2'>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="Tabs-default" level="2">
         Default component
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <BodyText>
-        If you are not controlling the tabs, at least pass a <code>defaultValue</code> prop, otherwise no
-        panel will be rendered.
+        If you are not controlling the tabs, at least pass a <code>defaultValue</code> prop, otherwise no panel will be rendered.
       </BodyText>
-      <DemoableDiv alignContent='center' code={tabsDefaultSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={tabsDefaultSource} codeHighlighter="shiki">
         <TabsDefaultExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='Tabs-controlled' level='2'>
+      <Heading className="toc" size="medium" id="Tabs-controlled" level="2">
         Controlled
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <BodyText>
         Control the tab values with <code>onChange</code> and <code>value</code> props
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={tabsControlledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={tabsControlledSource} codeHighlighter="shiki">
         <TabsControlledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='Tabs-icons' level='2'>
+      <Heading className="toc" size="medium" id="Tabs-icons" level="2">
         Using icons
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <DemoableDiv alignContent='center' code={tabsIconsSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={tabsIconsSource} codeHighlighter="shiki">
         <TabsIconsExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='Tabs-selectionFollowsFocus' level='2'>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="Tabs-selectionFollowsFocus" level="2">
         Selection follows focus
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <BodyText>
-        Set <code>defaultValue</code> prop if you want the selection to follow focus, or in other words, if
-        you change active tab with keyboard arrow keys, the panels also change accordingly.
+        Set <code>defaultValue</code> prop if you want the selection to follow focus, or in other words, if you change active tab with keyboard arrow keys, the
+        panels also change accordingly.
       </BodyText>
-      <DemoableDiv alignContent='center' code={tabsSelectionFollowsFocusSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={tabsSelectionFollowsFocusSource} codeHighlighter="shiki">
         <TabsSelectionFollowsFocusExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='Tabs-loop' level='2'>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="Tabs-loop" level="2">
         Loop
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <BodyText>
         Set <code>loop</code> prop to false if you want the tabs to not loop around.
       </BodyText>
-      <DemoableDiv alignContent='center' code={tabsNoLoopSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={tabsNoLoopSource} codeHighlighter="shiki">
         <TabsNoLoopExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='Tabs-disabled' level='2'>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="Tabs-disabled" level="2">
         Disabled
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <BodyText>
         Use the <code>disabled</code> prop on the tabs you want to be uninteractable.
       </BodyText>
-      <DemoableDiv alignContent='center' code={tabsDisabledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={tabsDisabledSource} codeHighlighter="shiki">
         <TabsDisabledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='large' id='properties' level='2'>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="large" id="properties" level="2">
         Props table
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='properties-tabs' level='2'>
+      <Heading className="toc" size="medium" id="properties-tabs" level="2">
         Tabs
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <Table>
         <Table.Header>
@@ -192,11 +191,11 @@ const ComponentsTabs = () => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='properties-tabs-list' level='2'>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="properties-tabs-list" level="2">
         Tabs.List
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <Table>
         <Table.Header>
@@ -225,11 +224,11 @@ const ComponentsTabs = () => {
         </Table.Body>
       </Table>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='properties-tabs-panel' level='2'>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="properties-tabs-panel" level="2">
         Tabs.Panel
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <Table>
         <Table.Header>
@@ -271,7 +270,7 @@ const ComponentsTabs = () => {
         </Table.Body>
       </Table>
 
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

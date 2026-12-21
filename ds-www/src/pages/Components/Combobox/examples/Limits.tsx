@@ -9,17 +9,11 @@ const options: ComboboxOption[] = [
   { label: 'Boat', value: 'boat' },
   { label: 'Airplane', value: 'airplane' },
   { label: 'Helicopter', value: 'helicopter' },
-  { label: 'Submarine', value: 'submarine' }
+  { label: 'Submarine', value: 'submarine' },
 ]
 
-const updateSelection = (
-  currentOptions: ComboboxOption[],
-  option: string,
-  isSelected: boolean
-): ComboboxOption[] => {
-  return isSelected
-    ? [...currentOptions, ...options.filter(({ value }) => value === option)]
-    : currentOptions.filter(({ value }) => value !== option)
+const updateSelection = (currentOptions: ComboboxOption[], option: string, isSelected: boolean): ComboboxOption[] => {
+  return isSelected ? [...currentOptions, ...options.filter(({ value }) => value === option)] : currentOptions.filter(({ value }) => value !== option)
 }
 
 export const ComboboxLimitsExample = () => {
@@ -34,12 +28,10 @@ export const ComboboxLimitsExample = () => {
           options={options}
           isMultiSelect
           maxSelected={{ limit: 3 }}
-          noResultsLabel='No results'
-          placeholder='Select an option'
+          noResultsLabel="No results"
+          placeholder="Select an option"
           selectedOptions={limitedSelections}
-          onToggleSelected={(option, isSelected) =>
-            setLimitedSelections((selectedOptions) => updateSelection(selectedOptions, option, isSelected))
-          }
+          onToggleSelected={(option, isSelected) => setLimitedSelections((selectedOptions) => updateSelection(selectedOptions, option, isSelected))}
         />
       </FormItem>
       <VerticalSpace />
@@ -49,14 +41,10 @@ export const ComboboxLimitsExample = () => {
           options={options}
           isMultiSelect
           maxShown={3}
-          noResultsLabel='No results'
-          placeholder='Select an option'
+          noResultsLabel="No results"
+          placeholder="Select an option"
           selectedOptions={limitedVisibleOptions}
-          onToggleSelected={(option, isSelected) =>
-            setLimitedVisibleOptions((selectedOptions) =>
-              updateSelection(selectedOptions, option, isSelected)
-            )
-          }
+          onToggleSelected={(option, isSelected) => setLimitedVisibleOptions((selectedOptions) => updateSelection(selectedOptions, option, isSelected))}
         />
       </FormItem>
     </>

@@ -26,8 +26,6 @@
     "embedfonts": "ts-node ./src/scripts/embed.ts",
     "lint": "stylelint 'src/**/*.css'",
     "lint:fix": "stylelint 'src/**/*.css' --fix",
-    "prettier": "prettier --config ../.prettierrc -c \"src/**/*.{css}\"",
-    "prettier:fix": "prettier --config ../.prettierrc -w \"src/**/*.{css}\"",
     "test": "",
     "test:ci": "",
     "typecheck": ""

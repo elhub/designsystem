@@ -1,9 +1,10 @@
-import React, { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import type React from 'react'
+import { createContext, useCallback, useContext, useMemo, useState } from 'react'
 import { usePrevious } from '../../../../util'
 import { useInputContext } from '../Input/inputContext'
 import { isInList } from '../combobox-utils'
 import { useCustomOptionsContext } from '../customOptionsContext'
-import { type ComboboxOption, type ComboboxProps, type MaxSelected } from '../types'
+import type { ComboboxOption, ComboboxProps, MaxSelected } from '../types'
 
 interface SelectedOptionsContextType {
   addSelectedOption: (option: ComboboxOption) => void
@@ -14,42 +15,28 @@ interface SelectedOptionsContextType {
   maxSelected?: MaxSelected & { isLimitReached: boolean }
   maxShown?: number
   setSelectedOptions: (options: ComboboxOption[]) => void
-  toggleOption: (
-    option: ComboboxOption,
-    event: React.PointerEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>
-  ) => void
+  toggleOption: (option: ComboboxOption, event: React.PointerEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>) => void
 }
 
 const SelectedOptionsContext = createContext<SelectedOptionsContextType>({} as SelectedOptionsContextType)
 
 export const SelectedOptionsProvider = ({
   children,
-  value
+  value,
 }: {
   children: React.ReactNode
-  value: Pick<
-    ComboboxProps,
-    'allowNewValues' | 'isMultiSelect' | 'onToggleSelected' | 'maxSelected' | 'maxShown'
-  > & {
+  value: Pick<ComboboxProps, 'allowNewValues' | 'isMultiSelect' | 'onToggleSelected' | 'maxSelected' | 'maxShown'> & {
     options: ComboboxOption[]
     selectedOptions?: ComboboxOption[]
   }
 }) => {
   const { clearInput, focusInput, setValue } = useInputContext()
   const { customOptions, removeCustomOption, addCustomOption, setCustomOptions } = useCustomOptionsContext()
-  const {
-    allowNewValues,
-    isMultiSelect,
-    selectedOptions: externalSelectedOptions,
-    onToggleSelected,
-    options,
-    maxSelected,
-    maxShown
-  } = value
+  const { allowNewValues, isMultiSelect, selectedOptions: externalSelectedOptions, onToggleSelected, options, maxSelected, maxShown } = value
   const [internalSelectedOptions, setSelectedOptions] = useState<ComboboxOption[]>([])
   const selectedOptions = useMemo(
     () => externalSelectedOptions ?? [...customOptions, ...internalSelectedOptions],
-    [customOptions, externalSelectedOptions, internalSelectedOptions]
+    [customOptions, externalSelectedOptions, internalSelectedOptions],
   )
 
   const addSelectedOption = useCallback(
@@ -70,7 +57,7 @@ export const SelectedOptionsProvider = ({
       }
       onToggleSelected?.(option.value, true, isCustomOption)
     },
-    [addCustomOption, allowNewValues, isMultiSelect, onToggleSelected, options, setCustomOptions]
+    [addCustomOption, allowNewValues, isMultiSelect, onToggleSelected, options, setCustomOptions],
   )
 
   const removeSelectedOption = useCallback(
@@ -79,13 +66,11 @@ export const SelectedOptionsProvider = ({
       if (isCustomOption) {
         removeCustomOption(option)
       } else {
-        setSelectedOptions((oldSelectedOptions) =>
-          oldSelectedOptions.filter((selectedOption) => selectedOption !== option)
-        )
+        setSelectedOptions((oldSelectedOptions) => oldSelectedOptions.filter((selectedOption) => selectedOption !== option))
       }
       onToggleSelected?.(option.value, false, isCustomOption)
     },
-    [customOptions, onToggleSelected, removeCustomOption]
+    [customOptions, onToggleSelected, removeCustomOption],
   )
 
   const toggleOption = useCallback(
@@ -107,7 +92,7 @@ export const SelectedOptionsProvider = ({
       }
       focusInput()
     },
-    [addSelectedOption, clearInput, focusInput, removeSelectedOption, selectedOptions]
+    [addSelectedOption, clearInput, focusInput, isMultiSelect, removeSelectedOption, selectedOptions, setValue],
   )
 
   const prevSelectedOptions = usePrevious<ComboboxOption[]>(selectedOptions)
@@ -124,14 +109,12 @@ export const SelectedOptionsProvider = ({
     toggleOption,
     maxSelected: maxSelected && {
       ...maxSelected,
-      isLimitReached
+      isLimitReached,
     },
-    maxShown
+    maxShown,
   }
 
-  return (
-    <SelectedOptionsContext.Provider value={selectedOptionsState}>{children}</SelectedOptionsContext.Provider>
-  )
+  return <SelectedOptionsContext.Provider value={selectedOptionsState}>{children}</SelectedOptionsContext.Provider>
 }
 
 export const useSelectedOptionsContext = () => {

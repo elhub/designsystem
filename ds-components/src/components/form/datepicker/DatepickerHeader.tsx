@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 import { IconChevronLeft, IconChevronRight } from '@elhub/ds-icons'
 import { BodyText } from 'components/typography'
 import { Select, SelectContent, SelectItem } from 'components/form/select'
@@ -6,16 +6,10 @@ import { range } from 'lodash'
 import { getMonth, getYear } from 'date-fns'
 import { MONTHS, MONTHS_NORWEGIAN } from './constants'
 import { getVisibleYearsPeriod } from './helpers'
-import { type DatepickerSelectMode } from './Datepicker'
-import { type ReactDatePickerCustomHeaderProps } from 'react-datepicker'
+import type { DatepickerSelectMode } from './Datepicker'
+import type { ReactDatePickerCustomHeaderProps } from 'react-datepicker'
 
-const getTitle = (
-  date: Date,
-  selectMode: DatepickerSelectMode,
-  locale: string,
-  startYear: number,
-  endYear: number
-): string => {
+const getTitle = (date: Date, selectMode: DatepickerSelectMode, locale: string, startYear: number, endYear: number): string => {
   if (selectMode === 'year') {
     return `${startYear} - ${endYear}`
   }
@@ -50,17 +44,14 @@ const DatepickerHeader: React.FC<DatePickerHeaderProps> = ({
   selectMode,
   locale,
   minDate,
-  maxDate
+  maxDate,
 }) => {
   const isDayMode = selectMode.startsWith('day')
   const isYearMode = selectMode === 'year'
   const isMonthMode = selectMode === 'month'
 
   // fallback to 10 years before current year and 3 years after current year if minDate and maxDate are not provided
-  const visibleYears: number[] = range(
-    minDate?.getFullYear() ?? getYear(new Date()) - 10,
-    (maxDate?.getFullYear() ?? getYear(new Date()) + 3) + 1
-  )
+  const visibleYears: number[] = range(minDate?.getFullYear() ?? getYear(new Date()) - 10, (maxDate?.getFullYear() ?? getYear(new Date()) + 3) + 1)
 
   // we are showing 12 years at a time
   const yearRangeSize = 12
@@ -99,38 +90,28 @@ const DatepickerHeader: React.FC<DatePickerHeaderProps> = ({
   }
 
   return (
-    <div className='eds-datepicker__header'>
-      <div className='eds-datepicker__arrow-container'>
-        <button
-          type='button'
-          className='eds-datepicker__header--arrow'
-          onClick={handlePrevious}
-          aria-label='Previous'
-        >
-          <IconChevronLeft size='xsmall' />
+    <div className="eds-datepicker__header">
+      <div className="eds-datepicker__arrow-container">
+        <button type="button" className="eds-datepicker__header--arrow" onClick={handlePrevious} aria-label="Previous">
+          <IconChevronLeft size="xsmall" />
         </button>
 
-        <BodyText weight='bold' size='small'>
+        <BodyText weight="bold" size="small">
           {title}
         </BodyText>
 
-        <button
-          type='button'
-          className='eds-datepicker__header--arrow'
-          onClick={handleNext}
-          aria-label='Next'
-        >
-          <IconChevronRight size='xsmall' />
+        <button type="button" className="eds-datepicker__header--arrow" onClick={handleNext} aria-label="Next">
+          <IconChevronRight size="xsmall" />
         </button>
       </div>
 
       {isDayMode && (
-        <div className='eds-datepicker__year-month'>
+        <div className="eds-datepicker__year-month">
           <Select
-            className='eds-datepicker__select-month'
-            size='medium'
+            className="eds-datepicker__select-month"
+            size="medium"
             error={false}
-            placeholder='Month'
+            placeholder="Month"
             value={localizedMonths[getMonth(date)]}
             defaultValue={localizedMonths[getMonth(date)]}
             onValueChange={handleMonthChange}
@@ -145,15 +126,15 @@ const DatepickerHeader: React.FC<DatePickerHeaderProps> = ({
           </Select>
 
           <Select
-            className='eds-datepicker__select-year'
-            placeholder='Year'
-            size='medium'
+            className="eds-datepicker__select-year"
+            placeholder="Year"
+            size="medium"
             error={false}
             value={getYear(date).toString()}
             defaultValue={getYear(date).toString()}
             onValueChange={handleYearChange}
           >
-            <SelectContent className='eds-datepicker__year-select-content'>
+            <SelectContent className="eds-datepicker__year-select-content">
               {visibleYears.map((year) => (
                 <SelectItem key={year} value={year.toString()}>
                   {year}

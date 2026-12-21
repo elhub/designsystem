@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import type React from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import Markdown from 'react-markdown'
 import cssMd from '../../../../ds-css/CHANGELOG.md'
@@ -43,7 +44,7 @@ const ChangeLogMap: Record<ChangeLogTab, string> = {
   components: componentsMd,
   icons: iconsMd,
   graph: graphMd,
-  tokens: tokensMd
+  tokens: tokensMd,
 }
 
 export const Changelog: React.FC = () => {
@@ -75,6 +76,7 @@ export const Changelog: React.FC = () => {
     navigate(`?tab=${activeTab}${initialVersion ? `#${initialVersion}` : ''}`, { replace: true })
   }, [activeTab, navigate, initialVersion])
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll to version after changelog loads
   useEffect(() => {
     // Scroll to version if hash (version) exists in the URL
     if (initialVersion) {
@@ -86,7 +88,7 @@ export const Changelog: React.FC = () => {
 
         window.scrollTo({
           top: offsetPosition,
-          behavior: 'smooth'
+          behavior: 'smooth',
         })
       }
     }
@@ -109,19 +111,17 @@ export const Changelog: React.FC = () => {
   return (
     <div style={{ alignSelf: 'center', margin: '16px 48px', maxWidth: 1200 }}>
       <HeadingWrapper>
-        <Heading level='1' size='xlarge'>
+        <Heading level="1" size="xlarge">
           Changelog
         </Heading>
         <BodyText>
-          The Elhub Design System (EDS) changelog provides documentation of all updates, enhancements, and bug
-          fixes across the various packages that form the design system. These updates ensure that the design
-          system remains consistent, accessible, and in line with design and development best practices.
+          The Elhub Design System (EDS) changelog provides documentation of all updates, enhancements, and bug fixes across the various packages that form the
+          design system. These updates ensure that the design system remains consistent, accessible, and in line with design and development best practices.
         </BodyText>
 
         <BodyText>
-          Each package has its own dedicated tab for easy navigation, allowing you to view the specific
-          changelog for each package. Within each tab, you&#39;ll find detailed information on new features,
-          bug fixes, performance improvements, and any potential breaking changes.
+          Each package has its own dedicated tab for easy navigation, allowing you to view the specific changelog for each package. Within each tab, you&#39;ll
+          find detailed information on new features, bug fixes, performance improvements, and any potential breaking changes.
         </BodyText>
       </HeadingWrapper>
       <Tabs
@@ -134,11 +134,11 @@ export const Changelog: React.FC = () => {
         }}
       >
         <Tabs.List>
-          <Tabs.Tab label='Components' value='components'></Tabs.Tab>
-          <Tabs.Tab label='CSS' value='css'></Tabs.Tab>
-          <Tabs.Tab label='Icons' value='icons'></Tabs.Tab>
-          <Tabs.Tab label='Graph' value='graph'></Tabs.Tab>
-          <Tabs.Tab label='Tokens' value='tokens'></Tabs.Tab>
+          <Tabs.Tab label="Components" value="components"></Tabs.Tab>
+          <Tabs.Tab label="CSS" value="css"></Tabs.Tab>
+          <Tabs.Tab label="Icons" value="icons"></Tabs.Tab>
+          <Tabs.Tab label="Graph" value="graph"></Tabs.Tab>
+          <Tabs.Tab label="Tokens" value="tokens"></Tabs.Tab>
         </Tabs.List>
       </Tabs>
       <div>
@@ -150,17 +150,17 @@ export const Changelog: React.FC = () => {
             const match = section.match(/^##\s*(\S+)/)
             const version = match ? match[1] : `section-${index}`
             return (
-              <MarkdownSection key={index} id={version}>
+              <MarkdownSection key={version} id={version}>
                 <Markdown
                   components={{
                     h1: ({ children, ...props }) => (
-                      <Heading level='1' size='large' {...props}>
+                      <Heading level="1" size="large" {...props}>
                         {children}
                       </Heading>
                     ),
                     h2: ({ children, ...props }) => (
                       <VersionHeading>
-                        <Heading level='2' size='medium' {...props}>
+                        <Heading level="2" size="medium" {...props}>
                           {children}
                         </Heading>
                         {/* Add button to update the URL */}
@@ -168,8 +168,8 @@ export const Changelog: React.FC = () => {
                           onClick={() => {
                             handleLinkClick(version)
                           }}
-                          size='small'
-                          variant='tertiary'
+                          size="small"
+                          variant="tertiary"
                           icon={IconCopy}
                         >
                           Copy link
@@ -177,12 +177,12 @@ export const Changelog: React.FC = () => {
                       </VersionHeading>
                     ),
                     h3: ({ children, ...props }) => (
-                      <Heading level='3' size='small' {...props}>
+                      <Heading level="3" size="small" {...props}>
                         {children}
                       </Heading>
                     ),
                     h4: ({ children, ...props }) => (
-                      <Heading level='4' size='xsmall' {...props}>
+                      <Heading level="4" size="xsmall" {...props}>
                         {children}
                       </Heading>
                     ),
@@ -191,7 +191,7 @@ export const Changelog: React.FC = () => {
                         <BodyText>{children}</BodyText>
                       </li>
                     ),
-                    p: ({ children, ...props }) => <BodyText {...props}>{children}</BodyText>
+                    p: ({ children, ...props }) => <BodyText {...props}>{children}</BodyText>,
                   }}
                 >
                   {section}

@@ -1,5 +1,5 @@
 import cl from 'clsx'
-import React from 'react'
+import type React from 'react'
 import { IconWarningTriangle } from '@elhub/ds-icons'
 import BodyText from './BodyText'
 
@@ -17,8 +17,8 @@ export interface ErrorMessageProps extends React.HTMLAttributes<HTMLDivElement> 
 
 const ErrorMessage: React.FC<ErrorMessageProps> = (props) => (
   <div className={cl('eds-error-message', props.className)}>
-    <IconWarningTriangle className='eds-error-message__icon' />
-    <BodyText {...props} as='div' />
+    <IconWarningTriangle className="eds-error-message__icon" />
+    <BodyText {...props} as="div" />
   </div>
 )
 

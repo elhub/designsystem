@@ -1,5 +1,5 @@
 import { Datepicker, FormItem, FormItemLabel, Button, BodyText } from '@elhub/ds-components'
-import React, { useState } from 'react'
+import { useState } from 'react'
 
 export const DatepickerControlledExample = () => {
   const [selectedDate, setSelectedDate] = useState<Date | null>()
@@ -28,9 +28,7 @@ export const DatepickerControlledExample = () => {
         <BodyText>Emitted last from onChange: {onChangeLastEmitted?.toLocaleDateString() ?? 'None'}</BodyText>
         <BodyText>Emitted last from onSelect: {onSelectLastEmitted?.toLocaleDateString() ?? 'None'}</BodyText>
 
-        <Button onClick={() => setSelectedDate(new Date(2026, 11, 24))}>
-          External to datepicker, change date to be '2026.12.24'
-        </Button>
+        <Button onClick={() => setSelectedDate(new Date(2026, 11, 24))}>External to datepicker, change date to be '2026.12.24'</Button>
       </FormItem>
     </>
   )

@@ -4,19 +4,19 @@ export const TextFieldSizesExample = () => {
   return (
     <>
       <FlexStartDiv>
-        <FormItem id='small' size='small'>
+        <FormItem id="small" size="small">
           <FormItemLabel>Small</FormItemLabel>
-          <TextField placeholder='Small' />
+          <TextField placeholder="Small" />
         </FormItem>
         <HorizontalSpace />
-        <FormItem id='medium' size='medium'>
+        <FormItem id="medium" size="medium">
           <FormItemLabel>Medium</FormItemLabel>
-          <TextField placeholder='Medium' />
+          <TextField placeholder="Medium" />
         </FormItem>
         <HorizontalSpace />
-        <FormItem id='large' size='large'>
+        <FormItem id="large" size="large">
           <FormItemLabel>Large</FormItemLabel>
-          <TextField placeholder='Large' />
+          <TextField placeholder="Large" />
         </FormItem>
       </FlexStartDiv>
     </>

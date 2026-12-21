@@ -8,7 +8,7 @@ const tabs = [
     status: 'success',
     statusLabel: 'On target',
     heading: '99.9923%',
-    detail: '23 metering points missing'
+    detail: '23 metering points missing',
   },
   {
     value: 'production',
@@ -16,7 +16,7 @@ const tabs = [
     status: 'warning',
     statusLabel: 'Below target',
     heading: '98.2268%',
-    detail: '143 metering points missing'
+    detail: '143 metering points missing',
   },
   {
     value: 'consumption15',
@@ -24,14 +24,14 @@ const tabs = [
     status: 'error',
     statusLabel: 'Critical',
     heading: '95.34%',
-    detail: '59 metering points missing'
+    detail: '59 metering points missing',
   },
   {
     value: 'consumption60',
     label: 'Consumption 60',
     heading: '99.9923%',
-    detail: '2 metering points missing'
-  }
+    detail: '2 metering points missing',
+  },
 ] as const
 
 export const AdvancedTabsControlledExample = () => {
@@ -41,12 +41,7 @@ export const AdvancedTabsControlledExample = () => {
     <div>
       <FlexDiv style={{ gap: '0.5rem', flexWrap: 'wrap' }}>
         {tabs.map((tab) => (
-          <Button
-            key={tab.value}
-            size='small'
-            variant={tabValue === tab.value ? 'primary' : 'secondary'}
-            onClick={() => setTabValue(tab.value)}
-          >
+          <Button key={tab.value} size="small" variant={tabValue === tab.value ? 'primary' : 'secondary'} onClick={() => setTabValue(tab.value)}>
             Show {tab.label}
           </Button>
         ))}
@@ -56,7 +51,7 @@ export const AdvancedTabsControlledExample = () => {
       <AdvancedTabs value={tabValue} onChange={setTabValue}>
         <AdvancedTabs.List>
           {tabs.map((tab) => (
-            <AdvancedTabs.Tab key={tab.value} {...tab} subheading='Metering values received' />
+            <AdvancedTabs.Tab key={tab.value} {...tab} subheading="Metering values received" />
           ))}
         </AdvancedTabs.List>
         {tabs.map((tab) => (

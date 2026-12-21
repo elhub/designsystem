@@ -1,4 +1,4 @@
-﻿import Home from './Home'
+import Home from './Home'
 import Accordion from './Accordion'
 import Alert from './Alert'
 import Badge from './Badge'
@@ -87,5 +87,5 @@ export {
   Typography,
   Containers,
   Spacing,
-  Grids
+  Grids,
 }

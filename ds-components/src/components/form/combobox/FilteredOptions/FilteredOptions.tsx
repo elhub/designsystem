@@ -1,13 +1,14 @@
 import cl from 'clsx'
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import type React from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { IconValidationCheck } from '@elhub/ds-icons'
 import { Loader } from '../../../loader'
 import { BodyText } from '../../../typography'
-import { type FormItemSize } from '../../form-item'
+import type { FormItemSize } from '../../form-item'
 import { useInputContext } from '../Input/inputContext'
 import { useSelectedOptionsContext } from '../SelectedOptions/SelectedOptionsContext'
 import { isInList } from '../combobox-utils'
-import { type ComboboxOption } from '../types'
+import type { ComboboxOption } from '../types'
 import filteredOptionsUtil from './filtered-options-util'
 import { useFilteredOptionsContext } from './filteredOptionsContext'
 
@@ -51,7 +52,7 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
     isValueNew,
     toggleIsListOpen,
     activeDecendantId,
-    virtualFocus
+    virtualFocus,
   } = useFilteredOptionsContext()
   const { isMultiSelect, selectedOptions, toggleOption, maxSelected } = useSelectedOptionsContext()
   const listRef = useRef<HTMLDivElement>(null)
@@ -68,20 +69,10 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
     })
     return offsets
   }, [filteredOptions, sizeKey])
-  const activeIndex = activeDecendantId
-    ? filteredOptions.findIndex(
-        (_, index) => filteredOptionsUtil.getOptionId(id, index) === activeDecendantId
-      )
-    : -1
+  const activeIndex = activeDecendantId ? filteredOptions.findIndex((_, index) => filteredOptionsUtil.getOptionId(id, index) === activeDecendantId) : -1
   const optionsScrollTop = Math.max(0, scrollTop - optionsOffset)
-  const startIndex = Math.max(
-    0,
-    findFirstOffsetIndex(optionOffsets, (offset) => offset > optionsScrollTop) - 1 - OVERSCAN
-  )
-  const endIndex = Math.min(
-    filteredOptions.length,
-    findFirstOffsetIndex(optionOffsets, (offset) => offset >= optionsScrollTop + LIST_HEIGHT) + OVERSCAN
-  )
+  const startIndex = Math.max(0, findFirstOffsetIndex(optionOffsets, (offset) => offset > optionsScrollTop) - 1 - OVERSCAN)
+  const endIndex = Math.min(filteredOptions.length, findFirstOffsetIndex(optionOffsets, (offset) => offset >= optionsScrollTop + LIST_HEIGHT) + OVERSCAN)
   const visibleOptionEntries = useMemo(() => {
     const indices = Array.from({ length: endIndex - startIndex }, (_, index) => startIndex + index)
     if (activeIndex >= 0 && !indices.includes(activeIndex)) {
@@ -91,10 +82,11 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
       .sort((first, second) => first - second)
       .map((index) => ({
         index,
-        option: filteredOptions[index]
+        option: filteredOptions[index],
       }))
   }, [activeIndex, endIndex, filteredOptions, startIndex])
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-measure offsetTop when header state changes
   useEffect(() => {
     setOptionsOffset(optionsRef.current?.offsetTop ?? 0)
   }, [filteredOptions.length, isLoading, maxSelected?.isLimitReached])
@@ -117,8 +109,7 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
     }
   }, [activeIndex, optionOffsets])
 
-  const isDisabled = (option: ComboboxOption): boolean =>
-    !!maxSelected?.isLimitReached && !isInList(option.value, selectedOptions)
+  const isDisabled = (option: ComboboxOption): boolean => !!maxSelected?.isLimitReached && !isInList(option.value, selectedOptions)
 
   const shouldRenderNonSelectables =
     maxSelected?.isLimitReached || // Render maxSelected message
@@ -135,9 +126,9 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
         'eds-combobox__list',
         {
           'eds-combobox__list--closed': !isListOpen,
-          'eds-combobox__list--with-hover': isMouseLastUsedInputDevice
+          'eds-combobox__list--with-hover': isMouseLastUsedInputDevice,
         },
-        className
+        className,
       )}
       ref={listRef}
       id={filteredOptionsUtil.getFilteredOptionsId(id)}
@@ -145,22 +136,19 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
       onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
     >
       {shouldRenderNonSelectables && (
-        <div className='eds-combobox__list--non-selectables' role='status'>
+        <div className="eds-combobox__list--non-selectables" role="status">
           {maxSelected?.isLimitReached && (
-            <div
-              className='eds-combobox__list-item--max-selected'
-              id={filteredOptionsUtil.getMaxSelectedOptionsId(id)}
-            >
+            <div className="eds-combobox__list-item--max-selected" id={filteredOptionsUtil.getMaxSelectedOptionsId(id)}>
               {maxSelected.message ?? `${selectedOptions.length} av ${maxSelected.limit} er valgt.`}
             </div>
           )}
           {isLoading && (
-            <div className='eds-combobox__list-item--loading' id={filteredOptionsUtil.getIsLoadingId(id)}>
+            <div className="eds-combobox__list-item--loading" id={filteredOptionsUtil.getIsLoadingId(id)}>
               <Loader />
             </div>
           )}
           {!isLoading && filteredOptions.length === 0 && (
-            <div className='eds-combobox__list-item--no-options' id={filteredOptionsUtil.getNoHitsId(id)}>
+            <div className="eds-combobox__list-item--no-options" id={filteredOptionsUtil.getNoHitsId(id)}>
               <BodyText size={size}>{noResultsLabel}</BodyText>
             </div>
           )}
@@ -170,8 +158,9 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
       {shouldRenderFilteredOptionsList && (
         <ul
           ref={optionsRef}
-          role='listbox'
-          className='eds-combobox__list-options eds-combobox__list-options--virtual'
+          // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: WAI-ARIA combobox listbox pattern
+          role="listbox"
+          className="eds-combobox__list-options eds-combobox__list-options--virtual"
           style={{ height: optionOffsets[filteredOptions.length] }}
         >
           {visibleOptionEntries.map(({ index, option }) => {
@@ -184,14 +173,14 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
                 className={cl('eds-combobox__list-item', {
                   'eds-combobox__list-item--focus': activeDecendantId === optionId,
                   'eds-combobox__list-item--selected': isInList(option.value, selectedOptions),
-                  'eds-combobox__list-item--last': index === filteredOptions.length - 1
+                  'eds-combobox__list-item--last': index === filteredOptions.length - 1,
                 })}
                 data-no-focus={isDisabled(option) || undefined}
                 id={optionId}
                 key={`${option.label}-${index}`}
                 style={{
                   height: optionOffsets[index + 1] - optionTop,
-                  transform: `translateY(${optionTop}px)`
+                  transform: `translateY(${optionTop}px)`,
                 }}
                 tabIndex={-1}
                 onMouseMove={() => {
@@ -209,7 +198,8 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
                     toggleIsListOpen(false)
                   }
                 }}
-                role='option'
+                // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: WAI-ARIA combobox option pattern
+                role="option"
                 aria-selected={isInList(option.value, selectedOptions)}
                 aria-disabled={isDisabled(option) || undefined}
                 aria-posinset={index + 1}
@@ -219,24 +209,18 @@ const FilteredOptions: React.FC<FilteredOptionsProps> = ({ className }) => {
               >
                 <>
                   {option.description ? (
-                    <div className='eds-combobox__list-item-text'>
+                    <div className="eds-combobox__list-item-text">
                       <BodyText size={size} id={labelId}>
                         {option.label}
                       </BodyText>
-                      <BodyText
-                        size='small'
-                        id={descriptionId}
-                        className='eds-combobox__list-item-description'
-                      >
+                      <BodyText size="small" id={descriptionId} className="eds-combobox__list-item-description">
                         {option.description}
                       </BodyText>
                     </div>
                   ) : (
                     <BodyText size={size}>{option.label}</BodyText>
                   )}
-                  {isInList(option.value, selectedOptions) && (
-                    <IconValidationCheck size='small' color='var(--eds-semantic-text-inverted)' />
-                  )}
+                  {isInList(option.value, selectedOptions) && <IconValidationCheck size="small" color="var(--eds-semantic-text-inverted)" />}
                 </>
               </li>
             )

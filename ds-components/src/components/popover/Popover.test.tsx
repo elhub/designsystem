@@ -1,5 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react'
-import React from 'react'
+import type React from 'react'
 import { describe, expect, it } from 'vitest'
 import Popover from './Popover'
 
@@ -10,7 +10,7 @@ const renderPopover = (props: Partial<React.ComponentProps<typeof Popover>> = {}
   render(
     <Popover anchorEl={anchor} open onClose={() => {}} {...props}>
       Content
-    </Popover>
+    </Popover>,
   )
 
   return screen.getByText('Content')
@@ -28,9 +28,7 @@ describe('Popover', () => {
   it('resolves an auto placement to a side', async () => {
     const popover = renderPopover({ placement: 'auto-start', arrow: false })
 
-    await waitFor(() =>
-      expect(popover.getAttribute('data-popper-placement')).toMatch(/^(top|bottom|left|right)-start$/)
-    )
+    await waitFor(() => expect(popover.getAttribute('data-popper-placement')).toMatch(/^(top|bottom|left|right)-start$/))
     expect(popover.querySelector('[data-popper-arrow]')).toBeNull()
   })
 })

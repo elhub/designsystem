@@ -1,6 +1,7 @@
 import cl, { type ClassValue } from 'clsx'
-import React, { forwardRef } from 'react'
-import { type OverridableComponent } from 'util/OverridableComponent'
+import type React from 'react'
+import { forwardRef } from 'react'
+import type { OverridableComponent } from 'util/OverridableComponent'
 import { useDropdownContext } from 'components/dropdown'
 
 interface ListItemProps extends React.ButtonHTMLAttributes<HTMLElement> {
@@ -15,7 +16,7 @@ export type ListItemType = OverridableComponent<ListItemProps>
 const ListItem: ListItemType = forwardRef(({ as: Component = 'button', className, ...rest }, ref) => {
   const context = useDropdownContext()
   return (
-    <li className='eds-dropdown__list-item'>
+    <li className="eds-dropdown__list-item">
       <Component
         {...rest}
         ref={ref}
@@ -24,12 +25,7 @@ const ListItem: ListItemType = forwardRef(({ as: Component = 'button', className
           context?.onSelect?.(event)
           rest?.onClick?.(event)
         }}
-        className={cl(
-          'eds-dropdown__item',
-          'eds-body-short',
-          'eds-body-short--small',
-          className as ClassValue
-        )}
+        className={cl('eds-dropdown__item', 'eds-body-short', 'eds-body-short--small', className as ClassValue)}
       />
     </li>
   )

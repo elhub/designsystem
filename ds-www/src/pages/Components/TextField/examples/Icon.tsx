@@ -5,7 +5,7 @@ export const TextFieldIconExample = () => {
   return (
     <>
       <FlexStartDiv>
-        <FormItem id='icon'>
+        <FormItem id="icon">
           <FormItemLabel>Icon</FormItemLabel>
           <TextField icon={IconSearch} />
         </FormItem>

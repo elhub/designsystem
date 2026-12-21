@@ -1,4 +1,5 @@
-import React, { forwardRef } from 'react'
+import type React from 'react'
+import { forwardRef } from 'react'
 import cl from 'clsx'
 import { Popover } from 'components/popover'
 import List, { type ListType } from './List'
@@ -44,41 +45,37 @@ interface MenuProps extends React.HTMLAttributes<HTMLDivElement> {
   arrow?: boolean
 }
 
-export interface MenuType<Props = MenuProps> extends React.ForwardRefExoticComponent<
-  Props & React.RefAttributes<HTMLDivElement>
-> {
+export interface MenuType<Props = MenuProps> extends React.ForwardRefExoticComponent<Props & React.RefAttributes<HTMLDivElement>> {
   List: ListType
   GroupedList: GroupedListType
   Divider: DividerType
 }
 
-const Menu = forwardRef<HTMLDivElement, MenuProps>(
-  ({ className, onClose, placement = 'bottom-end', arrow = false, ...rest }, ref) => {
-    const context = useDropdownContext({ errorContext: 'Dropdown.Menu has to be wrapped in <Dropdown />' })
+const Menu = forwardRef<HTMLDivElement, MenuProps>(({ className, onClose, placement = 'bottom-end', arrow = false, ...rest }, ref) => {
+  const context = useDropdownContext({ errorContext: 'Dropdown.Menu has to be wrapped in <Dropdown />' })
 
-    const { isOpen, anchorEl, setIsOpen } = context
+  const { isOpen, anchorEl, setIsOpen } = context
 
-    return (
-      <Popover
-        {...rest}
-        ref={ref}
-        placement={placement}
-        arrow={arrow}
-        variant='secondary'
-        className={cl(className, 'eds-dropdown__menu')}
-        offset={arrow ? 12 : -4}
-        anchorEl={anchorEl}
-        open={isOpen}
-        onClose={() => {
-          setIsOpen(false)
-          if (onClose) {
-            onClose()
-          }
-        }}
-      />
-    )
-  }
-) as MenuType
+  return (
+    <Popover
+      {...rest}
+      ref={ref}
+      placement={placement}
+      arrow={arrow}
+      variant="secondary"
+      className={cl(className, 'eds-dropdown__menu')}
+      offset={arrow ? 12 : -4}
+      anchorEl={anchorEl}
+      open={isOpen}
+      onClose={() => {
+        setIsOpen(false)
+        if (onClose) {
+          onClose()
+        }
+      }}
+    />
+  )
+}) as MenuType
 
 Menu.List = List
 Menu.GroupedList = GroupedList

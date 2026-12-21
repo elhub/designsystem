@@ -3,5 +3,5 @@ export type {
   CodeSnippetProps,
   CodeSnippetRequest,
   CodeSnippetCodeOption,
-  CodeSnippetRenderCodeProps
+  CodeSnippetRenderCodeProps,
 } from './CodeSnippet'

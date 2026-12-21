@@ -5,10 +5,10 @@ export const GridsFlexEndDivExample = () => {
   return (
     <Panel border style={{ display: 'flex', height: '100px', width: '300px' }}>
       <FlexEndDiv style={{ width: '100%' }}>
-        <IconWarningCircle size='medium' />
-        <IconWarningCircle size='medium' />
-        <IconWarningCircle size='medium' />
-        <IconWarningCircle size='medium' />
+        <IconWarningCircle size="medium" />
+        <IconWarningCircle size="medium" />
+        <IconWarningCircle size="medium" />
+        <IconWarningCircle size="medium" />
       </FlexEndDiv>
     </Panel>
   )

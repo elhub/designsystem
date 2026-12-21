@@ -1,4 +1,4 @@
-import React, { forwardRef, HTMLAttributes } from 'react'
+import { forwardRef, type HTMLAttributes } from 'react'
 import cl from 'clsx'
 
 export type DividerProps = HTMLAttributes<HTMLDivElement>

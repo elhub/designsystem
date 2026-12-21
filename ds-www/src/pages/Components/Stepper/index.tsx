@@ -1,6 +1,6 @@
 import { BodyText, Heading, Table, VerticalSpace } from '@elhub/ds-components'
 import DemoableDiv from 'components/DemoableDiv/DemoableDiv'
-import React from 'react'
+import type React from 'react'
 import { StepperDefaultExample } from './examples/Default'
 import stepperDefaultSource from './examples/Default.tsx?raw'
 
@@ -8,21 +8,20 @@ const ComponentsStepper: React.FC = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='typography' level='1'>
+      <Heading size="large" id="typography" level="1">
         Stepper
       </Heading>
       <VerticalSpace />
       <BodyText>
-        The Stepper component is used to guide users through a series of steps in a process. It is typically
-        used in forms or workflows where users need to complete multiple steps to achieve a goal. The Stepper
-        provides a clear visual indication of the current step and how many steps to expect in the current
-        flow. Currently, the Stepper-component is not interactive and only meant as a visual presentation.
+        The Stepper component is used to guide users through a series of steps in a process. It is typically used in forms or workflows where users need to
+        complete multiple steps to achieve a goal. The Stepper provides a clear visual indication of the current step and how many steps to expect in the
+        current flow. Currently, the Stepper-component is not interactive and only meant as a visual presentation.
       </BodyText>
       <VerticalSpace />
-      <DemoableDiv alignContent='center' code={stepperDefaultSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={stepperDefaultSource} codeHighlighter="shiki">
         <StepperDefaultExample />
       </DemoableDiv>
-      <Heading className='toc' size='medium' id='stepper-props' level='2'>
+      <Heading className="toc" size="medium" id="stepper-props" level="2">
         Props table
       </Heading>
       <VerticalSpace />
@@ -72,8 +71,7 @@ const ComponentsStepper: React.FC = () => {
               <code>'horizontal' | 'vertical'</code>
             </Table.DataCell>
             <Table.DataCell>
-              Layout direction of the stepper. <code>'horizontal'</code> renders steps in a row;{' '}
-              <code>'vertical'</code> renders them in a column.
+              Layout direction of the stepper. <code>'horizontal'</code> renders steps in a row; <code>'vertical'</code> renders them in a column.
             </Table.DataCell>
             <Table.DataCell>No</Table.DataCell>
             <Table.DataCell>

@@ -1,4 +1,4 @@
-import { type ComboboxOption } from './types'
+import type { ComboboxOption } from './types'
 
 /**
  *
@@ -14,13 +14,11 @@ const isInList = (option: ComboboxOption | string, list: ComboboxOption[]) => {
 
 const toComboboxOption = (value: string): ComboboxOption => ({
   label: value,
-  value
+  value,
 })
 
 const mapToComboboxOptionArray = (options?: string[] | ComboboxOption[]) => {
-  return options?.map((option: string | ComboboxOption) =>
-    typeof option === 'string' ? toComboboxOption(option) : option
-  )
+  return options?.map((option: string | ComboboxOption) => (typeof option === 'string' ? toComboboxOption(option) : option))
 }
 
 export { isInList, mapToComboboxOptionArray }

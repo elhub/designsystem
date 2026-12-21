@@ -5,35 +5,35 @@ export const TextFieldTypesExample = () => {
     <>
       <Row>
         <Column>
-          <FormItem id='email'>
+          <FormItem id="email">
             <FormItemLabel>Email</FormItemLabel>
-            <TextField type='email' />
+            <TextField type="email" />
           </FormItem>
           <VerticalSpace />
-          <FormItem id='number'>
+          <FormItem id="number">
             <FormItemLabel>Number</FormItemLabel>
-            <TextField type='number' />
+            <TextField type="number" />
           </FormItem>
           <VerticalSpace />
-          <FormItem id='password'>
+          <FormItem id="password">
             <FormItemLabel>Password</FormItemLabel>
-            <TextField type='password' />
+            <TextField type="password" />
           </FormItem>
         </Column>
         <Column>
-          <FormItem id='tel'>
+          <FormItem id="tel">
             <FormItemLabel>Telephone</FormItemLabel>
-            <TextField type='tel' />
+            <TextField type="tel" />
           </FormItem>
           <VerticalSpace />
-          <FormItem id='text'>
+          <FormItem id="text">
             <FormItemLabel>Text</FormItemLabel>
-            <TextField type='text' />
+            <TextField type="text" />
           </FormItem>
           <VerticalSpace />
-          <FormItem id='url'>
+          <FormItem id="url">
             <FormItemLabel>URL</FormItemLabel>
-            <TextField type='url' />
+            <TextField type="url" />
           </FormItem>
         </Column>
       </Row>
