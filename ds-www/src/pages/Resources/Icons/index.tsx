@@ -35,7 +35,7 @@ const ResourcesIcons: React.JSX.Element = () => {
         </Link>
       </BodyText>
       <VerticalSpace size="2" />
-      <Heading className="toc" size="medium" level="2" id="usage">
+      <Heading className="toc" size="medium" level="2" id="adding-icons">
         Adding new icons?
       </Heading>
       <BodyText>
@@ -68,7 +68,7 @@ const ResourcesIcons: React.JSX.Element = () => {
 
       <VerticalSpace />
 
-      <Heading className="toc" size="medium" level="2" id="usage">
+      <Heading className="toc" size="medium" level="2" id="icon-sizes">
         Icon sizes
       </Heading>
 
@@ -82,7 +82,7 @@ const ResourcesIcons: React.JSX.Element = () => {
       </CodeDiv>
 
       <VerticalSpace size="2" />
-      <Heading className="toc" size="medium" level="2" id="usage">
+      <Heading className="toc" size="medium" level="2" id="customising-icons">
         Customising icons
       </Heading>
       <VerticalSpace />

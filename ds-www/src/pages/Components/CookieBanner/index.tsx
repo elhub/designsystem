@@ -85,7 +85,7 @@ const ComponentsCookieBanner: React.FC = () => {
       <VerticalSpace size="1" />
 
       {/* ------------------ CookieBanner Component Props ------------------ */}
-      <Heading className="toc" size="medium" id="cookie-banner" level="3" spacing>
+      <Heading className="toc" size="medium" id="cookie-banner-props" level="3" spacing>
         CookieBanner
       </Heading>
       <VerticalSpace size="1" />

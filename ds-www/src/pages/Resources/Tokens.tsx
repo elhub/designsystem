@@ -170,11 +170,11 @@ const ResourcesTokens = (): React.ReactNode => {
       {renderTable(tokens, 'eds-size')}
 
       <VerticalSpace size="2" />
-      <a href="#colors2" className="eds-sr-only">
+      <a href="#semantic-colors" className="eds-sr-only">
         Semantic colors
       </a>
       <div style={{ display: 'grid', gap: 8 }}>
-        <Heading className="toc" size="xsmall" id="colors2" level="3" spacing>
+        <Heading className="toc" size="xsmall" id="semantic-colors" level="3" spacing>
           Semantic colors
         </Heading>
         <BodyText>

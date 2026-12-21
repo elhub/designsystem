@@ -25,7 +25,7 @@ const ComponentsBadge: React.FC = () => {
       <BodyText>Badges are used to inform users about the status of an object or a completed action.</BodyText>
       <VerticalSpace size="2" />
       {/* ------------------------------------------------------------------ */}
-      <Heading className="toc" size="medium" id="badge-default" level="2" spacing>
+      <Heading className="toc" size="medium" id="badge-all-variants" level="2" spacing>
         All variants
       </Heading>
       <DemoableDiv alignContent="center" code={badgeAllVariantsSource} codeHighlighter="shiki">

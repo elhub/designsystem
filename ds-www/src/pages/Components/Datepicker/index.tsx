@@ -130,7 +130,7 @@ const ComponentsDatepicker: React.FC = () => {
 
       <VerticalSpace size="2" />
 
-      <Heading className="toc" size="large" id="disabled" level="2">
+      <Heading className="toc" size="large" id="min-max-date" level="2">
         minDate and maxDate props
       </Heading>
       <VerticalSpace />

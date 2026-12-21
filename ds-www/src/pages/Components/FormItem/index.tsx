@@ -77,7 +77,7 @@ const ComponentsFormItem: React.FC = () => {
 
       <VerticalSpace size="2" />
 
-      <Heading className="toc" size="medium" id="form-item-sizes" level="2" spacing>
+      <Heading className="toc" size="medium" id="form-item-error" level="2" spacing>
         Error
       </Heading>
       <VerticalSpace />
@@ -92,7 +92,7 @@ const ComponentsFormItem: React.FC = () => {
 
       <VerticalSpace size="2" />
 
-      <Heading className="toc" size="medium" id="form-item-sizes" level="2" spacing>
+      <Heading className="toc" size="medium" id="form-item-disabled" level="2" spacing>
         Disabled
       </Heading>
       <VerticalSpace />

@@ -127,7 +127,7 @@ const ComponentsFilterPanel: React.FC = () => {
       </Table>
       <VerticalSpace size="2" />
 
-      <Heading className="toc" size="large" id="properties" level="2">
+      <Heading className="toc" size="large" id="chip-properties" level="2">
         FilterTable.Chip props
       </Heading>
       <VerticalSpace size="2" />

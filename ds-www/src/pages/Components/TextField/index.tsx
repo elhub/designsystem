@@ -72,7 +72,7 @@ const ComponentsTextField: React.FC = () => {
 
       <VerticalSpace size="2" />
 
-      <Heading className="toc" size="medium" id="textfield-controlled" level="2" spacing>
+      <Heading className="toc" size="medium" id="textfield-type" level="2" spacing>
         Type
       </Heading>
       <VerticalSpace size="2" />

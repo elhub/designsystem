@@ -34,7 +34,7 @@ const ComponentsLink: React.FC = () => {
 
       <VerticalSpace size="2" />
 
-      <Heading className="toc" size="medium" id="link-disabled" level="2" spacing>
+      <Heading className="toc" size="medium" id="link-variants" level="2" spacing>
         Variants & external
       </Heading>
 

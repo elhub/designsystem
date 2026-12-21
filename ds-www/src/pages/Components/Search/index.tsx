@@ -102,7 +102,7 @@ const ComponentsSearch: React.FC = () => {
 
       <VerticalSpace size="2" />
 
-      <Heading className="toc" size="medium" id="search-disabled" level="2" spacing>
+      <Heading className="toc" size="medium" id="search-max-length" level="2" spacing>
         max length
       </Heading>
       <VerticalSpace />
@@ -118,7 +118,7 @@ const ComponentsSearch: React.FC = () => {
       </Heading>
 
       <VerticalSpace />
-      <Heading className="toc" size="medium" id="properties" level="3" spacing>
+      <Heading className="toc" size="medium" id="properties-search" level="3" spacing>
         Search
       </Heading>
 

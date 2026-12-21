@@ -63,7 +63,7 @@ const ComponentsCard: React.FC = () => {
       </Heading>
 
       {/* ------------------ Card Component Props ------------------ */}
-      <Heading className="toc" size="medium" id="card" level="3" spacing>
+      <Heading className="toc" size="medium" id="card-props" level="3" spacing>
         Card
       </Heading>
       <BodyText>

@@ -16,7 +16,8 @@
       "project": ["src/**/*.{js,ts,tsx,jsx}"]
     },
     "ds-www": {
-      "ignoreDependencies": [".*"]
+      "ignoreDependencies": [".*"],
+      "ignoreBinaries": ["stylelint"]
     }
   },
   "ignore": [".lintstagedrc", "ds-css/**", "ds-tokens/**"]
