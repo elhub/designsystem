@@ -1,5 +1,12 @@
 # @elhub/ds-components
 
+## 4.22.2
+
+### Patch Changes
+
+- 9868441: Call `useId()` unconditionally in form components (`Checkbox`, `CheckboxGroup`, `Radio`, `RadioGroup`, `FormItem`, `ComboboxProvider`)
+  and set `type="button"` on non-submit buttons (such as the `Alert` close button).
+
 ## 4.22.1
 
 ### Patch Changes
@@ -407,6 +414,7 @@ Key highlights:
 ### Changes
 
 - Button-component:
+
   - Change all occurences of `variant`-prop value `danger` to `caution`.
   - Adapt new `size`-prop values `large`, `medium` and `small`. Default is `medium`.
   - Remove all occurences of `spacing`-prop.
@@ -457,6 +465,7 @@ Key highlights:
 - 5c73d85: Run export-icons and fix text in FilterPanel
 - b096391: CSS fixes on combobox
 - ec954ed: Improvements on chips and comboboxes
+
   - Dismissable chips now only have one clickable area, phasing out onDelete to favour onClick
   - Chips now have another size, xsmall
   - Chips text color to default
@@ -704,6 +713,7 @@ Key highlights:
 ### Patch Changes
 
 - Made some improvements to pagination code
+
   - Previous and next buttons are now type Button and not PaginationItem
   - It is now mandatory to specify prev and next text props for pagination
 
@@ -715,6 +725,7 @@ Key highlights:
 ### Patch Changes
 
 - Improvements on chips and comboboxes
+
   - Dismissable chips now only have one clickable area, phasing out onDelete to favour onClick
   - Chips now have another size, xsmall
   - Chips text color to default
@@ -878,6 +889,7 @@ Key highlights:
 ### Patch Changes
 
 - Changes in styles to Chips, Table, FilterPanel
+
   - Chips dismissable have now two clickable areas
 
 - linting and formatting
@@ -949,6 +961,7 @@ Key highlights:
 ### Patch Changes
 
 - Updating Chips and Combobox to latest Figma designs
+
   - Chips now have only one variant. Paddings fixed for medium and small sizes
   - Combobox has a maxShown prop to set maximum visible chips
 
@@ -1000,6 +1013,7 @@ Key highlights:
 ### Patch Changes
 
 - Updated Table component to fit current Figma design
+
   - [x] Table component now has a new design with round edges, elhub colors on zebra stripes and hover
   - [x] Table sorting icons now use the icons from Figma design
   - [x] Table icons reduced size
@@ -1016,6 +1030,7 @@ Key highlights:
 ### Patch Changes
 
 - 9b1ab85: Removed Chip. Redid Chips and Combobox to fit Figma current design
+
   - [x] Chip is replaced by Chips as an interactible tag that can be used alone or within Combobox.
   - [x] Combobox is now a dropdown with Chips, properly styled within Figma design.
   - [x] Added a WarningMessage component to field sets, as we may want to add more warning messages in other
