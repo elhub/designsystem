@@ -184,7 +184,7 @@ root/
 ## Quick Reference Commands
 
 | Task | Command |
-|------|---------|
+| ------ | --------- |
 | Full setup | `npm run install:all && npm run build` |
 | Dev loop | `npm run start -w ds-www` |
 | Pre-commit check | `npm run tidy` (lint:fix + typecheck) |
