@@ -64,7 +64,7 @@ const useVirtualFocus = (optionIds: string[], disabledIds: Set<string>): Virtual
     moveFocusDown,
     moveFocusToElement,
     moveFocusToTop,
-    moveFocusToBottom
+    moveFocusToBottom,
   }
 }
 

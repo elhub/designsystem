@@ -5,10 +5,10 @@ export const GridsFlexBaseSpacedDivExample = () => {
   return (
     <Panel border style={{ display: 'flex', height: '100px', width: '300px' }}>
       <FlexBaseSpacedDiv style={{ width: '100%' }}>
-        <IconWarningCircle size='medium' />
-        <IconWarningCircle size='medium' />
-        <IconWarningCircle size='medium' />
-        <IconWarningCircle size='medium' />
+        <IconWarningCircle size="medium" />
+        <IconWarningCircle size="medium" />
+        <IconWarningCircle size="medium" />
+        <IconWarningCircle size="medium" />
       </FlexBaseSpacedDiv>
     </Panel>
   )

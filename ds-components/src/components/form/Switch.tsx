@@ -23,17 +23,7 @@ export interface SwitchProps extends FormItemProps, Omit<InputHTMLAttributes<HTM
 const Switch = forwardRef<HTMLInputElement, SwitchProps>((props, ref) => {
   const { id: contextId, size: formItemSize, inputProps, error: { hasError } = {} } = useFormItemContext()
 
-  const {
-    id: propId,
-    className,
-    loading,
-    checked: checkedProp,
-    defaultChecked,
-    children,
-    size: propSize,
-    position = 'left',
-    ...rest
-  } = props
+  const { id: propId, className, loading, checked: checkedProp, defaultChecked, children, size: propSize, position = 'left', ...rest } = props
 
   const _disabled = inputProps.disabled || loading
   const _id = propId ?? contextId
@@ -54,16 +44,16 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>((props, ref) => {
         {
           'eds-switch--loading': loading,
           'eds-switch--disabled': _disabled,
-          'eds-switch--error': hasError
+          'eds-switch--error': hasError,
         },
-        className
+        className,
       )}
     >
       <input
         {...omit(rest, ['size'])}
         {...inputProps}
         ref={ref}
-        type='checkbox'
+        type="checkbox"
         id={_id}
         disabled={_disabled}
         checked={checkedProp}
@@ -71,12 +61,12 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>((props, ref) => {
         onChange={handleChange}
         className={cl('eds-switch__input')}
       />
-      <span className='eds-switch__track'>
-        <span className='eds-switch__thumb'>{loading && <Loader size='small' aria-live='polite' />}</span>
+      <span className="eds-switch__track">
+        <span className="eds-switch__thumb">{loading && <Loader size="small" aria-live="polite" />}</span>
       </span>
-      <FormItemLabel htmlFor={_id} className='eds-switch__label-wrapper'>
+      <FormItemLabel htmlFor={_id} className="eds-switch__label-wrapper">
         <div className={cl('eds-switch__content')}>
-          <BodyText as='span' size={_size === 'large' ? 'medium' : 'small'} className='eds-switch__label'>
+          <BodyText as="span" size={_size === 'large' ? 'medium' : 'small'} className="eds-switch__label">
             {children}
           </BodyText>
         </div>

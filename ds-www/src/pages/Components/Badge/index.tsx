@@ -1,6 +1,6 @@
 import { BodyText, Heading, Table, VerticalSpace } from '@elhub/ds-components'
 import DemoableDiv from 'components/DemoableDiv/DemoableDiv'
-import React from 'react'
+import type React from 'react'
 import { BadgeAllVariantsExample } from './examples/AllVariants'
 import badgeAllVariantsSource from './examples/AllVariants.tsx?raw'
 import { BadgeDefaultExample } from './examples/Default'
@@ -18,24 +18,22 @@ const ComponentsBadge: React.FC = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='badge' level='1' spacing>
+      <Heading size="large" id="badge" level="1" spacing>
         Badge
       </Heading>
       <VerticalSpace />
-      <BodyText>
-        Badges are used to inform users about the status of an object or a completed action.
-      </BodyText>
-      <VerticalSpace size='2' />
+      <BodyText>Badges are used to inform users about the status of an object or a completed action.</BodyText>
+      <VerticalSpace size="2" />
       {/* ------------------------------------------------------------------ */}
-      <Heading className='toc' size='medium' id='badge-default' level='2' spacing>
+      <Heading className="toc" size="medium" id="badge-all-variants" level="2" spacing>
         All variants
       </Heading>
-      <DemoableDiv alignContent='center' code={badgeAllVariantsSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={badgeAllVariantsSource} codeHighlighter="shiki">
         <BadgeAllVariantsExample />
       </DemoableDiv>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
       {/* ------------------------------------------------------------------ */}
-      <Heading className='toc' size='medium' id='badge-default' level='2' spacing>
+      <Heading className="toc" size="medium" id="badge-default" level="2" spacing>
         Default component
       </Heading>
       <VerticalSpace />
@@ -46,23 +44,23 @@ const ComponentsBadge: React.FC = () => {
         <li>Status: Ongoing</li>
         <li>Style: Default</li>
       </ul>
-      <DemoableDiv alignContent='center' code={badgeDefaultSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={badgeDefaultSource} codeHighlighter="shiki">
         <BadgeDefaultExample />
       </DemoableDiv>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
       {/* ------------------------------------------------------------------ */}
-      <Heading className='toc' size='medium' id='badge-no-icon' level='2' spacing>
+      <Heading className="toc" size="medium" id="badge-no-icon" level="2" spacing>
         Without icon
       </Heading>
       <VerticalSpace />
       <BodyText>Badges can also be rendered without an icon.</BodyText>
       <VerticalSpace />
-      <DemoableDiv alignContent='center' code={badgeWithoutIconSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={badgeWithoutIconSource} codeHighlighter="shiki">
         <BadgeWithoutIconExample />
       </DemoableDiv>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
       {/* ------------------------------------------------------------------ */}
-      <Heading className='toc' size='medium' id='badge-size' level='2' spacing>
+      <Heading className="toc" size="medium" id="badge-size" level="2" spacing>
         Size variants
       </Heading>
       <BodyText>Showing small and medium size for component with</BodyText>
@@ -73,12 +71,12 @@ const ComponentsBadge: React.FC = () => {
       </ul>
       <VerticalSpace />
 
-      <DemoableDiv alignContent='center' code={badgeSizesSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={badgeSizesSource} codeHighlighter="shiki">
         <BadgeSizesExample />
       </DemoableDiv>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
       {/* ------------------------------------------------------------------ */}
-      <Heading className='toc' size='medium' id='badge-status' level='2' spacing>
+      <Heading className="toc" size="medium" id="badge-status" level="2" spacing>
         Status variants
       </Heading>
       <BodyText>
@@ -91,12 +89,12 @@ const ComponentsBadge: React.FC = () => {
       </ul>
       <VerticalSpace />
 
-      <DemoableDiv alignContent='center' code={badgeStatusesSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={badgeStatusesSource} codeHighlighter="shiki">
         <BadgeStatusesExample />
       </DemoableDiv>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
       {/* ------------------------------------------------------------------ */}
-      <Heading className='toc' size='medium' id='badge-variant' level='2' spacing>
+      <Heading className="toc" size="medium" id="badge-variant" level="2" spacing>
         Variant variants
       </Heading>
       <BodyText>
@@ -109,18 +107,18 @@ const ComponentsBadge: React.FC = () => {
       </ul>
       <VerticalSpace />
 
-      <DemoableDiv alignContent='center' code={badgeVariantsSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={badgeVariantsSource} codeHighlighter="shiki">
         <BadgeVariantsExample />
       </DemoableDiv>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
       {/* ------------------------------------------------------------------ */}
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='large' id='badge-props' level='2' spacing>
+      <Heading className="toc" size="large" id="badge-props" level="2" spacing>
         Props table
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <Table>
         <Table.Header>
@@ -164,10 +162,7 @@ const ComponentsBadge: React.FC = () => {
               <code>status</code>
             </Table.DataCell>
             <Table.DataCell>
-              <code>
-                'ongoing' | 'failed' | 'approved-with-warning' | 'approved' | 'stopped' |
-                'temporarily-stopped'
-              </code>
+              <code>'ongoing' | 'failed' | 'approved-with-warning' | 'approved' | 'stopped' | 'temporarily-stopped'</code>
             </Table.DataCell>
             <Table.DataCell>Sets badge status</Table.DataCell>
             <Table.DataCell>No</Table.DataCell>
@@ -190,7 +185,7 @@ const ComponentsBadge: React.FC = () => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

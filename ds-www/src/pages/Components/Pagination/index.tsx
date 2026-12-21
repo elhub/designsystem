@@ -1,44 +1,39 @@
 import { Heading, BodyText, Link, VerticalSpace, Table } from '@elhub/ds-components'
 import DemoableDiv from 'components/DemoableDiv/DemoableDiv'
-import React from 'react'
 import { PaginationDefaultExample } from './examples/Default'
 import paginationDefaultSource from './examples/Default.tsx?raw'
 
 const ComponentsPagination = () => {
   return (
     <>
-      <VerticalSpace size='3' />
-      <Heading size='large' id='pagination' level='1'>
+      <VerticalSpace size="3" />
+      <Heading size="large" id="pagination" level="1">
         Pagination
       </Heading>
       <VerticalSpace />
       <BodyText>
-        The <code>Pagination</code> component goes along with tables or other list elements that need to show
-        only a subset of elements at a time.
+        The <code>Pagination</code> component goes along with tables or other list elements that need to show only a subset of elements at a time.
       </BodyText>
 
       <BodyText>
-        You need to set at least <code>count</code>, <code>page</code> and <code>onPageChange</code> props so
-        you can have a working component.
+        You need to set at least <code>count</code>, <code>page</code> and <code>onPageChange</code> props so you can have a working component.
       </BodyText>
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='pagination-texts' level='2'>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="pagination-texts" level="2">
         Default component
       </Heading>
       <VerticalSpace />
-      <DemoableDiv alignContent='center' code={paginationDefaultSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={paginationDefaultSource} codeHighlighter="shiki">
         <PaginationDefaultExample />
       </DemoableDiv>
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='large' id='properties' level='2'>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="large" id="properties" level="2">
         Props table
       </Heading>
       <VerticalSpace />
       <BodyText>
-        The <code>PaginationProps</code> interface extends{' '}
-        <code>React.HTMLAttributes&lt;HTMLElement&gt;</code>, as the top level uses a <code>nav</code> tag. As
-        such, you can pass{' '}
-        <Link href='https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement'>HTMLElement</Link> props.
+        The <code>PaginationProps</code> interface extends <code>React.HTMLAttributes&lt;HTMLElement&gt;</code>, as the top level uses a <code>nav</code> tag.
+        As such, you can pass <Link href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement">HTMLElement</Link> props.
       </BodyText>
       <VerticalSpace />
       <Table>
@@ -107,7 +102,7 @@ const ComponentsPagination = () => {
         </Table.Body>
       </Table>
 
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

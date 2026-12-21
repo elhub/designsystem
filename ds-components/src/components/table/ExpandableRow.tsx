@@ -1,6 +1,7 @@
 import { IconChevronDown } from '@elhub/ds-icons'
 import cl from 'clsx'
-import React, { forwardRef, useState } from 'react'
+import type React from 'react'
+import { forwardRef, useState } from 'react'
 import { UnmountClosed } from 'react-collapse'
 import { useId } from 'util/index'
 import DataCell from './DataCell'
@@ -37,25 +38,10 @@ interface ExpandableRowProps extends Omit<RowProps, 'content'> {
   expansionDisabled?: boolean
 }
 
-export type ExpandableRowType = React.ForwardRefExoticComponent<
-  ExpandableRowProps & React.RefAttributes<HTMLTableRowElement>
->
+export type ExpandableRowType = React.ForwardRefExoticComponent<ExpandableRowProps & React.RefAttributes<HTMLTableRowElement>>
 
 const ExpandableRow: ExpandableRowType = forwardRef(
-  (
-    {
-      className,
-      children,
-      content,
-      togglePlacement = 'left',
-      defaultOpen = false,
-      open,
-      onOpenChange,
-      expansionDisabled = false,
-      ...rest
-    },
-    ref
-  ) => {
+  ({ className, children, content, togglePlacement = 'left', defaultOpen = false, open, onOpenChange, expansionDisabled = false, ...rest }, ref) => {
     const [internalOpen, setInternalOpen] = useState<boolean>(defaultOpen)
     const id = `expandable-${useId()}`
 
@@ -69,20 +55,21 @@ const ExpandableRow: ExpandableRowType = forwardRef(
           className={cl(
             'eds-table__expandable-row',
             {
-              'eds-table__expandable-row--open': isOpen
+              'eds-table__expandable-row--open': isOpen,
             },
-            className
+            className,
           )}
         >
           {togglePlacement === 'right' && children}
           <DataCell
             className={cl('eds-table__toggle-expand-cell', {
-              'eds-table__toggle-expand-cell--open': isOpen
+              'eds-table__toggle-expand-cell--open': isOpen,
             })}
           >
             {!expansionDisabled && (
               <button
-                className='eds-table__toggle-expand-button'
+                type="button"
+                className="eds-table__toggle-expand-button"
                 aria-controls={id}
                 aria-expanded={isOpen}
                 onClick={() => {
@@ -92,19 +79,19 @@ const ExpandableRow: ExpandableRowType = forwardRef(
                   }
                 }}
               >
-                <IconChevronDown className='eds-table__expandable-icon' />
+                <IconChevronDown className="eds-table__expandable-icon" />
               </button>
             )}
           </DataCell>
           {togglePlacement === 'left' && children}
         </Row>
-        <tr className='eds-table__expanded-row' aria-hidden={!isOpen} id={id}>
-          <td colSpan={999} className='eds-table__expanded-row-cell'>
+        <tr className="eds-table__expanded-row" aria-hidden={!isOpen} id={id}>
+          <td colSpan={999} className="eds-table__expanded-row-cell">
             <UnmountClosed
               isOpened={isOpen}
               theme={{
                 collapse: 'eds-table__expanded-row-collapse',
-                content: 'eds-table__expanded-row-content'
+                content: 'eds-table__expanded-row-content',
               }}
             >
               {content}
@@ -113,7 +100,7 @@ const ExpandableRow: ExpandableRowType = forwardRef(
         </tr>
       </>
     )
-  }
+  },
 )
 
 ExpandableRow.displayName = 'Table.ExpandableRow'

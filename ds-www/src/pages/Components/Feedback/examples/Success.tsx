@@ -1,6 +1,7 @@
 import { BodyText, Button, Feedback, Heading, Loader, Textarea, VerticalSpace } from '@elhub/ds-components'
 import { IconCheckCircle } from '@elhub/ds-icons'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 
 type ActiveState = 'idle' | 'collecting' | 'isPending' | 'submitted' | 'error'
 type FeedbackType = 'happy' | 'neutral' | 'sad'
@@ -31,18 +32,18 @@ const FeedbackFlow: React.FC<FeedbackFlowProps> = ({ title, description, simulat
 
   return (
     <div>
-      {title && <Heading size='medium'>{title}</Heading>}
+      {title && <Heading size="medium">{title}</Heading>}
       {description && <BodyText>{description}</BodyText>}
       <VerticalSpace />
 
       <Feedback>
         {activeState === 'idle' && (
           <Feedback.Idle>
-            <Heading size='small'>How was this page to use?</Heading>
-            <Feedback.Idle.ButtonGroup aria-label='Rate this page'>
+            <Heading size="small">How was this page to use?</Heading>
+            <Feedback.Idle.ButtonGroup aria-label="Rate this page">
               <Feedback.Idle.Button
-                size='large'
-                type='happy'
+                size="large"
+                type="happy"
                 onClick={() => {
                   setSelectedFeedbackType('happy')
                   setActiveState('collecting')
@@ -51,8 +52,8 @@ const FeedbackFlow: React.FC<FeedbackFlowProps> = ({ title, description, simulat
                 Good
               </Feedback.Idle.Button>
               <Feedback.Idle.Button
-                size='large'
-                type='neutral'
+                size="large"
+                type="neutral"
                 onClick={() => {
                   setSelectedFeedbackType('neutral')
                   setActiveState('collecting')
@@ -61,8 +62,8 @@ const FeedbackFlow: React.FC<FeedbackFlowProps> = ({ title, description, simulat
                 Okay
               </Feedback.Idle.Button>
               <Feedback.Idle.Button
-                size='large'
-                type='sad'
+                size="large"
+                type="sad"
                 onClick={() => {
                   setSelectedFeedbackType('sad')
                   setActiveState('collecting')
@@ -76,25 +77,21 @@ const FeedbackFlow: React.FC<FeedbackFlowProps> = ({ title, description, simulat
 
         {activeState === 'collecting' && (
           <Feedback.Collecting>
-            <Heading size='small'>What made you feel this way? (Optional)</Heading>
+            <Heading size="small">What made you feel this way? (Optional)</Heading>
             <BodyText>Your answer helps us improve this page.</BodyText>
             <BodyText>Do not write any personal information.</BodyText>
 
-            <VerticalSpace size='1' />
+            <VerticalSpace size="1" />
 
-            <Textarea
-              placeholder='Do not write any personal information.'
-              value={comment}
-              onChange={(e) => setComment(e.target.value)}
-            />
+            <Textarea placeholder="Do not write any personal information." value={comment} onChange={(e) => setComment(e.target.value)} />
 
-            <VerticalSpace size='2' />
+            <VerticalSpace size="2" />
 
             <Feedback.Collecting.ButtonGroup>
-              <Button variant='primary' onClick={submit}>
+              <Button variant="primary" onClick={submit}>
                 Send feedback
               </Button>
-              <Button variant='tertiary' onClick={() => setActiveState('idle')}>
+              <Button variant="tertiary" onClick={() => setActiveState('idle')}>
                 Cancel
               </Button>
             </Feedback.Collecting.ButtonGroup>
@@ -105,16 +102,16 @@ const FeedbackFlow: React.FC<FeedbackFlowProps> = ({ title, description, simulat
 
         {activeState === 'error' && (
           <Feedback.Collecting>
-            <Heading size='small'>We could not submit your feedback right now.</Heading>
+            <Heading size="small">We could not submit your feedback right now.</Heading>
             <BodyText>Try again in a moment.</BodyText>
 
-            <VerticalSpace size='2' />
+            <VerticalSpace size="2" />
 
             <Feedback.Collecting.ButtonGroup>
-              <Button variant='primary' onClick={() => setActiveState('collecting')}>
+              <Button variant="primary" onClick={() => setActiveState('collecting')}>
                 Try again
               </Button>
-              <Button variant='tertiary' onClick={() => setActiveState('idle')}>
+              <Button variant="tertiary" onClick={() => setActiveState('idle')}>
                 Back
               </Button>
             </Feedback.Collecting.ButtonGroup>
@@ -123,8 +120,8 @@ const FeedbackFlow: React.FC<FeedbackFlowProps> = ({ title, description, simulat
 
         {activeState === 'submitted' && (
           <Feedback.Submitted>
-            <IconCheckCircle aria-hidden='true' className='eds-feedback__submitted-icon' />
-            <Heading size='small'>Thanks for your feedback!</Heading>
+            <IconCheckCircle aria-hidden="true" className="eds-feedback__submitted-icon" />
+            <Heading size="small">Thanks for your feedback!</Heading>
           </Feedback.Submitted>
         )}
       </Feedback>

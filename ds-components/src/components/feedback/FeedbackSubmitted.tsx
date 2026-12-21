@@ -1,5 +1,5 @@
 import cl from 'clsx'
-import React from 'react'
+import type React from 'react'
 
 export interface FeedbackSubmittedProps {
   children: React.ReactNode

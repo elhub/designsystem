@@ -1,6 +1,6 @@
 import cl from 'clsx'
 import React, { type HTMLAttributes, forwardRef } from 'react'
-import { type OverridableComponent } from '../../util'
+import type { OverridableComponent } from '../../util'
 import Chip, { type ChipProps } from './Chip'
 
 export interface ChipsProps extends HTMLAttributes<HTMLUListElement> {
@@ -12,9 +12,7 @@ export interface ChipsProps extends HTMLAttributes<HTMLUListElement> {
   size?: 'large' | 'medium' | 'small'
 }
 
-interface ChipsComponent extends React.ForwardRefExoticComponent<
-  ChipsProps & React.RefAttributes<HTMLUListElement>
-> {
+interface ChipsComponent extends React.ForwardRefExoticComponent<ChipsProps & React.RefAttributes<HTMLUListElement>> {
   /**
    * Remove filter or the likes on click.
    * @see 🏷️ {@link ChipProps}
@@ -49,30 +47,25 @@ interface ChipsComponent extends React.ForwardRefExoticComponent<
  </Chips>
  * ```
  */
-const Chips: ChipsComponent = forwardRef<HTMLUListElement, ChipsProps>(
-  ({ className, size = 'medium', children, ...rest }, ref) => {
-    const componentsSize = size === 'large' ? 'medium' : 'small'
+const Chips: ChipsComponent = forwardRef<HTMLUListElement, ChipsProps>(({ className, size = 'medium', children, ...rest }, ref) => {
+  const componentsSize = size === 'large' ? 'medium' : 'small'
 
-    return (
-      <ul {...rest} ref={ref} className={cl('eds-chips', className, `eds-chips--${size}`)}>
-        {React.Children.map(children, (chip, index) => {
-          if (!chip) {
-            return null
-          }
+  return (
+    <ul {...rest} ref={ref} className={cl('eds-chips', className, `eds-chips--${size}`)}>
+      {React.Children.map(children, (chip, index) => {
+        if (!chip) {
+          return null
+        }
 
-          return (
-            <li
-              key={chip?.toString() ?? index}
-              className={cl('eds-body-text', `eds-body-text--${componentsSize}`)}
-            >
-              {chip}
-            </li>
-          )
-        })}
-      </ul>
-    )
-  }
-) as ChipsComponent
+        return (
+          <li key={chip?.toString() ?? index} className={cl('eds-body-text', `eds-body-text--${componentsSize}`)}>
+            {chip}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}) as ChipsComponent
 
 Chips.displayName = 'Chips'
 

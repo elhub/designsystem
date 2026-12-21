@@ -17,89 +17,88 @@ const ComponentsToggleGroup = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='togglegroup' level='1' spacing>
+      <Heading size="large" id="togglegroup" level="1" spacing>
         ToggleGroup
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
       <BodyText>
-        The <code>ToggleGroup</code> component is a radio-group style component that asks user to choose one
-        option, but in a more horizontal style with no need for big labels. Just like the <code>Tabs</code>{' '}
-        component, but without the purpose of changing page content.
+        The <code>ToggleGroup</code> component is a radio-group style component that asks user to choose one option, but in a more horizontal style with no need
+        for big labels. Just like the <code>Tabs</code> component, but without the purpose of changing page content.
       </BodyText>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='togglegroup-default' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="togglegroup-default" level="2" spacing>
         Default component
       </Heading>
 
       <BodyText>The default toggle group has a small size</BodyText>
 
-      <DemoableDiv alignContent='center' code={toggleGroupDefaultSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={toggleGroupDefaultSource} codeHighlighter="shiki">
         <ToggleGroupDefaultExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='togglegroup-size' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="togglegroup-size" level="2" spacing>
         Size
       </Heading>
       <BodyText>
         The size prop can be one of the following 3 strings: <code>small, medium, large</code>
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={toggleGroupSizesSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={toggleGroupSizesSource} codeHighlighter="shiki">
         <ToggleGroupSizesExample />
       </DemoableDiv>
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='togglegroup-icons' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="togglegroup-icons" level="2" spacing>
         Icons
       </Heading>
-      <VerticalSpace size='2' />
-      <DemoableDiv alignContent='center' code={toggleGroupIconsSource} codeHighlighter='shiki'>
+      <VerticalSpace size="2" />
+      <DemoableDiv alignContent="center" code={toggleGroupIconsSource} codeHighlighter="shiki">
         <ToggleGroupIconsExample />
       </DemoableDiv>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='togglegroup-icons-labels' level='2' spacing>
+      <Heading className="toc" size="medium" id="togglegroup-icons-labels" level="2" spacing>
         Icons and labels
       </Heading>
-      <VerticalSpace size='2' />
-      <DemoableDiv alignContent='center' code={toggleGroupIconsAndLabelsSource} codeHighlighter='shiki'>
+      <VerticalSpace size="2" />
+      <DemoableDiv alignContent="center" code={toggleGroupIconsAndLabelsSource} codeHighlighter="shiki">
         <ToggleGroupIconsAndLabelsExample />
       </DemoableDiv>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='togglegroup-label' level='2' spacing>
+      <Heading className="toc" size="medium" id="togglegroup-label" level="2" spacing>
         Label
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
       <BodyText>
-        Use the <code>label</code> prop to provide a descriptive label for the toggle group. The label is
-        displayed above the toggle group and is properly associated with it for accessibility.
+        Use the <code>label</code> prop to provide a descriptive label for the toggle group. The label is displayed above the toggle group and is properly
+        associated with it for accessibility.
       </BodyText>
-      <DemoableDiv alignContent='center' code={toggleGroupLabelsSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={toggleGroupLabelsSource} codeHighlighter="shiki">
         <ToggleGroupLabelsExample />
       </DemoableDiv>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='togglegroup-multiple' level='2' spacing>
+      <Heading className="toc" size="medium" id="togglegroup-multiple" level="2" spacing>
         Multiple
       </Heading>
-      <VerticalSpace size='2' />
-      <DemoableDiv alignContent='center' code={toggleGroupMultipleSource} codeHighlighter='shiki'>
+      <VerticalSpace size="2" />
+      <DemoableDiv alignContent="center" code={toggleGroupMultipleSource} codeHighlighter="shiki">
         <ToggleGroupMultipleExample />
       </DemoableDiv>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='large' id='properties' level='2' spacing>
+      <Heading className="toc" size="large" id="properties" level="2" spacing>
         Props table
       </Heading>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='properties-togglegroup' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="properties-togglegroup" level="2" spacing>
         ToggleGroup
       </Heading>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <Table>
         <Table.Header>
@@ -190,13 +189,13 @@ const ComponentsToggleGroup = () => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='properties-togglegroup-item' level='2' spacing>
+      <Heading className="toc" size="medium" id="properties-togglegroup-item" level="2" spacing>
         ToggleGroup.Item
       </Heading>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <Table>
         <Table.Header>
@@ -224,7 +223,7 @@ const ComponentsToggleGroup = () => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

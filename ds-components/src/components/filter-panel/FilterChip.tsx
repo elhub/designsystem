@@ -1,7 +1,8 @@
 import cl from 'clsx'
-import React, { forwardRef, useContext } from 'react'
-import { type OverridableComponent } from '../../util'
-import { type SvgIconProps } from '@elhub/ds-icons'
+import type React from 'react'
+import { forwardRef, useContext } from 'react'
+import type { OverridableComponent } from '../../util'
+import type { SvgIconProps } from '@elhub/ds-icons'
 import { BodyText } from '../typography'
 import { FilterPanelContext } from './FilterPanel'
 
@@ -19,19 +20,7 @@ export interface FilterChipProps extends React.ButtonHTMLAttributes<HTMLButtonEl
 }
 
 const FilterChip: OverridableComponent<FilterChipProps> = forwardRef(
-  (
-    {
-      className,
-      children,
-      selected,
-      icon: Icon,
-      iconColor,
-      as: Component = 'button',
-      readOnly = false,
-      ...rest
-    },
-    ref
-  ) => {
+  ({ className, children, selected, icon: Icon, iconColor, as: Component = 'button', readOnly = false, ...rest }, ref) => {
     const context = useContext(FilterPanelContext)
 
     const bodyTextSize = context?.size === 'large' ? 'medium' : 'small'
@@ -44,17 +33,13 @@ const FilterChip: OverridableComponent<FilterChipProps> = forwardRef(
       >
         {Icon && <Icon color={iconColor} />}
         {children && (
-          <BodyText
-            size={bodyTextSize}
-            className='eds-filter-panel__chip-text'
-            weight={selected ? 'bold' : 'regular'}
-          >
+          <BodyText size={bodyTextSize} className="eds-filter-panel__chip-text" weight={selected ? 'bold' : 'regular'}>
             {children}
           </BodyText>
         )}
       </Component>
     )
-  }
+  },
 )
 
 FilterChip.displayName = 'FilterChip'

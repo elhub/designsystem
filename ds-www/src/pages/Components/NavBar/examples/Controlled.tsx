@@ -6,7 +6,7 @@ export const NavBarControlledExample = () => {
 
   return (
     <>
-      <NavBar size='small' value={value} onChange={setValue}>
+      <NavBar size="small" value={value} onChange={setValue}>
         <NavBar.Link>Sample</NavBar.Link>
         <NavBar.Link>Sample</NavBar.Link>
         <NavBar.Link>Sample</NavBar.Link>
@@ -16,15 +16,15 @@ export const NavBarControlledExample = () => {
         <BodyText>Change active NavBar Link by clicking here:</BodyText>
         <ToggleGroup
           value={value.toString()}
-          defaultValue='2'
+          defaultValue="2"
           onChange={(selectedValue: string | undefined) => setValue(Number(selectedValue))}
-          size='small'
-          type='single'
+          size="small"
+          type="single"
         >
-          <ToggleGroup.Item value='0'>0</ToggleGroup.Item>
-          <ToggleGroup.Item value='1'>1</ToggleGroup.Item>
-          <ToggleGroup.Item value='2'>2</ToggleGroup.Item>
-          <ToggleGroup.Item value='3'>3</ToggleGroup.Item>
+          <ToggleGroup.Item value="0">0</ToggleGroup.Item>
+          <ToggleGroup.Item value="1">1</ToggleGroup.Item>
+          <ToggleGroup.Item value="2">2</ToggleGroup.Item>
+          <ToggleGroup.Item value="3">3</ToggleGroup.Item>
         </ToggleGroup>
       </FlexDiv>
     </>

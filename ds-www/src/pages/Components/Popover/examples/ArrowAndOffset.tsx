@@ -10,13 +10,7 @@ export const PopoverArrowAndOffsetExample = () => {
       <Button ref={buttonRef} onClick={() => setOpen(true)}>
         Open popover
       </Button>
-      <Popover
-        open={open}
-        arrow={false}
-        offset={50}
-        onClose={() => setOpen(false)}
-        anchorEl={buttonRef.current}
-      >
+      <Popover open={open} arrow={false} offset={50} onClose={() => setOpen(false)} anchorEl={buttonRef.current}>
         <Popover.Content>This popover has no arrow, and is 50 px offset from anchor element</Popover.Content>
       </Popover>
     </>

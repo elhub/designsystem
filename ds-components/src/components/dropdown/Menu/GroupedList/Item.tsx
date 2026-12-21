@@ -1,6 +1,7 @@
 import cl, { type ClassValue } from 'clsx'
-import React, { forwardRef } from 'react'
-import { type OverridableComponent } from 'util/OverridableComponent'
+import type React from 'react'
+import { forwardRef } from 'react'
+import type { OverridableComponent } from 'util/OverridableComponent'
 import { useDropdownContext } from 'components/dropdown'
 
 interface GroupedItemProps extends React.ButtonHTMLAttributes<HTMLElement> {
@@ -15,7 +16,7 @@ export type GroupedItemType = OverridableComponent<GroupedItemProps>
 const GroupedItem: GroupedItemType = forwardRef(({ as: Component = 'button', className, ...rest }, ref) => {
   const context = useDropdownContext()
   return (
-    <dd className='eds-dropdown__list-item'>
+    <dd className="eds-dropdown__list-item">
       <Component
         {...rest}
         ref={ref}

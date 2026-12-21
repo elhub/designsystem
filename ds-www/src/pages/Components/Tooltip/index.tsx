@@ -1,7 +1,7 @@
 import { BodyText, Heading, Table, VerticalSpace } from '@elhub/ds-components'
 import CodeDiv from 'components/CodeDiv/CodeDiv'
 import DemoableDiv from 'components/DemoableDiv/DemoableDiv'
-import React from 'react'
+import type React from 'react'
 import { TooltipArrowOffsetExample } from './examples/ArrowOffset'
 import tooltipArrowOffsetSource from './examples/ArrowOffset.tsx?raw'
 import { TooltipDefaultExample } from './examples/Default'
@@ -13,70 +13,69 @@ const ComponentsHome: React.FC = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='Tooltip' level='1' spacing>
+      <Heading size="large" id="Tooltip" level="1" spacing>
         Tooltip
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
       <BodyText>
-        A tooltip displays additional information when hovering over or focusing on a Tooltip button. This
-        information should be contextual, useful, but not critical.
+        A tooltip displays additional information when hovering over or focusing on a Tooltip button. This information should be contextual, useful, but not
+        critical.
       </BodyText>
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='Tooltip-default' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="Tooltip-default" level="2" spacing>
         Default component
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
       <BodyText>
-        You must provide an HTML element to attach the Tooltip elements, so it flows along with the elements
-        that are being pointed to. If you
+        You must provide an HTML element to attach the Tooltip elements, so it flows along with the elements that are being pointed to. If you
       </BodyText>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <DemoableDiv alignContent='center' code={tooltipDefaultSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={tooltipDefaultSource} codeHighlighter="shiki">
         <TooltipDefaultExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='Tooltip-placement' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="Tooltip-placement" level="2" spacing>
         Placement
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
       <BodyText>The placement prop can ber one of these values:</BodyText>
 
-      <CodeDiv expand={false} highlighter='shiki' spacing>
+      <CodeDiv expand={false} highlighter="shiki" spacing>
         export type TooltipPlacement = "top" | "left" | "bottom" | "right"
       </CodeDiv>
       <BodyText>
         you can import TooltipPlacement from <code>@elhub/ds-components</code>.
       </BodyText>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <DemoableDiv alignContent='center' code={tooltipPlacementSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={tooltipPlacementSource} codeHighlighter="shiki">
         <TooltipPlacementExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='Tooltip-arrow' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="Tooltip-arrow" level="2" spacing>
         Arrow and offset
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
       <BodyText>
-        You can remove the Tooltip arrow by setting prop <code>arrow</code> to <code>false</code>. You can
-        also define the offset with a numeric value in the <code>offset</code> prop.
+        You can remove the Tooltip arrow by setting prop <code>arrow</code> to <code>false</code>. You can also define the offset with a numeric value in the{' '}
+        <code>offset</code> prop.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={tooltipArrowOffsetSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={tooltipArrowOffsetSource} codeHighlighter="shiki">
         <TooltipArrowOffsetExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='large' id='properties' level='2' spacing>
+      <Heading className="toc" size="large" id="properties" level="2" spacing>
         Props table
       </Heading>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <Table>
         <Table.Header>
@@ -182,7 +181,7 @@ const ComponentsHome: React.FC = () => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

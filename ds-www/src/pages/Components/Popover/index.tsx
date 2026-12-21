@@ -14,50 +14,46 @@ const ComponentsHome = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='popover' level='1' spacing>
+      <Heading size="large" id="popover" level="1" spacing>
         Popover
       </Heading>
       <VerticalSpace />
       <BodyText>
         The <code>Popover</code> component shows a ballon panel with a contextual text.
       </BodyText>
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='popover-default' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="popover-default" level="2" spacing>
         Default component
       </Heading>
       <VerticalSpace />
-      <BodyText>
-        You must provide an HTML element to attach the popover elements, so it is displayed next to the
-        element that is being pointed to.
-      </BodyText>
+      <BodyText>You must provide an HTML element to attach the popover elements, so it is displayed next to the element that is being pointed to.</BodyText>
 
-      <DemoableDiv alignContent='center' code={popoverDefaultSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={popoverDefaultSource} codeHighlighter="shiki">
         <PopoverDefaultExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='popover-placement' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="popover-placement" level="2" spacing>
         Placement
       </Heading>
       <VerticalSpace />
       <BodyText>
         The HelpText <code>placement</code> prop is a <code>Placement</code> type from{' '}
-        <Link href='https://www.npmjs.com/package/@popperjs/core'>@popperjs/core</Link>, and can be one of the
-        following 12 strings:
+        <Link href="https://www.npmjs.com/package/@popperjs/core">@popperjs/core</Link>, and can be one of the following 12 strings:
       </BodyText>
 
-      <CodeDiv expand={false} highlighter='shiki' spacing>
+      <CodeDiv expand={false} highlighter="shiki" spacing>
         {`export type Placement = 'top' | 'bottom' | 'right' | 'left' | 'top-start' | 'top-end' |
    'bottom-start' | 'bottom-end' | 'right-start' | 'right-end' | 'left-start' | 'left-end'`}
       </CodeDiv>
 
-      <DemoableDiv alignContent='center' code={popoverPlacementSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={popoverPlacementSource} codeHighlighter="shiki">
         <PopoverPlacementExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='popover-variant' level='2' spacing>
+      <Heading className="toc" size="medium" id="popover-variant" level="2" spacing>
         Variant
       </Heading>
       <VerticalSpace />
@@ -65,45 +61,43 @@ const ComponentsHome = () => {
         The <code>variant</code> prop is passed to the Popover component, which can have 2 values.
       </BodyText>
 
-      <CodeDiv expand={false} highlighter='shiki' spacing>
+      <CodeDiv expand={false} highlighter="shiki" spacing>
         {`export type PopoverVariant = 'primary' | 'secondary'`}
       </CodeDiv>
 
       <VerticalSpace />
 
-      <DemoableDiv alignContent='center' code={popoverVariantsSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={popoverVariantsSource} codeHighlighter="shiki">
         <PopoverVariantsExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='popover-arrow' level='2' spacing>
+      <Heading className="toc" size="medium" id="popover-arrow" level="2" spacing>
         Arrow and offset
       </Heading>
       <VerticalSpace />
       <BodyText>
-        You can remove the popover arrow by setting prop <code>arrow</code> to <code>false</code>. You can
-        also define the offset with a numeric value in the <code>offset</code> prop.
+        You can remove the popover arrow by setting prop <code>arrow</code> to <code>false</code>. You can also define the offset with a numeric value in the{' '}
+        <code>offset</code> prop.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={popoverArrowAndOffsetSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={popoverArrowAndOffsetSource} codeHighlighter="shiki">
         <PopoverArrowAndOffsetExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='large' id='properties' level='2' spacing>
+      <Heading className="toc" size="large" id="properties" level="2" spacing>
         Props table
       </Heading>
 
       <VerticalSpace />
 
       <BodyText>
-        The <code>PopoverProps</code> interface extends{' '}
-        <code>React.HTMLAttributes&lt;HTMLDivElement&gt;</code>, as the top level component is a{' '}
+        The <code>PopoverProps</code> interface extends <code>React.HTMLAttributes&lt;HTMLDivElement&gt;</code>, as the top level component is a{' '}
         <code>Panel</code> component as a <code>div</code>. As such, you can pass{' '}
-        <Link href='https://developer.mozilla.org/en-US/docs/Web/API/HTMLDivElement'>HTMLDivElement</Link>{' '}
-        props.
+        <Link href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLDivElement">HTMLDivElement</Link> props.
       </BodyText>
 
       <VerticalSpace />
@@ -190,9 +184,8 @@ const ComponentsHome = () => {
             </Table.DataCell>
             <Table.DataCell>
               <code>
-                "auto" | "auto-start" | "auto-end" | "top" | "left" | "bottom" | "right" | "top-start" |
-                "top-end" | "bottom-start" | "bottom-end" | "right-start" | "right-end" | "left-start" |
-                "left-end"
+                "auto" | "auto-start" | "auto-end" | "top" | "left" | "bottom" | "right" | "top-start" | "top-end" | "bottom-start" | "bottom-end" |
+                "right-start" | "right-end" | "left-start" | "left-end"
               </code>
             </Table.DataCell>
             <Table.DataCell>Set popover placement</Table.DataCell>
@@ -209,8 +202,7 @@ const ComponentsHome = () => {
               <code>'absolute' | 'fixed'</code>
             </Table.DataCell>
             <Table.DataCell>
-              Set popover CSS position attribute. Use 'fixed' if popover is inside a fixed element, otherwise
-              leave this property as 'absolute'
+              Set popover CSS position attribute. Use 'fixed' if popover is inside a fixed element, otherwise leave this property as 'absolute'
             </Table.DataCell>
             <Table.DataCell>No</Table.DataCell>
             <Table.DataCell>
@@ -232,7 +224,7 @@ const ComponentsHome = () => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

@@ -3,12 +3,12 @@ import { Checkbox, CheckboxGroup, FormItem, FormItemLabel } from '@elhub/ds-comp
 export const CheckboxGroupErrorExample = () => {
   return (
     <>
-      <FormItem error='You have to check at least one item'>
+      <FormItem error="You have to check at least one item">
         <FormItemLabel>Shopping list</FormItemLabel>
         <CheckboxGroup>
-          <Checkbox value='Eggs'>Eggs</Checkbox>
-          <Checkbox value='Milk'>Milk</Checkbox>
-          <Checkbox value='Coffee'>Coffee</Checkbox>
+          <Checkbox value="Eggs">Eggs</Checkbox>
+          <Checkbox value="Milk">Milk</Checkbox>
+          <Checkbox value="Coffee">Coffee</Checkbox>
         </CheckboxGroup>
       </FormItem>
     </>

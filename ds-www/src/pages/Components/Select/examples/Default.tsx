@@ -5,11 +5,11 @@ export const SelectDefaultExample = () => {
     <>
       <FormItem>
         <FormItemLabel>Select a cake</FormItemLabel>
-        <Select placeholder='Select a cake'>
+        <Select placeholder="Select a cake">
           <SelectContent>
-            <SelectItem value='chocolateCake'>Chocolate cake</SelectItem>
-            <SelectItem value='cheeseCake'>Cheesecake</SelectItem>
-            <SelectItem value='carrotCake'>Carrot cake</SelectItem>
+            <SelectItem value="chocolateCake">Chocolate cake</SelectItem>
+            <SelectItem value="cheeseCake">Cheesecake</SelectItem>
+            <SelectItem value="carrotCake">Carrot cake</SelectItem>
           </SelectContent>
         </Select>
       </FormItem>

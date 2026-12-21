@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import type React from 'react'
+import { useEffect, useState } from 'react'
 import { CodeSnippet, type CodeSnippetRenderCodeProps } from '@elhub/ds-components'
 import { GRID_AREA_REQUESTS } from '../utils/data'
 import { GRID_AREA_CODE } from '../utils/codeStrings'
@@ -9,7 +10,7 @@ const shikiLanguageMap: Record<NonNullable<CodeSnippetRenderCodeProps['language'
   http: 'http',
   java: 'java',
   javascript: 'javascript',
-  python: 'python'
+  python: 'python',
 }
 
 const shikiHighlighter = Promise.all([
@@ -21,7 +22,7 @@ const shikiHighlighter = Promise.all([
   import('@shikijs/langs/javascript'),
   import('@shikijs/langs/python'),
   import('@shikijs/themes/github-dark'),
-  import('@shikijs/themes/github-light')
+  import('@shikijs/themes/github-light'),
 ]).then(
   ([
     { createHighlighterCore },
@@ -32,23 +33,18 @@ const shikiHighlighter = Promise.all([
     { default: javascript },
     { default: python },
     { default: githubDark },
-    { default: githubLight }
+    { default: githubLight },
   ]) =>
     createHighlighterCore({
       themes: [githubLight, githubDark],
       langs: [bash, http, java, javascript, python],
-      engine: createJavaScriptRegexEngine()
-    })
+      engine: createJavaScriptRegexEngine(),
+    }),
 )
 
-const withCodeSnippetClass = (html: string): string =>
-  html.replace('<pre class="shiki', '<pre class="eds-code-snippet__code shiki')
+const withCodeSnippetClass = (html: string): string => html.replace('<pre class="shiki', '<pre class="eds-code-snippet__code shiki')
 
-const HighlightedCode: React.FC<CodeSnippetRenderCodeProps> = ({
-  resolvedCode,
-  language = 'curl',
-  variant = 'light'
-}) => {
+const HighlightedCode: React.FC<CodeSnippetRenderCodeProps> = ({ resolvedCode, language = 'curl', variant = 'light' }) => {
   const [html, setHtml] = useState<string>()
   const [error, setError] = useState<Error>()
 
@@ -59,8 +55,8 @@ const HighlightedCode: React.FC<CodeSnippetRenderCodeProps> = ({
       .then((highlighter) =>
         highlighter.codeToHtml(resolvedCode, {
           lang: shikiLanguageMap[language],
-          theme: variant === 'dark' ? 'github-dark' : 'github-light'
-        })
+          theme: variant === 'dark' ? 'github-dark' : 'github-light',
+        }),
       )
       .then((highlightedCode) => {
         if (active) {
@@ -78,11 +74,11 @@ const HighlightedCode: React.FC<CodeSnippetRenderCodeProps> = ({
     return () => {
       active = false
     }
-  }, [resolvedCode, language])
+  }, [resolvedCode, language, variant])
 
   if (error) {
     return (
-      <pre className='eds-code-snippet__code'>
+      <pre className="eds-code-snippet__code">
         <code>{resolvedCode}</code>
       </pre>
     )
@@ -90,29 +86,30 @@ const HighlightedCode: React.FC<CodeSnippetRenderCodeProps> = ({
 
   if (!html) {
     return (
-      <pre className='eds-code-snippet__code'>
+      <pre className="eds-code-snippet__code">
         <code>{resolvedCode}</code>
       </pre>
     )
   }
 
+  // biome-ignore lint/security/noDangerouslySetInnerHtml: Shiki syntax-highlighted HTML for docs
   return <div dangerouslySetInnerHTML={{ __html: html }} />
 }
 
 export const HighlightedDarkVariant: React.FC = () => (
   <CodeSnippet
-    snippetLabel='Request for'
-    languageLabel='Language'
-    variant='dark'
+    snippetLabel="Request for"
+    languageLabel="Language"
+    variant="dark"
     requests={GRID_AREA_REQUESTS}
     renderCode={(props) => <HighlightedCode {...props} />}
   />
 )
 export const HighlightedLightVariant: React.FC = () => (
   <CodeSnippet
-    snippetLabel='Request for'
-    languageLabel='Language'
-    variant='light'
+    snippetLabel="Request for"
+    languageLabel="Language"
+    variant="light"
     requests={GRID_AREA_REQUESTS}
     renderCode={(props) => <HighlightedCode {...props} />}
   />
@@ -120,16 +117,16 @@ export const HighlightedLightVariant: React.FC = () => (
 
 export const HighlightedCustomCodeVariant: React.FC = () => (
   <CodeSnippet
-    snippetLabel='Request for'
-    languageLabel='Language'
-    variant='dark'
+    snippetLabel="Request for"
+    languageLabel="Language"
+    variant="dark"
     code={[
       {
         label: 'Python example',
         code: {
-          python: GRID_AREA_CODE
-        }
-      }
+          python: GRID_AREA_CODE,
+        },
+      },
     ]}
     renderCode={(props) => <HighlightedCode {...props} />}
   />

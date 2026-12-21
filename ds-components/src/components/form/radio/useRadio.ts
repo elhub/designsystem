@@ -1,8 +1,8 @@
-import { ChangeEvent, useContext } from 'react'
-import { type RadioProps } from './Radio'
+import { type ChangeEvent, useContext } from 'react'
+import type { RadioProps } from './Radio'
 import { RadioGroupContext } from './RadioGroup'
 import { useFormItemContext } from '../form-item/useFormItemContext'
-import { type FormItemContextType } from '../form-item/FormItem'
+import type { FormItemContextType } from '../form-item/FormItem'
 
 type ExtendedInputProps = FormItemContextType['inputProps'] & {
   name?: string
@@ -49,7 +49,7 @@ export const useRadio = (props: RadioProps): UseRadioProps => {
         radioGroup?.onChange?.(props.value)
       },
       required: radioGroup?.required,
-      type: 'radio'
-    }
+      type: 'radio',
+    },
   }
 }

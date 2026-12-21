@@ -1,6 +1,7 @@
 import Highcharts from 'highcharts/esm/highcharts.src.js'
 import { Chart as HighchartsReactChart } from '@highcharts/react'
-import React, { forwardRef } from 'react'
+import type React from 'react'
+import { forwardRef } from 'react'
 import merge from 'deepmerge'
 import type { HighchartsReactRefObject, ICommonAttributes as HighchartsReactProps } from '@highcharts/react'
 
@@ -19,7 +20,7 @@ import {
   EdsGlobalColorChartSeries5,
   EdsGlobalColorChartSeries6,
   EdsGlobalColorChartSeries7,
-  EdsGlobalColorChartSeries8
+  EdsGlobalColorChartSeries8,
 } from '@elhub/ds-tokens/dist/tokens'
 
 export const colorSeries = [
@@ -30,7 +31,7 @@ export const colorSeries = [
   EdsGlobalColorChartSeries5,
   EdsGlobalColorChartSeries6,
   EdsGlobalColorChartSeries7,
-  EdsGlobalColorChartSeries8
+  EdsGlobalColorChartSeries8,
 ]
 
 const navButtonSize = 44
@@ -38,7 +39,7 @@ const navButtonSymbolPosition = navButtonSize / 2
 
 const textStyle = {
   fontSize: '0.75rem',
-  color: 'var(--eds-semantic-text)'
+  color: 'var(--eds-semantic-text)',
 }
 
 const options: Highcharts.Options = {
@@ -46,73 +47,66 @@ const options: Highcharts.Options = {
     keyboardNavigation: {
       focusBorder: {
         style: {
-          color: 'black'
-        }
-      }
-    }
+          color: 'black',
+        },
+      },
+    },
   },
   colors: colorSeries,
   credits: {
-    enabled: false // Hides the credits label in the lower left corner
+    enabled: false, // Hides the credits label in the lower left corner
   },
   drilldown: {
     activeAxisLabelStyle: {
       ...textStyle,
       fontWeight: 'normal',
-      textDecoration: 'none'
-    }
+      textDecoration: 'none',
+    },
   },
   exporting: {
-    enabled: false
+    enabled: false,
   },
   legend: {
-    enabled: false
+    enabled: false,
   },
   navigation: {
     buttonOptions: {
       y: navButtonSymbolPosition * -0.7,
       theme: {
-        fill: 'transparent'
-      }
-    }
+        fill: 'transparent',
+      },
+    },
   },
   plotOptions: {
     column: {
-      centerInCategory: true
-    }
+      centerInCategory: true,
+    },
   },
   title: {
-    text: undefined
+    text: undefined,
   },
   xAxis: {
     lineWidth: 1,
     title: {
-      style: textStyle
+      style: textStyle,
     },
     labels: {
-      style: textStyle
-    }
+      style: textStyle,
+    },
   },
   yAxis: {
     lineWidth: 1,
     title: {
-      style: textStyle
+      style: textStyle,
     },
     labels: {
-      style: textStyle
-    }
-  }
+      style: textStyle,
+    },
+  },
 }
 
 const Chart = forwardRef((props: HighchartsReactProps, ref: React.Ref<HighchartsReactRefObject>) => {
-  return (
-    <HighchartsReactChart
-      highcharts={Highcharts}
-      ref={ref}
-      {...props}
-      options={merge(options, props.options || {})}
-    />
-  )
+  return <HighchartsReactChart highcharts={Highcharts} ref={ref} {...props} options={merge(options, props.options || {})} />
 })
 
 Chart.displayName = 'Chart'

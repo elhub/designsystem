@@ -1,13 +1,4 @@
-import {
-  BodyText,
-  FlexEndDiv,
-  HorizontalSpace,
-  Select,
-  SelectContent,
-  SelectItem,
-  Tooltip,
-  type TooltipPlacement
-} from '@elhub/ds-components'
+import { BodyText, FlexEndDiv, HorizontalSpace, Select, SelectContent, SelectItem, Tooltip, type TooltipPlacement } from '@elhub/ds-components'
 import { useState } from 'react'
 
 export const TooltipPlacementExample = () => {
@@ -15,16 +6,12 @@ export const TooltipPlacementExample = () => {
 
   return (
     <FlexEndDiv>
-      <Select
-        placeholder='placement'
-        defaultValue='top'
-        onValueChange={(value) => setPlacement(value as TooltipPlacement)}
-      >
+      <Select placeholder="placement" defaultValue="top" onValueChange={(value) => setPlacement(value as TooltipPlacement)}>
         <SelectContent>
-          <SelectItem value='top'>top</SelectItem>
-          <SelectItem value='left'>left</SelectItem>
-          <SelectItem value='bottom'>bottom</SelectItem>
-          <SelectItem value='right'>right</SelectItem>
+          <SelectItem value="top">top</SelectItem>
+          <SelectItem value="left">left</SelectItem>
+          <SelectItem value="bottom">bottom</SelectItem>
+          <SelectItem value="right">right</SelectItem>
         </SelectContent>
       </Select>
       <HorizontalSpace />

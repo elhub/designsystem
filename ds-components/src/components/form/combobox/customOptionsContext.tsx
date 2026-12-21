@@ -1,6 +1,7 @@
-import React, { createContext, useCallback, useContext, useState } from 'react'
+import type React from 'react'
+import { createContext, useCallback, useContext, useState } from 'react'
 import { useInputContext } from './Input/inputContext'
-import { type ComboboxOption } from './types'
+import type { ComboboxOption } from './types'
 
 interface CustomOptionsContextType {
   customOptions: ComboboxOption[]
@@ -11,13 +12,7 @@ interface CustomOptionsContextType {
 
 const CustomOptionsContext = createContext<CustomOptionsContextType>({} as CustomOptionsContextType)
 
-export const CustomOptionsProvider = ({
-  children,
-  value
-}: {
-  children: React.ReactNode
-  value: { isMultiSelect?: boolean }
-}) => {
+export const CustomOptionsProvider = ({ children, value }: { children: React.ReactNode; value: { isMultiSelect?: boolean } }) => {
   const [customOptions, setCustomOptions] = useState<ComboboxOption[]>([])
   const { focusInput } = useInputContext()
   const { isMultiSelect } = value
@@ -27,7 +22,7 @@ export const CustomOptionsProvider = ({
       setCustomOptions((prevCustomOptions) => prevCustomOptions.filter((o) => o.label !== option.label))
       focusInput()
     },
-    [focusInput, setCustomOptions]
+    [focusInput],
   )
 
   const addCustomOption = useCallback(
@@ -39,14 +34,14 @@ export const CustomOptionsProvider = ({
       }
       focusInput()
     },
-    [focusInput, isMultiSelect, setCustomOptions]
+    [focusInput, isMultiSelect],
   )
 
   const customOptionsState = {
     customOptions,
     removeCustomOption,
     addCustomOption,
-    setCustomOptions
+    setCustomOptions,
   }
 
   return <CustomOptionsContext.Provider value={customOptionsState}>{children}</CustomOptionsContext.Provider>

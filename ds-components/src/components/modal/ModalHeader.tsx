@@ -8,25 +8,21 @@ interface ModalHeaderProps {
   className?: string
 }
 
-export type ModalHeaderType = React.ForwardRefExoticComponent<
-  ModalHeaderProps & React.RefAttributes<HTMLDivElement>
->
+export type ModalHeaderType = React.ForwardRefExoticComponent<ModalHeaderProps & React.RefAttributes<HTMLDivElement>>
 
-export const ModalHeader = React.forwardRef<HTMLDivElement, ModalHeaderProps>(
-  ({ title, description, className }, ref) => {
-    return (
-      <div className={cl('eds-modal__header', className)} ref={ref}>
-        <Heading level='2' size='medium'>
-          {title}
+export const ModalHeader = React.forwardRef<HTMLDivElement, ModalHeaderProps>(({ title, description, className }, ref) => {
+  return (
+    <div className={cl('eds-modal__header', className)} ref={ref}>
+      <Heading level="2" size="medium">
+        {title}
+      </Heading>
+      {description && (
+        <Heading level="3" size="xsmall">
+          {description}
         </Heading>
-        {description && (
-          <Heading level='3' size='xsmall'>
-            {description}
-          </Heading>
-        )}
-      </div>
-    )
-  }
-)
+      )}
+    </div>
+  )
+})
 
 ModalHeader.displayName = 'Modal.Header'

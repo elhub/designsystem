@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 import { BodyText, type BodyTextProps } from '../../typography'
 import { formItemTextSizeMap } from './FormItemLabel'
 import { useFormItemContext } from './useFormItemContext'
@@ -16,13 +16,7 @@ const FormItemDescription = ({ htmlFor, className, children, ...rest }: FormItem
   const resolvedHtmlFor = htmlFor ?? id
 
   return (
-    <BodyText
-      id={descriptionId}
-      htmlFor={resolvedHtmlFor}
-      size={formItemTextSizeMap[size]}
-      className={cl('eds-form-item__description', className)}
-      {...rest}
-    >
+    <BodyText id={descriptionId} htmlFor={resolvedHtmlFor} size={formItemTextSizeMap[size]} className={cl('eds-form-item__description', className)} {...rest}>
       {children}
     </BodyText>
   )

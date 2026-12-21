@@ -5,7 +5,7 @@ export const TextAreaDefaultExample = () => {
     <>
       <FormItem>
         <FormItemLabel>Feedback</FormItemLabel>
-        <Textarea placeholder='Placeholder text' />
+        <Textarea placeholder="Placeholder text" />
       </FormItem>
     </>
   )

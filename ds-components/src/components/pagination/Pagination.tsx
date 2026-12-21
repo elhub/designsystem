@@ -1,6 +1,7 @@
 import { IconChevronLeft as Back, IconChevronRight as Next } from '@elhub/ds-icons'
 import { BodyText } from 'components/typography'
-import React, { forwardRef } from 'react'
+import type React from 'react'
+import { forwardRef } from 'react'
 import PaginationItem, { type PaginationItemProps, type PaginationItemType } from './PaginationItem'
 import { Button } from '../button'
 
@@ -50,9 +51,7 @@ export interface PaginationProps extends React.HTMLAttributes<HTMLElement> {
   nextText: string
 }
 
-interface PaginationType extends React.ForwardRefExoticComponent<
-  PaginationProps & React.RefAttributes<HTMLElement>
-> {
+interface PaginationType extends React.ForwardRefExoticComponent<PaginationProps & React.RefAttributes<HTMLElement>> {
   Item: PaginationItemType
 }
 
@@ -60,25 +59,21 @@ const getSteps = ({
   page,
   count,
   boundaryCount = 1,
-  siblingCount = 1
+  siblingCount = 1,
 }: {
   page: number
   count: number
   boundaryCount: number
   siblingCount: number
 }): Array<string | number> => {
-  const range = (start: number, end: number): number[] =>
-    Array.from({ length: end - start + 1 }, (_, i) => start + i)
+  const range = (start: number, end: number): number[] => Array.from({ length: end - start + 1 }, (_, i) => start + i)
 
   if (count <= (boundaryCount + siblingCount) * 2 + 3) return range(1, count)
 
   const startPages = range(1, boundaryCount)
   const endPages = range(count - boundaryCount + 1, count)
 
-  const siblingsStart = Math.max(
-    Math.min(page - siblingCount, count - boundaryCount - siblingCount * 2 - 1),
-    boundaryCount + 2
-  )
+  const siblingsStart = Math.max(Math.min(page - siblingCount, count - boundaryCount - siblingCount * 2 - 1), boundaryCount + 2)
   const siblingsEnd = siblingsStart + siblingCount * 2
 
   return [
@@ -86,7 +81,7 @@ const getSteps = ({
     siblingsStart - (startPages[startPages.length - 1] ?? 0) === 2 ? siblingsStart - 1 : 'ellipsis',
     ...range(siblingsStart, siblingsEnd),
     (endPages[0] ?? count + 1) - siblingsEnd === 2 ? siblingsEnd + 1 : 'ellipsis',
-    ...endPages
+    ...endPages,
   ]
 }
 
@@ -104,7 +99,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
       nextText,
       ...rest
     },
-    ref
+    ref,
   ) => {
     if (page < 1) {
       console.error('page cannot be less than 1')
@@ -125,21 +120,21 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
 
     return (
       <nav {...rest} ref={ref} className={className}>
-        <ul className='eds-pagination__list'>
+        <ul className="eds-pagination__list">
           <li>
             <Button
-              type='button'
-              variant='invisible'
-              className='eds-pagination__prev-next'
+              type="button"
+              variant="invisible"
+              className="eds-pagination__prev-next"
               disabled={page === 1}
               onClick={() => onPageChange?.(page - 1)}
               icon={Back}
               iconProps={{
-                className: 'eds-pagination__prev-next-icon'
+                className: 'eds-pagination__prev-next-icon',
               }}
             >
               {prevText && (
-                <BodyText weight='bold' className='eds-pagination__prev-text'>
+                <BodyText weight="bold" className="eds-pagination__prev-text">
                   {prevText}
                 </BodyText>
               )}
@@ -148,32 +143,33 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
           {getSteps({ page, count, siblingCount, boundaryCount }).map((step, i) => {
             const n = Number(step)
             return isNaN(n) ? (
-              <li className='eds-pagination__ellipsis' key={`${step}${i}`}>
-                <BodyText weight='bold'>...</BodyText>
+              // biome-ignore lint/suspicious/noArrayIndexKey: static ellipsis placeholder
+              <li className="eds-pagination__ellipsis" key={`${step}${i}`}>
+                <BodyText weight="bold">...</BodyText>
               </li>
             ) : (
               <li key={step}>
                 <Item onClick={() => onPageChange?.(n)} selected={page === n}>
-                  <BodyText weight='bold'>{n}</BodyText>
+                  <BodyText weight="bold">{n}</BodyText>
                 </Item>
               </li>
             )
           })}
           <li>
             <Button
-              type='button'
-              variant='invisible'
-              className='eds-pagination__prev-next'
+              type="button"
+              variant="invisible"
+              className="eds-pagination__prev-next"
               disabled={page === count}
               onClick={() => onPageChange?.(page + 1)}
               icon={Next}
               iconProps={{
-                className: 'eds-pagination__prev-next-icon'
+                className: 'eds-pagination__prev-next-icon',
               }}
-              iconPosition='right'
+              iconPosition="right"
             >
               {nextText && (
-                <BodyText weight='bold' className='eds-pagination__next-text'>
+                <BodyText weight="bold" className="eds-pagination__next-text">
                   {nextText}
                 </BodyText>
               )}
@@ -182,7 +178,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
         </ul>
       </nav>
     )
-  }
+  },
 ) as PaginationType
 
 Pagination.Item = PaginationItem

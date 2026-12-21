@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 
 /* https://github.com/radix-ui/primitives/blob/main/packages/core/primitive/src/primitive.tsx#L1 */
 
@@ -9,7 +9,7 @@ import React from 'react'
 export default function composeEventHandlers<T extends React.SyntheticEvent>(
   originalEventHandler?: (event: T) => void,
   ourEventHandler?: (event: T) => void,
-  { checkForDefaultPrevented = true } = {}
+  { checkForDefaultPrevented = true } = {},
 ) {
   return function handleEvent(event: T) {
     originalEventHandler?.(event)

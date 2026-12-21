@@ -1,5 +1,4 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import React from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import AdvancedTabs from './AdvancedTabs'
 
@@ -13,54 +12,52 @@ describe('AdvancedTabs', () => {
 
   it('renders the summary props in order and uses them as the accessible name', () => {
     render(
-      <AdvancedTabs defaultValue='exchange'>
+      <AdvancedTabs defaultValue="exchange">
         <AdvancedTabs.List>
           <AdvancedTabs.Tab
-            value='exchange'
-            label='Exchange'
-            status='success'
-            statusLabel='On target'
-            heading='99.99%'
-            subheading='Metering values received'
-            detail='23 metering points missing'
+            value="exchange"
+            label="Exchange"
+            status="success"
+            statusLabel="On target"
+            heading="99.99%"
+            subheading="Metering values received"
+            detail="23 metering points missing"
           />
         </AdvancedTabs.List>
-        <AdvancedTabs.Panel value='exchange'>Panel</AdvancedTabs.Panel>
-      </AdvancedTabs>
+        <AdvancedTabs.Panel value="exchange">Panel</AdvancedTabs.Panel>
+      </AdvancedTabs>,
     )
 
     expect(
       screen.getByRole('tab', {
-        name: 'Exchange On target 99.99% Metering values received 23 metering points missing'
-      })
+        name: 'Exchange On target 99.99% Metering values received 23 metering points missing',
+      }),
     ).toBeTruthy()
   })
 
   it('shows a colour-coded tag only when status is set', () => {
     render(
-      <AdvancedTabs defaultValue='exchange'>
+      <AdvancedTabs defaultValue="exchange">
         <AdvancedTabs.List>
-          <AdvancedTabs.Tab value='exchange' label='Exchange' status='warning' statusLabel='Below target' />
-          <AdvancedTabs.Tab value='production' label='Production' />
+          <AdvancedTabs.Tab value="exchange" label="Exchange" status="warning" statusLabel="Below target" />
+          <AdvancedTabs.Tab value="production" label="Production" />
         </AdvancedTabs.List>
-      </AdvancedTabs>
+      </AdvancedTabs>,
     )
 
     const tag = screen.getByText('Below target')
-    expect([...tag.classList]).toEqual(
-      expect.arrayContaining(['eds-tag', 'eds-tag--warning', 'eds-advanced-tabs__summary-status'])
-    )
+    expect([...tag.classList]).toEqual(expect.arrayContaining(['eds-tag', 'eds-tag--warning', 'eds-advanced-tabs__summary-status']))
     expect(screen.getByRole('tab', { name: 'Production' }).querySelector('.eds-tag')).toBeNull()
   })
 
   it('logs an error when status is set without statusLabel', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {})
     render(
-      <AdvancedTabs defaultValue='exchange'>
+      <AdvancedTabs defaultValue="exchange">
         <AdvancedTabs.List>
-          <AdvancedTabs.Tab value='exchange' label='Exchange' status='error' />
+          <AdvancedTabs.Tab value="exchange" label="Exchange" status="error" />
         </AdvancedTabs.List>
-      </AdvancedTabs>
+      </AdvancedTabs>,
     )
 
     expect(error).toHaveBeenCalledWith('<AdvancedTabs.Tab/> needs statusLabel when status is set')
@@ -69,27 +66,25 @@ describe('AdvancedTabs', () => {
   it('logs an error when a tab has no content', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {})
     render(
-      <AdvancedTabs defaultValue='empty'>
+      <AdvancedTabs defaultValue="empty">
         <AdvancedTabs.List>
-          <AdvancedTabs.Tab value='empty' />
+          <AdvancedTabs.Tab value="empty" />
         </AdvancedTabs.List>
-      </AdvancedTabs>
+      </AdvancedTabs>,
     )
 
-    expect(error).toHaveBeenCalledWith(
-      '<AdvancedTabs.Tab/> needs label, status, heading, subheading, detail or children'
-    )
+    expect(error).toHaveBeenCalledWith('<AdvancedTabs.Tab/> needs label, status, heading, subheading, detail or children')
   })
 
   it('renders children after the summary when both are used', () => {
     render(
-      <AdvancedTabs defaultValue='combined'>
+      <AdvancedTabs defaultValue="combined">
         <AdvancedTabs.List>
-          <AdvancedTabs.Tab value='combined' label='Consumption' heading='95%'>
+          <AdvancedTabs.Tab value="combined" label="Consumption" heading="95%">
             <span>Updated 07:15</span>
           </AdvancedTabs.Tab>
         </AdvancedTabs.List>
-      </AdvancedTabs>
+      </AdvancedTabs>,
     )
 
     const tab = screen.getByRole('tab')
@@ -99,16 +94,16 @@ describe('AdvancedTabs', () => {
 
   it('switches panels and does not select disabled tabs', () => {
     render(
-      <AdvancedTabs defaultValue='exchange'>
+      <AdvancedTabs defaultValue="exchange">
         <AdvancedTabs.List>
-          <AdvancedTabs.Tab value='exchange' label='Exchange' />
-          <AdvancedTabs.Tab value='production' label='Production' />
-          <AdvancedTabs.Tab value='consumption' label='Consumption' disabled />
+          <AdvancedTabs.Tab value="exchange" label="Exchange" />
+          <AdvancedTabs.Tab value="production" label="Production" />
+          <AdvancedTabs.Tab value="consumption" label="Consumption" disabled />
         </AdvancedTabs.List>
-        <AdvancedTabs.Panel value='exchange'>Exchange panel</AdvancedTabs.Panel>
-        <AdvancedTabs.Panel value='production'>Production panel</AdvancedTabs.Panel>
-        <AdvancedTabs.Panel value='consumption'>Consumption panel</AdvancedTabs.Panel>
-      </AdvancedTabs>
+        <AdvancedTabs.Panel value="exchange">Exchange panel</AdvancedTabs.Panel>
+        <AdvancedTabs.Panel value="production">Production panel</AdvancedTabs.Panel>
+        <AdvancedTabs.Panel value="consumption">Consumption panel</AdvancedTabs.Panel>
+      </AdvancedTabs>,
     )
 
     selectTab(/Production/)
@@ -122,14 +117,14 @@ describe('AdvancedTabs', () => {
   it('reports tab changes in controlled mode without changing the selected tab', () => {
     const onChange = vi.fn()
     render(
-      <AdvancedTabs value='exchange' onChange={onChange}>
+      <AdvancedTabs value="exchange" onChange={onChange}>
         <AdvancedTabs.List>
-          <AdvancedTabs.Tab value='exchange' label='Exchange' />
-          <AdvancedTabs.Tab value='production' label='Production' />
+          <AdvancedTabs.Tab value="exchange" label="Exchange" />
+          <AdvancedTabs.Tab value="production" label="Production" />
         </AdvancedTabs.List>
-        <AdvancedTabs.Panel value='exchange'>Exchange panel</AdvancedTabs.Panel>
-        <AdvancedTabs.Panel value='production'>Production panel</AdvancedTabs.Panel>
-      </AdvancedTabs>
+        <AdvancedTabs.Panel value="exchange">Exchange panel</AdvancedTabs.Panel>
+        <AdvancedTabs.Panel value="production">Production panel</AdvancedTabs.Panel>
+      </AdvancedTabs>,
     )
 
     selectTab(/Production/)
@@ -139,36 +134,33 @@ describe('AdvancedTabs', () => {
 
   it.each([
     [true, 'Production panel'],
-    [false, 'Exchange panel']
-  ])(
-    'selects a tab on focus only when selectionFollowsFocus is %s',
-    (selectionFollowsFocus, expectedPanel) => {
-      render(
-        <AdvancedTabs defaultValue='exchange' selectionFollowsFocus={selectionFollowsFocus}>
-          <AdvancedTabs.List>
-            <AdvancedTabs.Tab value='exchange' label='Exchange' />
-            <AdvancedTabs.Tab value='production' label='Production' />
-          </AdvancedTabs.List>
-          <AdvancedTabs.Panel value='exchange'>Exchange panel</AdvancedTabs.Panel>
-          <AdvancedTabs.Panel value='production'>Production panel</AdvancedTabs.Panel>
-        </AdvancedTabs>
-      )
+    [false, 'Exchange panel'],
+  ])('selects a tab on focus only when selectionFollowsFocus is %s', (selectionFollowsFocus, expectedPanel) => {
+    render(
+      <AdvancedTabs defaultValue="exchange" selectionFollowsFocus={selectionFollowsFocus}>
+        <AdvancedTabs.List>
+          <AdvancedTabs.Tab value="exchange" label="Exchange" />
+          <AdvancedTabs.Tab value="production" label="Production" />
+        </AdvancedTabs.List>
+        <AdvancedTabs.Panel value="exchange">Exchange panel</AdvancedTabs.Panel>
+        <AdvancedTabs.Panel value="production">Production panel</AdvancedTabs.Panel>
+      </AdvancedTabs>,
+    )
 
-      fireEvent.focus(screen.getByRole('tab', { name: 'Production' }))
-      expect(screen.getByRole('tabpanel').textContent).toBe(expectedPanel)
-    }
-  )
+    fireEvent.focus(screen.getByRole('tab', { name: 'Production' }))
+    expect(screen.getByRole('tabpanel').textContent).toBe(expectedPanel)
+  })
 
   it('applies className to the panel element', () => {
     render(
-      <AdvancedTabs defaultValue='exchange'>
+      <AdvancedTabs defaultValue="exchange">
         <AdvancedTabs.List>
-          <AdvancedTabs.Tab value='exchange' label='Exchange' />
+          <AdvancedTabs.Tab value="exchange" label="Exchange" />
         </AdvancedTabs.List>
-        <AdvancedTabs.Panel value='exchange' className='my-panel'>
+        <AdvancedTabs.Panel value="exchange" className="my-panel">
           Panel
         </AdvancedTabs.Panel>
-      </AdvancedTabs>
+      </AdvancedTabs>,
     )
 
     const panel = screen.getByRole('tabpanel')

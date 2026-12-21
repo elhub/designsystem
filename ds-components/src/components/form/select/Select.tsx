@@ -5,10 +5,9 @@ import { IconChevronDown } from '@elhub/ds-icons'
 
 import { SelectContext } from './useSelectContext'
 import { useFormItemContext } from '../form-item/useFormItemContext'
-import { type FormItemProps } from '../form-item'
+import type { FormItemProps } from '../form-item'
 
-export interface SelectProps
-  extends Omit<FormItemProps, 'error'>, Omit<SelectHTMLAttributes<HTMLButtonElement>, 'size' | 'error'> {
+export interface SelectProps extends Omit<FormItemProps, 'error'>, Omit<SelectHTMLAttributes<HTMLButtonElement>, 'size' | 'error'> {
   children: React.ReactNode
   placeholder: string
   onValueChange?: (value: string) => void
@@ -18,8 +17,7 @@ export interface SelectProps
 }
 
 export const Select = forwardRef<HTMLButtonElement, SelectProps>((props, _) => {
-  const { children, placeholder, onValueChange, className, defaultValue, disabled, value, size, ...rest } =
-    props
+  const { children, placeholder, onValueChange, className, defaultValue, disabled, value, size, ...rest } = props
 
   const { error: { hasError } = {}, size: formItemSize, inputProps } = useFormItemContext()
 
@@ -47,16 +45,16 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>((props, _) => {
             `eds-select__trigger--${_size}`,
             _size === 'small' ? 'eds-body-text--small' : `eds-body-text--medium`,
             _error && 'eds-select__trigger--error',
-            className
+            className,
           )}
           {...rest}
         >
           <SelectValue placeholder={placeholder} />
           <IconChevronDown
-            size='xsmall'
+            size="xsmall"
             className={cl('eds-select__icon', {
               'eds-select__icon--open': isOpen,
-              'eds-select__icon--error': _error
+              'eds-select__icon--error': _error,
             })}
           />
         </SelectTrigger>

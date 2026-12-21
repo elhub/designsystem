@@ -39,9 +39,9 @@ module.exports = {
     {
       name: 'removeAttrs',
       params: {
-        attrs: ['svg:width','svg:height'], // Strip width and height attributes, so they can be injected in extract/template.cjs
-        preserveCurrentColor: true
-      }
-    }
+        attrs: ['svg:width', 'svg:height'], // Strip width and height attributes, so they can be injected in extract/template.cjs
+        preserveCurrentColor: true,
+      },
+    },
   ],
-};
+}

@@ -1,6 +1,7 @@
 import cl, { type ClassValue } from 'clsx'
-import React, { forwardRef } from 'react'
-import { type OverridableComponent } from 'util/index'
+import type React from 'react'
+import { forwardRef } from 'react'
+import type { OverridableComponent } from 'util/index'
 
 type HeaderSize = 'xlarge' | 'large' | 'medium' | 'small' | 'xsmall'
 
@@ -22,19 +23,11 @@ export interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
   children: React.ReactNode
 }
 
-const Heading: OverridableComponent<HeadingProps> = forwardRef(
-  ({ level = '1', size = 'xlarge', className, as, ...rest }, ref) => {
-    const HeadingTag = as ?? (`h${level}` as React.ElementType)
+const Heading: OverridableComponent<HeadingProps> = forwardRef(({ level = '1', size = 'xlarge', className, as, ...rest }, ref) => {
+  const HeadingTag = as ?? (`h${level}` as React.ElementType)
 
-    return (
-      <HeadingTag
-        {...rest}
-        ref={ref}
-        className={cl('eds-heading', `eds-heading--${size}`, className as ClassValue)}
-      />
-    )
-  }
-)
+  return <HeadingTag {...rest} ref={ref} className={cl('eds-heading', `eds-heading--${size}`, className as ClassValue)} />
+})
 
 Heading.displayName = 'Heading'
 export default Heading

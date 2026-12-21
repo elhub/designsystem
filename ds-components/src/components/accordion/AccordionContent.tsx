@@ -1,6 +1,7 @@
 import cl from 'clsx'
 import { AccordionContext } from 'components/accordion/Accordion'
-import React, { forwardRef, useContext } from 'react'
+import type React from 'react'
+import { forwardRef, useContext } from 'react'
 import AnimateHeight from 'util/AnimateHeight'
 import { AccordionItemContext } from './AccordionItem'
 
@@ -11,9 +12,7 @@ interface AccordionContentProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode
 }
 
-export type AccordionContentType = React.ForwardRefExoticComponent<
-  AccordionContentProps & React.RefAttributes<HTMLDivElement>
->
+export type AccordionContentType = React.ForwardRefExoticComponent<AccordionContentProps & React.RefAttributes<HTMLDivElement>>
 
 const AccordionContent: AccordionContentType = forwardRef(({ children, className, ...rest }, ref) => {
   const context = useContext(AccordionItemContext)
@@ -33,9 +32,9 @@ const AccordionContent: AccordionContentType = forwardRef(({ children, className
         className={cl(
           'eds-accordion__content',
           {
-            'eds-accordion__content--border': mainContext?.border
+            'eds-accordion__content--border': mainContext?.border,
           },
-          className
+          className,
         )}
       >
         {children}

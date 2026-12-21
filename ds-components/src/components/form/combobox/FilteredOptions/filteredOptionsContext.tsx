@@ -4,7 +4,7 @@ import { useClientLayoutEffect, usePrevious } from '../../../../util'
 import { useInputContext } from '../Input/inputContext'
 import { useSelectedOptionsContext } from '../SelectedOptions/SelectedOptionsContext'
 import { useCustomOptionsContext } from '../customOptionsContext'
-import { type ComboboxOption, type ComboboxProps } from '../types'
+import type { ComboboxOption, ComboboxProps } from '../types'
 import filteredOptionsUtils from './filtered-options-util'
 import useVirtualFocus, { type VirtualFocusType } from './useVirtualFocus'
 
@@ -36,14 +36,7 @@ interface FilteredOptionsContextType {
 const FilteredOptionsContext = createContext<FilteredOptionsContextType>({} as FilteredOptionsContextType)
 
 export const FilteredOptionsProvider = ({ children, value: props }: FilteredOptionsProps) => {
-  const {
-    allowNewValues,
-    filteredOptions: externalFilteredOptions,
-    isListOpen: isExternalListOpen,
-    noResultsLabel,
-    isLoading,
-    options
-  } = props
+  const { allowNewValues, filteredOptions: externalFilteredOptions, isListOpen: isExternalListOpen, noResultsLabel, isLoading, options } = props
   const {
     inputProps: { 'aria-describedby': partialAriaDescribedBy },
     id,
@@ -51,7 +44,7 @@ export const FilteredOptionsProvider = ({ children, value: props }: FilteredOpti
     searchTerm,
     setValue,
     setSearchTerm,
-    shouldAutocomplete
+    shouldAutocomplete,
   } = useInputContext()
   const { maxSelected, selectedOptions } = useSelectedOptionsContext()
 
@@ -66,22 +59,17 @@ export const FilteredOptionsProvider = ({ children, value: props }: FilteredOpti
     return filteredOptionsUtils.getMatchingValuesFromList(searchTerm, opts)
   }, [customOptions, externalFilteredOptions, options, searchTerm])
 
-  const optionIds = useMemo(
-    () => filteredOptions.map((_, index) => filteredOptionsUtils.getOptionId(id, index)),
-    [filteredOptions, id]
-  )
+  const optionIds = useMemo(() => filteredOptions.map((_, index) => filteredOptionsUtils.getOptionId(id, index)), [filteredOptions, id])
   const disabledIds = useMemo(
     () =>
       new Set(
         maxSelected?.isLimitReached
           ? filteredOptions.flatMap((option, index) =>
-              selectedOptions.some((selectedOption) => selectedOption.value === option.value)
-                ? []
-                : [filteredOptionsUtils.getOptionId(id, index)]
+              selectedOptions.some((selectedOption) => selectedOption.value === option.value) ? [] : [filteredOptionsUtils.getOptionId(id, index)],
             )
-          : []
+          : [],
       ),
-    [filteredOptions, id, maxSelected?.isLimitReached, selectedOptions]
+    [filteredOptions, id, maxSelected?.isLimitReached, selectedOptions],
   )
   const virtualFocus = useVirtualFocus(optionIds, disabledIds)
 
@@ -112,20 +100,16 @@ export const FilteredOptionsProvider = ({ children, value: props }: FilteredOpti
       virtualFocus.moveFocusToTop()
       setInternalListOpen((oldState) => newState ?? !oldState)
     },
-    [virtualFocus]
+    [virtualFocus],
   )
 
   const isValueNew = useMemo(
-    () =>
-      Boolean(value) &&
-      ![...customOptions, ...options].some(
-        (option) => option.label.toLocaleLowerCase() === value.toLocaleLowerCase()
-      ),
-    [customOptions, options, value]
+    () => Boolean(value) && ![...customOptions, ...options].some((option) => option.label.toLocaleLowerCase() === value.toLocaleLowerCase()),
+    [customOptions, options, value],
   )
 
   const ariaDescribedBy = useMemo(() => {
-    let activeOption
+    let activeOption: string | undefined
     if (!isLoading && filteredOptions.length === 0) {
       activeOption = filteredOptionsUtils.getNoHitsId(id)
     } else if ((value && value !== '') || isLoading) {
@@ -135,19 +119,9 @@ export const FilteredOptionsProvider = ({ children, value: props }: FilteredOpti
         activeOption = filteredOptionsUtils.getIsLoadingId(id)
       }
     }
-    const maybeMaxSelectedOptionsId =
-      maxSelected?.isLimitReached && filteredOptionsUtils.getMaxSelectedOptionsId(id)
+    const maybeMaxSelectedOptionsId = maxSelected?.isLimitReached && filteredOptionsUtils.getMaxSelectedOptionsId(id)
     return cl(activeOption, maybeMaxSelectedOptionsId, partialAriaDescribedBy) || undefined
-  }, [
-    isListOpen,
-    isLoading,
-    maxSelected?.isLimitReached,
-    value,
-    partialAriaDescribedBy,
-    shouldAutocomplete,
-    filteredOptions,
-    id
-  ])
+  }, [isListOpen, isLoading, maxSelected?.isLimitReached, value, partialAriaDescribedBy, shouldAutocomplete, filteredOptions, id])
 
   const activeDecendantId = virtualFocus.activeId
   const currentOption = activeDecendantId ? filteredOptions[optionIds.indexOf(activeDecendantId)] : undefined
@@ -166,12 +140,10 @@ export const FilteredOptionsProvider = ({ children, value: props }: FilteredOpti
     toggleIsListOpen,
     currentOption,
     virtualFocus,
-    ariaDescribedBy
+    ariaDescribedBy,
   }
 
-  return (
-    <FilteredOptionsContext.Provider value={filteredOptionsState}>{children}</FilteredOptionsContext.Provider>
-  )
+  return <FilteredOptionsContext.Provider value={filteredOptionsState}>{children}</FilteredOptionsContext.Provider>
 }
 
 export const useFilteredOptionsContext = () => {

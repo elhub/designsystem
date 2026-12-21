@@ -3,13 +3,13 @@ import { FormItem, FormItemLabel, Select, SelectContent, SelectItem } from '@elh
 export const SelectErrorExample = () => {
   return (
     <>
-      <FormItem error='This field is required'>
+      <FormItem error="This field is required">
         <FormItemLabel>Error state</FormItemLabel>
-        <Select placeholder='You must select a cake'>
+        <Select placeholder="You must select a cake">
           <SelectContent>
-            <SelectItem value='chocolateCake'>Chocolate cake</SelectItem>
-            <SelectItem value='cheeseCake'>Cheesecake</SelectItem>
-            <SelectItem value='carrotCake'>Carrot cake</SelectItem>
+            <SelectItem value="chocolateCake">Chocolate cake</SelectItem>
+            <SelectItem value="cheeseCake">Cheesecake</SelectItem>
+            <SelectItem value="carrotCake">Carrot cake</SelectItem>
           </SelectContent>
         </Select>
       </FormItem>

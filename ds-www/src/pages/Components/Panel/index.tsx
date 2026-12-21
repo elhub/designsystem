@@ -1,6 +1,5 @@
 import { BodyText, Heading, Table, Link, VerticalSpace } from '@elhub/ds-components'
 import DemoableDiv from 'components/DemoableDiv/DemoableDiv'
-import React from 'react'
 import { PanelBackgroundExample } from './examples/Background'
 import panelBackgroundSource from './examples/Background.tsx?raw'
 import { PanelBorderExample } from './examples/Border'
@@ -12,16 +11,15 @@ const ComponentsPanel = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='panel' level='1' spacing>
+      <Heading size="large" id="panel" level="1" spacing>
         Panel
       </Heading>
       <VerticalSpace />
       <BodyText>
-        The <code>Panel</code> component is a generic container to provide padding, border or alternative
-        background color to a page section.
+        The <code>Panel</code> component is a generic container to provide padding, border or alternative background color to a page section.
       </BodyText>
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='panel-border' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="panel-border" level="2" spacing>
         Border
       </Heading>
       <VerticalSpace />
@@ -30,12 +28,12 @@ const ComponentsPanel = () => {
         The <code>border</code> props adds a border to the panel.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={panelBorderSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={panelBorderSource} codeHighlighter="shiki">
         <PanelBorderExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='panel-padding' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="panel-padding" level="2" spacing>
         No padding
       </Heading>
       <VerticalSpace />
@@ -44,11 +42,11 @@ const ComponentsPanel = () => {
         The <code>noPadding</code> props sets padding to 0, so you can do your own layout.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={panelNoPaddingSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={panelNoPaddingSource} codeHighlighter="shiki">
         <PanelNoPaddingExample />
       </DemoableDiv>
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='panel-background' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="panel-background" level="2" spacing>
         Background
       </Heading>
       <VerticalSpace />
@@ -57,21 +55,19 @@ const ComponentsPanel = () => {
         The <code>background</code> props adds a subtle monochrome transparent background.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={panelBackgroundSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={panelBackgroundSource} codeHighlighter="shiki">
         <PanelBackgroundExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='large' id='properties' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="large" id="properties" level="2" spacing>
         Props table
       </Heading>
       <VerticalSpace />
       <BodyText>
-        The <code>PanelProps</code> interface extends <code>React.HTMLAttributes&lt;HTMLDivElement&gt;</code>,
-        as the top level component is a <code>Panel</code> component as a <code>div</code>. As such, you can
-        pass{' '}
-        <Link href='https://developer.mozilla.org/en-US/docs/Web/API/HTMLDivElement'>HTMLDivElement</Link>{' '}
-        props.
+        The <code>PanelProps</code> interface extends <code>React.HTMLAttributes&lt;HTMLDivElement&gt;</code>, as the top level component is a{' '}
+        <code>Panel</code> component as a <code>div</code>. As such, you can pass{' '}
+        <Link href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLDivElement">HTMLDivElement</Link> props.
       </BodyText>
       <VerticalSpace />
       <Table>
@@ -127,7 +123,7 @@ const ComponentsPanel = () => {
         </Table.Body>
       </Table>
 
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

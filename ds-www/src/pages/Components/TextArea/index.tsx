@@ -19,98 +19,97 @@ const ComponentsTextarea = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='textarea' level='1' spacing>
+      <Heading size="large" id="textarea" level="1" spacing>
         TextArea
       </Heading>
       <BodyText>
-        The <code>TextArea</code> component allows users to enter long text. When integrated with{' '}
-        <code>FormItem</code> and <code>FormItemLabel</code>, it ensures proper structure, accessibility, and
-        composability.
+        The <code>TextArea</code> component allows users to enter long text. When integrated with <code>FormItem</code> and <code>FormItemLabel</code>, it
+        ensures proper structure, accessibility, and composability.
       </BodyText>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='textarea-default' level='2' spacing>
+      <Heading className="toc" size="medium" id="textarea-default" level="2" spacing>
         Default component
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <DemoableDiv alignContent='center' code={textAreaDefaultSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={textAreaDefaultSource} codeHighlighter="shiki">
         <TextAreaDefaultExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='textarea-controlled' level='2' spacing>
+      <Heading className="toc" size="medium" id="textarea-controlled" level="2" spacing>
         Controlled
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <DemoableDiv alignContent='center' code={textAreaControlledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={textAreaControlledSource} codeHighlighter="shiki">
         <TextAreaControlledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='textarea-resizable' level='2' spacing>
+      <Heading className="toc" size="medium" id="textarea-resizable" level="2" spacing>
         Resizable
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <DemoableDiv alignContent='center' code={textAreaResizableSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={textAreaResizableSource} codeHighlighter="shiki">
         <TextAreaResizableExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='textarea-rows' level='2' spacing>
+      <Heading className="toc" size="medium" id="textarea-rows" level="2" spacing>
         Set rows
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <DemoableDiv alignContent='center' code={textAreaRowsSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={textAreaRowsSource} codeHighlighter="shiki">
         <TextAreaRowsExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='textarea-disable' level='2' spacing>
+      <Heading className="toc" size="medium" id="textarea-disable" level="2" spacing>
         Disabled
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <DemoableDiv alignContent='center' code={textAreaDisabledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={textAreaDisabledSource} codeHighlighter="shiki">
         <TextAreaDisabledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='textarea-error' level='2' spacing>
+      <Heading className="toc" size="medium" id="textarea-error" level="2" spacing>
         Error
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <DemoableDiv alignContent='center' code={textAreaErrorSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={textAreaErrorSource} codeHighlighter="shiki">
         <TextAreaErrorExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='textarea-hide-label' level='2' spacing>
+      <Heading className="toc" size="medium" id="textarea-hide-label" level="2" spacing>
         Hide label
       </Heading>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <DemoableDiv alignContent='center' code={textAreaHiddenLabelSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={textAreaHiddenLabelSource} codeHighlighter="shiki">
         <TextAreaHiddenLabelExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='large' id='properties' level='2' spacing>
+      <Heading className="toc" size="large" id="properties" level="2" spacing>
         Props table
       </Heading>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
       <Table>
         <Table.Header>
           <Table.Row>
@@ -163,7 +162,7 @@ const ComponentsTextarea = () => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

@@ -1,7 +1,7 @@
 import { Heading, BodyText, Link, VerticalSpace, Table } from '@elhub/ds-components'
 import CodeDiv from 'components/CodeDiv/CodeDiv'
 import DemoableDiv from 'components/DemoableDiv/DemoableDiv'
-import React from 'react'
+import type React from 'react'
 import { SwitchControlledExample } from './examples/Controlled'
 import switchControlledSource from './examples/Controlled.tsx?raw'
 import { SwitchDefaultExample } from './examples/Default'
@@ -17,40 +17,36 @@ const ComponentsSwitch = (): React.JSX.Element => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='Switch' level='1' spacing>
+      <Heading size="large" id="Switch" level="1" spacing>
         Switch
       </Heading>
 
       <VerticalSpace />
       <BodyText spacing>
-        A <Link href={`${import.meta.env.BASE_URL}components/switch`}>Switch</Link> provides a straightforward
-        way for users to enable or disable options, akin to flipping a light switch. Using a toggle involves
-        two actions: selection and execution, while a checkbox typically requires an extra step (such as
+        A <Link href={`${import.meta.env.BASE_URL}components/switch`}>Switch</Link> provides a straightforward way for users to enable or disable options, akin
+        to flipping a light switch. Using a toggle involves two actions: selection and execution, while a checkbox typically requires an extra step (such as
         submitting) to complete the action.
       </BodyText>
-      <BodyText>
-        When deciding between a checkbox and a switch, consider the context of use rather than the function
-        itself.
-      </BodyText>
+      <BodyText>When deciding between a checkbox and a switch, consider the context of use rather than the function itself.</BodyText>
       <BodyText>
         The <code>TextField</code> component needs to be used inside a <code>FormItem</code> component.
       </BodyText>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='Switch-default' level='2' spacing>
+      <Heading className="toc" size="medium" id="Switch-default" level="2" spacing>
         Default component
       </Heading>
 
       <VerticalSpace />
 
-      <DemoableDiv alignContent='center' code={switchDefaultSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={switchDefaultSource} codeHighlighter="shiki">
         <SwitchDefaultExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='Switch-controlled' level='2' spacing>
+      <Heading className="toc" size="medium" id="Switch-controlled" level="2" spacing>
         Controlled
       </Heading>
 
@@ -60,13 +56,13 @@ const ComponentsSwitch = (): React.JSX.Element => {
         You set the <code>checked</code> and the <code>onChange</code> props to control the switch element.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={switchControlledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={switchControlledSource} codeHighlighter="shiki">
         <SwitchControlledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='Switch-size' level='2' spacing>
+      <Heading className="toc" size="medium" id="Switch-size" level="2" spacing>
         Size
       </Heading>
 
@@ -76,7 +72,7 @@ const ComponentsSwitch = (): React.JSX.Element => {
         The <code>size</code> prop can be one of the following 3 strings:
       </BodyText>
 
-      <CodeDiv expand={false} highlighter='shiki' spacing>
+      <CodeDiv expand={false} highlighter="shiki" spacing>
         export type FormItemSize = 'large' | 'medium' | 'small'
       </CodeDiv>
 
@@ -84,45 +80,41 @@ const ComponentsSwitch = (): React.JSX.Element => {
         You can use the exported type <code>FormFieldSize</code> from <code>@elhub/ds-components</code>
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={switchSizesSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={switchSizesSource} codeHighlighter="shiki">
         <SwitchSizesExample />
       </DemoableDiv>
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='Switch-disable' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="Switch-disable" level="2" spacing>
         Disable
       </Heading>
       <VerticalSpace />
       <BodyText spacing>
         You can use the <code>disabled</code> prop in <code>FormItem</code> to disable the switch.
       </BodyText>
-      <DemoableDiv alignContent='center' code={switchDisabledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={switchDisabledSource} codeHighlighter="shiki">
         <SwitchDisabledExample />
       </DemoableDiv>
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='Switch-loading' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="Switch-loading" level="2" spacing>
         Loading
       </Heading>
       <VerticalSpace />
       <BodyText spacing>
         Use the <code>loading</code> prop to show a loading animation on the switch.
       </BodyText>
-      <DemoableDiv alignContent='center' code={switchLoadingSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={switchLoadingSource} codeHighlighter="shiki">
         <SwitchLoadingExample />
       </DemoableDiv>
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='large' id='Switch-props' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="large" id="Switch-props" level="2" spacing>
         Props table
       </Heading>
       <VerticalSpace />
       <BodyText>
-        You can still pass <code>input</code> props from{' '}
-        <Link href='https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement'>HTMLInputElement</Link>{' '}
-        interface, such as <code>defaultValue</code>,{' '}
-        <Link href='https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement'>HTMLElement</Link> props
-        such as <code>style</code>, as well as{' '}
-        <Link href='https://developer.mozilla.org/en-US/docs/Web/API/UIEvent'>UI events</Link> such as{' '}
-        <code>onChange</code>. They will all be passed to the <code>&lt;input type="Switch"&gt;</code>{' '}
-        element.
+        You can still pass <code>input</code> props from <Link href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement">HTMLInputElement</Link>{' '}
+        interface, such as <code>defaultValue</code>, <Link href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement">HTMLElement</Link> props such as{' '}
+        <code>style</code>, as well as <Link href="https://developer.mozilla.org/en-US/docs/Web/API/UIEvent">UI events</Link> such as <code>onChange</code>.
+        They will all be passed to the <code>&lt;input type="Switch"&gt;</code> element.
       </BodyText>
       <VerticalSpace />
       <Table>
@@ -216,7 +208,7 @@ const ComponentsSwitch = (): React.JSX.Element => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

@@ -52,39 +52,34 @@ export interface RadioGroupProps {
   className?: string
 }
 
-const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
-  ({ children, className, name, defaultValue, value, onChange = () => {}, required }, ref) => {
-    const formItemContext = useFormItemContext()
-    const id = formItemContext?.id ?? useId() // Use FormItemContext id or generate a unique id
-    const nameId = useId() // Fallback for name if none provided
+const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(({ children, className, name, defaultValue, value, onChange = () => {}, required }, ref) => {
+  const formItemContext = useFormItemContext()
+  const generatedId = useId()
+  const id = formItemContext?.id ?? generatedId // Use FormItemContext id or generate a unique id
+  const nameId = useId() // Fallback for name if none provided
 
-    return (
-      <RadioGroupContext.Provider
-        value={{
-          name: name ?? `radioGroupName-${nameId}`,
-          defaultValue,
-          value,
-          onChange,
-          required
-        }}
+  return (
+    <RadioGroupContext.Provider
+      value={{
+        name: name ?? `radioGroupName-${nameId}`,
+        defaultValue,
+        value,
+        onChange,
+        required,
+      }}
+    >
+      <div
+        id={id}
+        role="radiogroup"
+        ref={ref}
+        aria-labelledby={id}
+        className={cl('eds-radio-group', `eds-radio-group--${formItemContext?.size ?? 'medium'}`, className)}
       >
-        <div
-          id={id}
-          role='radiogroup'
-          ref={ref}
-          aria-labelledby={id}
-          className={cl(
-            'eds-radio-group',
-            `eds-radio-group--${formItemContext?.size ?? 'medium'}`,
-            className
-          )}
-        >
-          {children}
-        </div>
-      </RadioGroupContext.Provider>
-    )
-  }
-)
+        {children}
+      </div>
+    </RadioGroupContext.Provider>
+  )
+})
 
 RadioGroup.displayName = 'RadioGroup'
 export default RadioGroup

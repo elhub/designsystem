@@ -22,19 +22,9 @@ export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
   size?: TagSize
 }
 
-const Tag = forwardRef<HTMLSpanElement, TagProps>(
-  ({ className, variant = 'info', size = 'medium', ...rest }, ref) => {
-    return (
-      <BodyText
-        {...rest}
-        ref={ref}
-        className={cl('eds-tag', `eds-tag--${variant}`, `eds-tag--${size}`, className)}
-        as='span'
-        size={size}
-      />
-    )
-  }
-)
+const Tag = forwardRef<HTMLSpanElement, TagProps>(({ className, variant = 'info', size = 'medium', ...rest }, ref) => {
+  return <BodyText {...rest} ref={ref} className={cl('eds-tag', `eds-tag--${variant}`, `eds-tag--${size}`, className)} as="span" size={size} />
+})
 
 Tag.displayName = 'Tag'
 export default Tag

@@ -1,6 +1,6 @@
 import { BodyText, Heading, Table, VerticalSpace } from '@elhub/ds-components'
 import DemoableDiv from 'components/DemoableDiv/DemoableDiv'
-import React from 'react'
+import type React from 'react'
 import { TypographyBodyTextExample } from './examples/BodyText'
 import typographyBodyTextSource from './examples/BodyText.tsx?raw'
 import { TypographyHeadingsExample } from './examples/Headings'
@@ -10,17 +10,17 @@ const ComponentsTypography: React.FC = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='typography' level='1'>
+      <Heading size="large" id="typography" level="1">
         Typography
       </Heading>
       <VerticalSpace />
-      <Heading className='toc' size='medium' id='typography-heading' level='2'>
+      <Heading className="toc" size="medium" id="typography-heading" level="2">
         Heading
       </Heading>
       <VerticalSpace />
       <BodyText>
-        Heading levels (<code>h1</code> to <code>h6</code>) define document structure independently of visual
-        size. Choose the semantic level first, then use <code>size</code> to control its appearance.
+        Heading levels (<code>h1</code> to <code>h6</code>) define document structure independently of visual size. Choose the semantic level first, then use{' '}
+        <code>size</code> to control its appearance.
       </BodyText>
       <BodyText>
         Use a good structure for your heading levels, as in:
@@ -34,12 +34,12 @@ const ComponentsTypography: React.FC = () => {
         </ul>
       </BodyText>
       <VerticalSpace />
-      <DemoableDiv alignContent='center' code={typographyHeadingsSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={typographyHeadingsSource} codeHighlighter="shiki">
         <TypographyHeadingsExample />
       </DemoableDiv>
 
       <VerticalSpace />
-      <Heading className='toc' size='medium' id='typography-heading-props' level='2'>
+      <Heading className="toc" size="medium" id="typography-heading-props" level="2">
         Props table
       </Heading>
       <VerticalSpace />
@@ -87,20 +87,20 @@ const ComponentsTypography: React.FC = () => {
 
       {/* <!-- BODY TEXT --> */}
 
-      <Heading className='toc' size='medium' id='typography-bodytext' level='2'>
+      <Heading className="toc" size="medium" id="typography-bodytext" level="2">
         BodyText
       </Heading>
       <VerticalSpace />
       <BodyText>
-        Use <code>BodyText</code> for paragraphs and supporting interface copy. Choose a size based on the
-        content hierarchy, and use heavier weights sparingly to add emphasis.
+        Use <code>BodyText</code> for paragraphs and supporting interface copy. Choose a size based on the content hierarchy, and use heavier weights sparingly
+        to add emphasis.
       </BodyText>
       <VerticalSpace />
-      <DemoableDiv alignContent='center' code={typographyBodyTextSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={typographyBodyTextSource} codeHighlighter="shiki">
         <TypographyBodyTextExample />
       </DemoableDiv>
       <VerticalSpace />
-      <Heading className='toc' size='medium' id='typography-bodylong-props' level='2' spacing>
+      <Heading className="toc" size="medium" id="typography-bodylong-props" level="2" spacing>
         Props table
       </Heading>
       <VerticalSpace />
@@ -144,7 +144,7 @@ const ComponentsTypography: React.FC = () => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

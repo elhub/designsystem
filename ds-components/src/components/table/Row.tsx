@@ -1,5 +1,6 @@
 import cl from 'clsx'
-import React, { forwardRef } from 'react'
+import type React from 'react'
+import { forwardRef } from 'react'
 
 export interface RowProps extends React.HTMLAttributes<HTMLTableRowElement> {
   /**
@@ -18,9 +19,9 @@ const Row: RowType = forwardRef(({ className, selected = false, ...rest }, ref) 
     className={cl(
       'eds-table__row',
       {
-        'eds-table__row--selected': selected
+        'eds-table__row--selected': selected,
       },
-      className
+      className,
     )}
   />
 ))

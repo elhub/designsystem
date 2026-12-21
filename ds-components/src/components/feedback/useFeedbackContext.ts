@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import { type FormItemSize } from '../form/form-item'
+import type { FormItemSize } from '../form/form-item'
 
 export type FeedbackType = 'happy' | 'neutral' | 'sad'
 

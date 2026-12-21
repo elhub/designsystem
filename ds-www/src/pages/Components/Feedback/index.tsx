@@ -1,6 +1,6 @@
 import { BodyText, Heading, Table, VerticalSpace } from '@elhub/ds-components'
 import DemoableDiv from 'components/DemoableDiv/DemoableDiv'
-import React from 'react'
+import type React from 'react'
 import { FeedbackBackendErrorExample } from './examples/BackendError'
 import feedbackBackendErrorSource from './examples/BackendError.tsx?raw'
 import { FeedbackSuccessExample } from './examples/Success'
@@ -10,29 +10,28 @@ const ComponentsFeedback: React.FC = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='feedback' level='1' spacing>
+      <Heading size="large" id="feedback" level="1" spacing>
         Feedback
       </Heading>
       <VerticalSpace />
 
       <BodyText>
-        The <code>Feedback</code> component lets users rate a page and optionally add a comment. Use{' '}
-        <code>Feedback.Idle</code>, <code>Feedback.Collecting</code>, and <code>Feedback.Submitted</code> to
-        build the flow. Control flow state in your consumer code.
+        The <code>Feedback</code> component lets users rate a page and optionally add a comment. Use <code>Feedback.Idle</code>,{' '}
+        <code>Feedback.Collecting</code>, and <code>Feedback.Submitted</code> to build the flow. Control flow state in your consumer code.
       </BodyText>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='feedback-success' level='2' spacing>
+      <Heading className="toc" size="medium" id="feedback-success" level="2" spacing>
         Success example
       </Heading>
       <VerticalSpace />
 
-      <DemoableDiv alignContent='center' code={feedbackSuccessSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={feedbackSuccessSource} codeHighlighter="shiki">
         <FeedbackSuccessExample />
       </DemoableDiv>
 
-      <Heading className='toc' size='medium' id='feedback-error' level='2' spacing>
+      <Heading className="toc" size="medium" id="feedback-error" level="2" spacing>
         Backend error example
       </Heading>
       <VerticalSpace />
@@ -41,22 +40,22 @@ const ComponentsFeedback: React.FC = () => {
 
       <VerticalSpace />
 
-      <DemoableDiv alignContent='center' code={feedbackBackendErrorSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={feedbackBackendErrorSource} codeHighlighter="shiki">
         <FeedbackBackendErrorExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='large' id='feedback-properties' level='2' spacing>
+      <Heading className="toc" size="large" id="feedback-properties" level="2" spacing>
         Props table
       </Heading>
 
-      <VerticalSpace size='1' />
+      <VerticalSpace size="1" />
 
-      <BodyText size='large'>
+      <BodyText size="large">
         <code>Feedback</code>
       </BodyText>
-      <VerticalSpace size='1' />
+      <VerticalSpace size="1" />
       <Table>
         <Table.Header>
           <Table.Row>
@@ -76,8 +75,7 @@ const ComponentsFeedback: React.FC = () => {
               <code>ReactNode</code>
             </Table.DataCell>
             <Table.DataCell>
-              Composition of <code>Feedback.Idle</code>, <code>Feedback.Collecting</code>, and{' '}
-              <code>Feedback.Submitted</code>.
+              Composition of <code>Feedback.Idle</code>, <code>Feedback.Collecting</code>, and <code>Feedback.Submitted</code>.
             </Table.DataCell>
             <Table.DataCell>Yes</Table.DataCell>
             <Table.DataCell>-</Table.DataCell>
@@ -109,12 +107,12 @@ const ComponentsFeedback: React.FC = () => {
         </Table.Body>
       </Table>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <BodyText size='large'>
+      <BodyText size="large">
         <code>Feedback.Idle</code>
       </BodyText>
-      <VerticalSpace size='1' />
+      <VerticalSpace size="1" />
       <Table>
         <Table.Header>
           <Table.Row>
@@ -134,8 +132,7 @@ const ComponentsFeedback: React.FC = () => {
               <code>ReactNode</code>
             </Table.DataCell>
             <Table.DataCell>
-              Content for the idle state. Typically includes <code>Feedback.Idle.ButtonGroup</code> and{' '}
-              <code>Feedback.Idle.Button</code>.
+              Content for the idle state. Typically includes <code>Feedback.Idle.ButtonGroup</code> and <code>Feedback.Idle.Button</code>.
             </Table.DataCell>
             <Table.DataCell>Yes</Table.DataCell>
             <Table.DataCell>-</Table.DataCell>
@@ -154,12 +151,12 @@ const ComponentsFeedback: React.FC = () => {
         </Table.Body>
       </Table>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <BodyText size='large'>
+      <BodyText size="large">
         <code>Feedback.Idle.Button</code>
       </BodyText>
-      <VerticalSpace size='1' />
+      <VerticalSpace size="1" />
       <Table>
         <Table.Header>
           <Table.Row>
@@ -222,12 +219,12 @@ const ComponentsFeedback: React.FC = () => {
         </Table.Body>
       </Table>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <BodyText size='large'>
+      <BodyText size="large">
         <code>Feedback.Collecting</code>
       </BodyText>
-      <VerticalSpace size='1' />
+      <VerticalSpace size="1" />
       <Table>
         <Table.Header>
           <Table.Row>
@@ -247,8 +244,7 @@ const ComponentsFeedback: React.FC = () => {
               <code>ReactNode</code>
             </Table.DataCell>
             <Table.DataCell>
-              Content for the collecting state. Typically includes <code>Textarea</code> and{' '}
-              <code>Feedback.Collecting.ButtonGroup</code>.
+              Content for the collecting state. Typically includes <code>Textarea</code> and <code>Feedback.Collecting.ButtonGroup</code>.
             </Table.DataCell>
             <Table.DataCell>Yes</Table.DataCell>
             <Table.DataCell>-</Table.DataCell>
@@ -267,12 +263,12 @@ const ComponentsFeedback: React.FC = () => {
         </Table.Body>
       </Table>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <BodyText size='large'>
+      <BodyText size="large">
         <code>Feedback.Submitted</code>
       </BodyText>
-      <VerticalSpace size='1' />
+      <VerticalSpace size="1" />
       <Table>
         <Table.Header>
           <Table.Row>
@@ -309,7 +305,7 @@ const ComponentsFeedback: React.FC = () => {
         </Table.Body>
       </Table>
 
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

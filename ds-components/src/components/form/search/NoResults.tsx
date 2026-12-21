@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 import { BodyText } from '../../typography'
 
 interface NoResultsProps {
@@ -8,7 +8,7 @@ interface NoResultsProps {
 export const NoResults: React.FC<NoResultsProps> = ({ text }) => {
   return (
     <li>
-      <BodyText size='small' className='eds-search__results-no-results'>
+      <BodyText size="small" className="eds-search__results-no-results">
         {text}
       </BodyText>
     </li>

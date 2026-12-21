@@ -1,7 +1,8 @@
 import { IconCross } from '@elhub/ds-icons'
 import cl from 'clsx'
 import { Button } from 'components/button'
-import React, { forwardRef, useRef } from 'react'
+import type React from 'react'
+import { forwardRef, useRef } from 'react'
 import { mergeRefs } from 'react-merge-refs'
 import ReactModal from 'react-modal'
 import ModalContent from './ModalContent'
@@ -56,8 +57,7 @@ export interface ModalProps {
   shouldCloseOnOverlayClick?: boolean
 }
 
-interface ModalComponent
-  extends ModalLifecycle, React.ForwardRefExoticComponent<ModalProps & React.RefAttributes<ReactModal>> {
+interface ModalComponent extends ModalLifecycle, React.ForwardRefExoticComponent<ModalProps & React.RefAttributes<ReactModal>> {
   Content: React.FC<React.HTMLAttributes<HTMLDivElement>>
   Header: ModalHeaderType
   Footer: ModalFooterType
@@ -82,7 +82,7 @@ const Modal = forwardRef<ReactModal, ModalProps>(
       'aria-label': contentLabel,
       ...rest
     },
-    ref
+    ref,
   ) => {
     const modalRef = useRef<ReactModal | null>(null)
     const mergedRef = mergeRefs([modalRef, ref])
@@ -102,7 +102,7 @@ const Modal = forwardRef<ReactModal, ModalProps>(
         ref={mergedRef}
         className={cl('eds-modal', className)}
         isOpen={open}
-        overlayClassName='eds-modal__overlay'
+        overlayClassName="eds-modal__overlay"
         shouldCloseOnOverlayClick={shouldCloseOnOverlayClick}
         onRequestClose={(e) => {
           onModalCloseRequest(e)
@@ -110,7 +110,7 @@ const Modal = forwardRef<ReactModal, ModalProps>(
         aria={{
           describedby: ariaDescribedBy,
           labelledby: ariaLabelledBy,
-          modal: ariaModal
+          modal: ariaModal,
         }}
         contentLabel={contentLabel}
       >
@@ -118,19 +118,19 @@ const Modal = forwardRef<ReactModal, ModalProps>(
         {closeButton && (
           <Button
             className={cl('eds-modal__button', {
-              'eds-modal__button--shake': shouldCloseOnOverlayClick
+              'eds-modal__button--shake': shouldCloseOnOverlayClick,
             })}
-            size='small'
-            variant='invisible'
+            size="small"
+            variant="invisible"
             ref={buttonRef}
             onClick={onClose}
           >
-            <IconCross size='small' color='inherit' />
+            <IconCross size="small" color="inherit" />
           </Button>
         )}
       </ReactModal>
     )
-  }
+  },
 ) as ModalComponent
 
 Modal.setAppElement = (element) => {

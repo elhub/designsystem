@@ -1,6 +1,6 @@
-import { type FormItemProps } from '../form-item'
+import type { FormItemProps } from '../form-item'
 import type React from 'react'
-import { type ChangeEvent, type InputHTMLAttributes } from 'react'
+import type { ChangeEvent, InputHTMLAttributes } from 'react'
 
 /**
  * A more complex version of options for the Combobox.
@@ -33,10 +33,7 @@ export interface MaxSelected {
   message?: string
 }
 
-export interface ComboboxProps
-  extends
-    FormItemProps,
-    Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'onChange' | 'value' | 'defaultValue'> {
+export interface ComboboxProps extends FormItemProps, Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'onChange' | 'value' | 'defaultValue'> {
   /**
    * List of options
    */

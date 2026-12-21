@@ -5,7 +5,7 @@ export const BadgeWithoutIconExample = () => {
     <FlexCenterDiv>
       <Badge>Ongoing</Badge>
       <HorizontalSpace />
-      <Badge variant='block' status='approved'>
+      <Badge variant="block" status="approved">
         Approved
       </Badge>
     </FlexCenterDiv>

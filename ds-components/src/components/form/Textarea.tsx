@@ -1,7 +1,8 @@
-import React, { forwardRef, HTMLAttributes } from 'react'
+import type React from 'react'
+import { forwardRef, type HTMLAttributes } from 'react'
 import cl from 'clsx'
 import { omit } from 'util/index'
-import { type FormItemProps } from './form-item'
+import type { FormItemProps } from './form-item'
 import { useFormItemContext } from './form-item/useFormItemContext'
 
 export interface TextareaProps extends FormItemProps, React.TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -47,12 +48,12 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>((props, ref) => 
       className={cl(
         {
           'eds-textarea--error': _hasError,
-          'eds-textarea--resize': resize
+          'eds-textarea--resize': resize,
         },
-        className
+        className,
       )}
     >
-      <div className='eds-textarea__wrapper'>
+      <div className="eds-textarea__wrapper">
         <textarea
           {...omit(rest, ['error', 'errorId'])}
           {...(inputProps as HTMLAttributes<HTMLTextAreaElement>)}

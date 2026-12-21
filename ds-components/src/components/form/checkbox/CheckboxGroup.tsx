@@ -1,5 +1,6 @@
 import cl from 'clsx'
-import React, { createContext, forwardRef, useId, useState } from 'react'
+import type React from 'react'
+import { createContext, forwardRef, useId, useState } from 'react'
 import { useFormItemContext } from '../form-item/useFormItemContext'
 
 export type AllowedCheckboxValue = string | number | boolean | undefined
@@ -39,48 +40,44 @@ export interface CheckboxGroupProps {
   className?: string
 }
 
-const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
-  ({ value, defaultValue, onChange = () => {}, children, className }, ref) => {
-    const formItemContext = useFormItemContext()
-    const id = formItemContext?.id ?? useId()
+const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(({ value, defaultValue, onChange = () => {}, children, className }, ref) => {
+  const formItemContext = useFormItemContext()
+  const generatedId = useId()
+  const id = formItemContext?.id ?? generatedId
 
-    const [state, setState] = useState<AllowedCheckboxValue[]>(defaultValue ?? [])
+  const [state, setState] = useState<AllowedCheckboxValue[]>(defaultValue ?? [])
 
-    const toggleValue = (v: AllowedCheckboxValue): void => {
-      const newValue = value ?? state
-      const newState = newValue.includes(v) ? newValue.filter((x) => x !== v) : [...newValue, v]
+  const toggleValue = (v: AllowedCheckboxValue): void => {
+    const newValue = value ?? state
+    const newState = newValue.includes(v) ? newValue.filter((x) => x !== v) : [...newValue, v]
 
-      if (value === undefined) {
-        setState(newState)
-      }
-      onChange(newState)
+    if (value === undefined) {
+      setState(newState)
     }
-
-    return (
-      <CheckboxGroupContext.Provider
-        value={{
-          value,
-          defaultValue,
-          toggleValue
-        }}
-      >
-        <div
-          id={id}
-          role='group'
-          ref={ref}
-          aria-labelledby={formItemContext?.id}
-          className={cl(
-            'eds-checkbox-group',
-            `eds-checkbox-group--${formItemContext?.size ?? 'medium'}`,
-            className
-          )}
-        >
-          {children}
-        </div>
-      </CheckboxGroupContext.Provider>
-    )
+    onChange(newState)
   }
-)
+
+  return (
+    <CheckboxGroupContext.Provider
+      value={{
+        value,
+        defaultValue,
+        toggleValue,
+      }}
+    >
+      {/* biome-ignore lint/a11y/useSemanticElements: styled div group avoids fieldset default styling */}
+      <div
+        id={id}
+        role="group"
+        ref={ref}
+        aria-labelledby={formItemContext?.id}
+        className={cl('eds-checkbox-group', `eds-checkbox-group--${formItemContext?.size ?? 'medium'}`, className)}
+      >
+        {children}
+      </div>
+    </CheckboxGroupContext.Provider>
+  )
+})
 
 CheckboxGroup.displayName = 'CheckboxGroup'
 export default CheckboxGroup

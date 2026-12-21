@@ -16,31 +16,30 @@ const ComponentsSelect = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='select' level='1' spacing>
+      <Heading size="large" id="select" level="1" spacing>
         Select
       </Heading>
       <VerticalSpace />
 
       <BodyText>
-        The <code>Select</code> component is a dropdown list that allows users to choose one option from a
-        list. When used with <code>FormItem</code> and <code>FormItemLabel</code>, it ensures better
-        accessibility and consistency.
+        The <code>Select</code> component is a dropdown list that allows users to choose one option from a list. When used with <code>FormItem</code> and{' '}
+        <code>FormItemLabel</code>, it ensures better accessibility and consistency.
       </BodyText>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' id='select-default' level='2' spacing>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" id="select-default" level="2" spacing>
         Default component
       </Heading>
       <BodyText>The default component comes in a medium size.</BodyText>
       <VerticalSpace />
 
-      <DemoableDiv alignContent='center' code={selectDefaultSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={selectDefaultSource} codeHighlighter="shiki">
         <SelectDefaultExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='select-controlled' level='2' spacing>
+      <Heading className="toc" size="medium" id="select-controlled" level="2" spacing>
         Controlled
       </Heading>
       <VerticalSpace />
@@ -49,67 +48,65 @@ const ComponentsSelect = () => {
         To control the component, set the <code>value</code> and the <code>onValueChange</code> props.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={selectControlledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={selectControlledSource} codeHighlighter="shiki">
         <SelectControlledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='select-size' level='2' spacing>
+      <Heading className="toc" size="medium" id="select-size" level="2" spacing>
         Size
       </Heading>
       <VerticalSpace />
 
       <BodyText>
-        The <code>size</code> prop can be one of the following values, derived from the <code>FormItem</code>{' '}
-        component: <code>large</code>, <code>medium</code>, or <code>small</code>.
+        The <code>size</code> prop can be one of the following values, derived from the <code>FormItem</code> component: <code>large</code>, <code>medium</code>
+        , or <code>small</code>.
       </BodyText>
 
-      <CodeDiv expand={false} highlighter='shiki' spacing>
+      <CodeDiv expand={false} highlighter="shiki" spacing>
         export type FormItemSize = 'large' | 'medium' | 'small'
       </CodeDiv>
 
-      <DemoableDiv alignContent='center' code={selectSizesSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={selectSizesSource} codeHighlighter="shiki">
         <SelectSizesExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='select-disable' level='2' spacing>
+      <Heading className="toc" size="medium" id="select-disable" level="2" spacing>
         Disable
       </Heading>
 
       <VerticalSpace />
 
       <BodyText>
-        The <code>disabled</code> prop deactivates the component, preventing interaction. Use the{' '}
-        <code>FormItem</code> component to control the disabled state
+        The <code>disabled</code> prop deactivates the component, preventing interaction. Use the <code>FormItem</code> component to control the disabled state
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={selectDisabledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={selectDisabledSource} codeHighlighter="shiki">
         <SelectDisabledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='select-error' level='2' spacing>
+      <Heading className="toc" size="medium" id="select-error" level="2" spacing>
         Error
       </Heading>
 
       <VerticalSpace />
 
       <BodyText>
-        The <code>error</code> prop sets an error state, indicating an invalid input. Use the{' '}
-        <code>FormItem</code> component to control the error message.
+        The <code>error</code> prop sets an error state, indicating an invalid input. Use the <code>FormItem</code> component to control the error message.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={selectErrorSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={selectErrorSource} codeHighlighter="shiki">
         <SelectErrorExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='large' id='properties' level='2' spacing>
+      <Heading className="toc" size="large" id="properties" level="2" spacing>
         Props table
       </Heading>
 
@@ -179,7 +176,7 @@ const ComponentsSelect = () => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

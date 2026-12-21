@@ -1,12 +1,4 @@
-import {
-  Button,
-  FlexEndDiv,
-  HorizontalSpace,
-  Popover,
-  Select,
-  SelectContent,
-  SelectItem
-} from '@elhub/ds-components'
+import { Button, FlexEndDiv, HorizontalSpace, Popover, Select, SelectContent, SelectItem } from '@elhub/ds-components'
 import type { Placement } from '@popperjs/core'
 import { useState } from 'react'
 
@@ -25,7 +17,7 @@ const placements: Placement[] = [
   'right-start',
   'right-end',
   'left-start',
-  'left-end'
+  'left-end',
 ]
 
 export const PopoverPlacementExample = () => {
@@ -36,7 +28,7 @@ export const PopoverPlacementExample = () => {
   return (
     <FlexEndDiv>
       <Select
-        placeholder='placement'
+        placeholder="placement"
         value={placement}
         onValueChange={(value) => {
           setPlacement(value as Placement)

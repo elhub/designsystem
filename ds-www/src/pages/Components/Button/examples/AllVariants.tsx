@@ -8,297 +8,297 @@ export const ButtonAllVariantsExample = () => (
       <Table.Body>
         <Table.Row>
           <Table.DataCell>
-            <Button icon={KeyboardArrowLeft} iconPosition='left' size='large' variant='primary'>
+            <Button icon={KeyboardArrowLeft} iconPosition="left" size="large" variant="primary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button icon={KeyboardArrowLeft} iconPosition='left' size='large' variant='secondary'>
+            <Button icon={KeyboardArrowLeft} iconPosition="left" size="large" variant="secondary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button icon={KeyboardArrowLeft} iconPosition='left' size='large' variant='tertiary'>
+            <Button icon={KeyboardArrowLeft} iconPosition="left" size="large" variant="tertiary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button icon={KeyboardArrowLeft} iconPosition='left' size='large' variant='invisible'>
+            <Button icon={KeyboardArrowLeft} iconPosition="left" size="large" variant="invisible">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button size='large' variant='caution'>
+            <Button size="large" variant="caution">
               Button
             </Button>
           </Table.DataCell>
         </Table.Row>
         <Table.Row>
           <Table.DataCell>
-            <Button disabled icon={KeyboardArrowLeft} iconPosition='left' size='large' variant='primary'>
+            <Button disabled icon={KeyboardArrowLeft} iconPosition="left" size="large" variant="primary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button disabled icon={KeyboardArrowLeft} iconPosition='left' size='large' variant='secondary'>
+            <Button disabled icon={KeyboardArrowLeft} iconPosition="left" size="large" variant="secondary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button disabled icon={KeyboardArrowLeft} iconPosition='left' size='large' variant='tertiary'>
+            <Button disabled icon={KeyboardArrowLeft} iconPosition="left" size="large" variant="tertiary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button disabled icon={KeyboardArrowLeft} iconPosition='left' size='large' variant='invisible'>
+            <Button disabled icon={KeyboardArrowLeft} iconPosition="left" size="large" variant="invisible">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button disabled size='large' variant='caution'>
+            <Button disabled size="large" variant="caution">
               Button
             </Button>
           </Table.DataCell>
         </Table.Row>
         <Table.Row>
           <Table.DataCell>
-            <Button loading size='large' variant='primary'>
+            <Button loading size="large" variant="primary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button loading size='large' variant='secondary'>
+            <Button loading size="large" variant="secondary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button loading size='large' variant='tertiary'>
+            <Button loading size="large" variant="tertiary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button loading size='large' variant='invisible'>
+            <Button loading size="large" variant="invisible">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button loading size='large' variant='caution'>
+            <Button loading size="large" variant="caution">
               Button
             </Button>
           </Table.DataCell>
         </Table.Row>
       </Table.Body>
     </Table>
-    <VerticalSpace size='3' />
+    <VerticalSpace size="3" />
     <Heading>Medium size</Heading>
     <Table>
       <Table.Body>
         <Table.Row>
           <Table.DataCell>
-            <Button icon={KeyboardArrowLeft} iconPosition='left' size='medium' variant='primary'>
+            <Button icon={KeyboardArrowLeft} iconPosition="left" size="medium" variant="primary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button icon={KeyboardArrowLeft} iconPosition='left' size='medium' variant='secondary'>
+            <Button icon={KeyboardArrowLeft} iconPosition="left" size="medium" variant="secondary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button icon={KeyboardArrowLeft} iconPosition='left' size='medium' variant='tertiary'>
+            <Button icon={KeyboardArrowLeft} iconPosition="left" size="medium" variant="tertiary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button icon={KeyboardArrowLeft} iconPosition='left' size='medium' variant='invisible'>
+            <Button icon={KeyboardArrowLeft} iconPosition="left" size="medium" variant="invisible">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button size='medium' variant='caution'>
+            <Button size="medium" variant="caution">
               Button
             </Button>
           </Table.DataCell>
         </Table.Row>
         <Table.Row>
           <Table.DataCell>
-            <Button disabled icon={KeyboardArrowLeft} iconPosition='left' size='medium' variant='primary'>
+            <Button disabled icon={KeyboardArrowLeft} iconPosition="left" size="medium" variant="primary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button disabled icon={KeyboardArrowLeft} iconPosition='left' size='medium' variant='secondary'>
+            <Button disabled icon={KeyboardArrowLeft} iconPosition="left" size="medium" variant="secondary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button disabled icon={KeyboardArrowLeft} iconPosition='left' size='medium' variant='tertiary'>
+            <Button disabled icon={KeyboardArrowLeft} iconPosition="left" size="medium" variant="tertiary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button disabled icon={KeyboardArrowLeft} iconPosition='left' size='medium' variant='invisible'>
+            <Button disabled icon={KeyboardArrowLeft} iconPosition="left" size="medium" variant="invisible">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button disabled size='medium' variant='caution'>
+            <Button disabled size="medium" variant="caution">
               Button
             </Button>
           </Table.DataCell>
         </Table.Row>
         <Table.Row>
           <Table.DataCell>
-            <Button loading size='medium' variant='primary'>
+            <Button loading size="medium" variant="primary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button loading size='medium' variant='secondary'>
+            <Button loading size="medium" variant="secondary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button loading size='medium' variant='tertiary'>
+            <Button loading size="medium" variant="tertiary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button loading size='medium' variant='invisible'>
+            <Button loading size="medium" variant="invisible">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button loading size='medium' variant='caution'>
+            <Button loading size="medium" variant="caution">
               Button
             </Button>
           </Table.DataCell>
         </Table.Row>
       </Table.Body>
     </Table>
-    <VerticalSpace size='3' />
+    <VerticalSpace size="3" />
     <Heading>Small size</Heading>
     <Table>
       <Table.Body>
         <Table.Row>
           <Table.DataCell>
-            <Button icon={KeyboardArrowLeft} iconPosition='left' size='small' variant='primary'>
+            <Button icon={KeyboardArrowLeft} iconPosition="left" size="small" variant="primary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button icon={KeyboardArrowLeft} iconPosition='left' size='small' variant='secondary'>
+            <Button icon={KeyboardArrowLeft} iconPosition="left" size="small" variant="secondary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button icon={KeyboardArrowLeft} iconPosition='left' size='small' variant='tertiary'>
+            <Button icon={KeyboardArrowLeft} iconPosition="left" size="small" variant="tertiary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button icon={KeyboardArrowLeft} iconPosition='left' size='small' variant='invisible'>
+            <Button icon={KeyboardArrowLeft} iconPosition="left" size="small" variant="invisible">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button size='small' variant='caution'>
+            <Button size="small" variant="caution">
               Button
             </Button>
           </Table.DataCell>
         </Table.Row>
         <Table.Row>
           <Table.DataCell>
-            <Button disabled icon={KeyboardArrowLeft} iconPosition='left' size='small' variant='primary'>
+            <Button disabled icon={KeyboardArrowLeft} iconPosition="left" size="small" variant="primary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button disabled icon={KeyboardArrowLeft} iconPosition='left' size='small' variant='secondary'>
+            <Button disabled icon={KeyboardArrowLeft} iconPosition="left" size="small" variant="secondary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button disabled icon={KeyboardArrowLeft} iconPosition='left' size='small' variant='tertiary'>
+            <Button disabled icon={KeyboardArrowLeft} iconPosition="left" size="small" variant="tertiary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button disabled icon={KeyboardArrowLeft} iconPosition='left' size='small' variant='invisible'>
+            <Button disabled icon={KeyboardArrowLeft} iconPosition="left" size="small" variant="invisible">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button disabled size='small' variant='caution'>
+            <Button disabled size="small" variant="caution">
               Button
             </Button>
           </Table.DataCell>
         </Table.Row>
         <Table.Row>
           <Table.DataCell>
-            <Button loading size='small' variant='primary'>
+            <Button loading size="small" variant="primary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button loading size='small' variant='secondary'>
+            <Button loading size="small" variant="secondary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button loading size='small' variant='tertiary'>
+            <Button loading size="small" variant="tertiary">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button loading size='small' variant='invisible'>
+            <Button loading size="small" variant="invisible">
               Button
             </Button>
           </Table.DataCell>
 
           <Table.DataCell>
-            <Button loading size='small' variant='caution'>
+            <Button loading size="small" variant="caution">
               Button
             </Button>
           </Table.DataCell>
         </Table.Row>
       </Table.Body>
     </Table>
-    <VerticalSpace size='3' />
+    <VerticalSpace size="3" />
   </>
 )

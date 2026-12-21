@@ -1,7 +1,8 @@
 import * as RadixToggleGroup from '@radix-ui/react-toggle-group'
 import cl from 'clsx'
 import { BodyText } from 'components/typography'
-import React, { forwardRef, useContext } from 'react'
+import type React from 'react'
+import { forwardRef, useContext } from 'react'
 import { ToggleGroupContext } from './ToggleGroup'
 
 interface ToggleItemProps extends React.HTMLAttributes<HTMLButtonElement> {
@@ -24,9 +25,7 @@ interface ToggleItemProps extends React.HTMLAttributes<HTMLButtonElement> {
   firstelement?: 'true'
 }
 
-export type ToggleItemType = React.ForwardRefExoticComponent<
-  ToggleItemProps & React.RefAttributes<HTMLButtonElement>
->
+export type ToggleItemType = React.ForwardRefExoticComponent<ToggleItemProps & React.RefAttributes<HTMLButtonElement>>
 
 const ToggleItem = forwardRef<HTMLButtonElement, ToggleItemProps>(({ className, children, ...rest }, ref) => {
   const context = useContext(ToggleGroupContext)
@@ -39,11 +38,11 @@ const ToggleItem = forwardRef<HTMLButtonElement, ToggleItemProps>(({ className, 
         className={cl('eds-toggle-group__button', `eds-toggle-group__button--${context?.size}`, className)}
         tabIndex={rest.firstelement ? -1 : 0}
       >
-        <BodyText className='eds-toggle-group__button-inner' weight='bold' size={context?.labelSize}>
+        <BodyText className="eds-toggle-group__button-inner" weight="bold" size={context?.labelSize}>
           {children}
         </BodyText>
       </RadixToggleGroup.Item>
-      <div className='eds-toggle-group__divider' />
+      <div className="eds-toggle-group__divider" />
     </>
   )
 }) as ToggleItemType

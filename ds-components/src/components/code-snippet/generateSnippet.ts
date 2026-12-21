@@ -1,18 +1,14 @@
-﻿export type Language = 'curl' | 'http' | 'java' | 'javascript' | 'python'
+export type Language = 'curl' | 'http' | 'java' | 'javascript' | 'python'
 
 export const LANGUAGES: { value: Language; label: string }[] = [
   { value: 'curl', label: 'cURL' },
   { value: 'http', label: 'HTTP' },
   { value: 'java', label: 'Java' },
   { value: 'javascript', label: 'JavaScript' },
-  { value: 'python', label: 'Python' }
+  { value: 'python', label: 'Python' },
 ]
 
-const formatHeaders = (
-  headers: Record<string, string>,
-  template: (key: string, value: string) => string,
-  separator: string
-): string =>
+const formatHeaders = (headers: Record<string, string>, template: (key: string, value: string) => string, separator: string): string =>
   Object.entries(headers)
     .map(([k, v]) => template(k, v))
     .join(separator)
@@ -33,11 +29,7 @@ export function generateSnippet(url: string, headers: Record<string, string>, la
     }
 
     case 'java': {
-      const setters = formatHeaders(
-        headers,
-        (k, v) => `conn.setRequestProperty("${k}", "${v}");`,
-        '\n        '
-      )
+      const setters = formatHeaders(headers, (k, v) => `conn.setRequestProperty("${k}", "${v}");`, '\n        ')
       return `import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.URL;

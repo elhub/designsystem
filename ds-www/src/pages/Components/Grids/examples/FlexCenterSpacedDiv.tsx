@@ -6,10 +6,10 @@ export const GridsFlexCenterSpacedDivExample = () => {
     <FlexDiv>
       <Panel border style={{ display: 'flex', height: '100px', width: '300px' }}>
         <FlexCenterSpacedDiv style={{ width: '100%' }}>
-          <IconWarningCircle size='medium' />
-          <IconWarningCircle size='medium' />
-          <IconWarningCircle size='medium' />
-          <IconWarningCircle size='medium' />
+          <IconWarningCircle size="medium" />
+          <IconWarningCircle size="medium" />
+          <IconWarningCircle size="medium" />
+          <IconWarningCircle size="medium" />
         </FlexCenterSpacedDiv>
       </Panel>
     </FlexDiv>

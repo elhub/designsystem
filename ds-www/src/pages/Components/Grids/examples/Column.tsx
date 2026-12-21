@@ -12,7 +12,7 @@ export const GridsColumnExample = () => {
       <Column>
         <Panel border>One column</Panel>
       </Column>
-      <Column flex='3'>
+      <Column flex="3">
         <Panel border>a 3x bigger column</Panel>
       </Column>
     </VisibleRow>

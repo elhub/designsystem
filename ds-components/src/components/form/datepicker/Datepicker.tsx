@@ -1,25 +1,11 @@
-import React, { forwardRef, useState, useEffect, useMemo } from 'react'
-import {
-  default as ReactDatePicker,
-  type DatePickerProps as ReactDatePickerProps,
-  registerLocale,
-  setDefaultLocale
-} from 'react-datepicker'
+import type React from 'react'
+import { forwardRef, useState, useEffect, useMemo } from 'react'
+import { default as ReactDatePicker, type DatePickerProps as ReactDatePickerProps, registerLocale, setDefaultLocale } from 'react-datepicker'
 import { default as TextField } from 'components/form/TextField'
 import { IconCalendar, IconChevronLeft, IconChevronRight } from '@elhub/ds-icons'
 import { BodyText } from 'components/typography'
 import { Button } from 'components/button'
-import {
-  addDays,
-  addMonths,
-  addYears,
-  isValid,
-  subDays,
-  subMonths,
-  subYears,
-  isAfter,
-  isBefore
-} from 'date-fns'
+import { addDays, addMonths, addYears, isValid, subDays, subMonths, subYears, isAfter, isBefore } from 'date-fns'
 
 import nb from 'date-fns/locale/nb'
 import enGb from 'date-fns/locale/en-GB'
@@ -31,19 +17,13 @@ import DatepickerHeader from './DatepickerHeader'
 import { DATE_FORMATS } from './constants'
 import cl from 'clsx'
 import { useFormItemContext } from '../form-item/useFormItemContext'
-import { type FormItemSize } from '../form-item'
+import type { FormItemSize } from '../form-item'
 
 export type DatepickerSelectMode = 'dayWithDayname' | 'day' | 'month' | 'year'
 
 export type DatepickerProps = Omit<
   ReactDatePickerProps,
-  | 'onChange'
-  | 'selectsRange'
-  | 'selectsMultiple'
-  | 'selected'
-  | 'maxDate'
-  | 'minDate'
-  | 'showMonthYearDropdown'
+  'onChange' | 'selectsRange' | 'selectsMultiple' | 'selected' | 'maxDate' | 'minDate' | 'showMonthYearDropdown'
 > & {
   onChange?: (date: Date | null) => void
   locale?: string
@@ -56,9 +36,21 @@ export type DatepickerProps = Omit<
   navigateButtons?: boolean
   fixedPopperPosition?: boolean
 }
+const generateNewDate = (newDate: Date, direction: 'prev' | 'next', mode: DatepickerSelectMode): Date => {
+  switch (mode) {
+    case 'day':
+    case 'dayWithDayname':
+      return direction === 'prev' ? subDays(newDate, 1) : addDays(newDate, 1)
+    case 'month':
+      return direction === 'prev' ? subMonths(newDate, 1) : addMonths(newDate, 1)
+    case 'year':
+      return direction === 'prev' ? subYears(newDate, 1) : addYears(newDate, 1)
+  }
+}
+
 // Helper function to render cell content
 const renderCellContent = (day: number | string): React.ReactNode => (
-  <BodyText className='eds-datepicker__cell' weight='bold' size='small'>
+  <BodyText className="eds-datepicker__cell" weight="bold" size="small">
     {day}
   </BodyText>
 )
@@ -134,11 +126,7 @@ const Datepicker = forwardRef<HTMLInputElement, DatepickerProps>((props, ref) =>
     setSelectedDate(selected)
   }, [selected])
 
-  const {
-    size: formItemSize,
-    error: { hasError: formItemError } = {},
-    inputProps: { disabled: formItemDisabled } = {}
-  } = useFormItemContext()
+  const { size: formItemSize, error: { hasError: formItemError } = {}, inputProps: { disabled: formItemDisabled } = {} } = useFormItemContext()
 
   const dateFormat: string = DATE_FORMATS[selectMode]
 
@@ -147,10 +135,7 @@ const Datepicker = forwardRef<HTMLInputElement, DatepickerProps>((props, ref) =>
    * @param date - The newly selected date.
    * @param event - The event that triggered the selection.
    */
-  const handleDateSelected = (
-    date: Date | null,
-    event: React.MouseEvent<HTMLElement, MouseEvent> | React.KeyboardEvent<HTMLElement> | undefined
-  ): void => {
+  const handleDateSelected = (date: Date | null, event: React.MouseEvent<HTMLElement, MouseEvent> | React.KeyboardEvent<HTMLElement> | undefined): void => {
     setSelectedDate(date)
     if (onSelect && date !== null) {
       onSelect(date, event)
@@ -183,28 +168,14 @@ const Datepicker = forwardRef<HTMLInputElement, DatepickerProps>((props, ref) =>
     handleDateChanged(newDate)
   }
 
-  const generateNewDate = (newDate: Date, direction: 'prev' | 'next', mode: DatepickerSelectMode): Date => {
-    switch (mode) {
-      case 'day':
-      case 'dayWithDayname':
-        return direction === 'prev' ? subDays(newDate, 1) : addDays(newDate, 1)
-      case 'month':
-        return direction === 'prev' ? subMonths(newDate, 1) : addMonths(newDate, 1)
-      case 'year':
-        return direction === 'prev' ? subYears(newDate, 1) : addYears(newDate, 1)
-    }
-  }
-
   const disableForwardButton = useMemo(
-    () =>
-      maxDate && selectedDate ? isAfter(generateNewDate(selectedDate, 'next', selectMode), maxDate) : false,
-    [selectedDate, selectMode, maxDate]
+    () => (maxDate && selectedDate ? isAfter(generateNewDate(selectedDate, 'next', selectMode), maxDate) : false),
+    [selectedDate, selectMode, maxDate],
   )
 
   const disableBackButton = useMemo(
-    () =>
-      minDate && selectedDate ? isBefore(generateNewDate(selectedDate, 'prev', selectMode), minDate) : false,
-    [selectedDate, minDate]
+    () => (minDate && selectedDate ? isBefore(generateNewDate(selectedDate, 'prev', selectMode), minDate) : false),
+    [selectedDate, selectMode, minDate],
   )
 
   const _size = size ?? formItemSize
@@ -216,30 +187,27 @@ const Datepicker = forwardRef<HTMLInputElement, DatepickerProps>((props, ref) =>
       <div className={cl('eds-datepicker__container', `eds-datepicker__container--${selectMode}`)}>
         {navigateButtons && (
           <Button
-            type='button'
+            type="button"
             className={cl(
               'eds-datepicker__chevron-button',
               'eds-datepicker__chevron-button--left',
               `eds-datepicker__chevron-button--${_size}`,
-              _error && 'eds-datepicker__chevron-button--error'
+              _error && 'eds-datepicker__chevron-button--error',
             )}
             icon={IconChevronLeft}
-            variant='tertiary'
+            variant="tertiary"
             disabled={_disabled || disableBackButton}
             size={_size}
             onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
               navigateDate('prev', event)
             }}
-            aria-label='Previous'
+            aria-label="Previous"
           />
         )}
         <ReactDatePicker
           selected={selectedDate}
           onSelect={handleDateSelected}
-          onChange={(
-            date: Date | Date[] | null,
-            _event?: React.MouseEvent<HTMLElement, MouseEvent> | React.KeyboardEvent<HTMLElement>
-          ) => {
+          onChange={(date: Date | Date[] | null, _event?: React.MouseEvent<HTMLElement, MouseEvent> | React.KeyboardEvent<HTMLElement>) => {
             const actualDate = Array.isArray(date) ? date[0] : date
             if (actualDate === null || isValid(actualDate)) {
               handleDateChanged(actualDate)
@@ -252,7 +220,7 @@ const Datepicker = forwardRef<HTMLInputElement, DatepickerProps>((props, ref) =>
             fixedPopperPosition
               ? {
                   strategy: 'fixed',
-                  placement: 'bottom-start'
+                  placement: 'bottom-start',
                 }
               : undefined
           }
@@ -264,10 +232,10 @@ const Datepicker = forwardRef<HTMLInputElement, DatepickerProps>((props, ref) =>
                   ...state,
                   x: state.x + getXOffset(selectMode, fixedPopperPosition),
                   // Move the popper up if there is an error-label, otherwise move it up slightly
-                  y: _error ? state.y - 32 : state.y - 4
+                  y: _error ? state.y - 32 : state.y - 4,
                 }
-              }
-            }
+              },
+            },
           ]}
           onCalendarOpen={() => {
             setIsOpen(true)
@@ -285,7 +253,7 @@ const Datepicker = forwardRef<HTMLInputElement, DatepickerProps>((props, ref) =>
               unit={
                 <IconCalendar
                   size={_size === 'small' ? 'xsmall' : 'small'}
-                  className='eds-datepicker__calendar-icon'
+                  className="eds-datepicker__calendar-icon"
                   color={getIconColor(!!_error, !!_disabled)}
                   onClick={() => {
                     setIsOpen(!isOpen)
@@ -297,13 +265,7 @@ const Datepicker = forwardRef<HTMLInputElement, DatepickerProps>((props, ref) =>
           showMonthYearPicker={selectMode === 'month'}
           showYearPicker={selectMode === 'year'}
           renderCustomHeader={(headerProps) => (
-            <DatepickerHeader
-              {...headerProps}
-              selectMode={selectMode}
-              locale={locale}
-              minDate={minDate}
-              maxDate={maxDate}
-            />
+            <DatepickerHeader {...headerProps} selectMode={selectMode} locale={locale} minDate={minDate} maxDate={maxDate} />
           )}
           renderDayContents={renderCellContent}
           renderMonthContent={(_monthIndex, _shortMonthText, fullMonthText) => {
@@ -317,21 +279,21 @@ const Datepicker = forwardRef<HTMLInputElement, DatepickerProps>((props, ref) =>
         />
         {navigateButtons && (
           <Button
-            type='button'
+            type="button"
             className={cl(
               'eds-datepicker__chevron-button',
               'eds-datepicker__chevron-button--right',
               `eds-datepicker__chevron-button--${_size}`,
-              _error && 'eds-datepicker__chevron-button--error'
+              _error && 'eds-datepicker__chevron-button--error',
             )}
             icon={IconChevronRight}
-            variant='tertiary'
+            variant="tertiary"
             size={_size}
             disabled={_disabled || disableForwardButton}
             onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
               navigateDate('next', event)
             }}
-            aria-label='Next'
+            aria-label="Next"
           />
         )}
       </div>

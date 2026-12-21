@@ -10,7 +10,7 @@ interface Recipe {
 const recipes: Recipe[] = [
   { recipe: 'Banana cake', difficulty: 'Beginner', time: 20 },
   { recipe: 'Chocolate cake', difficulty: 'Medium', time: 30 },
-  { recipe: 'Cheesecake', difficulty: 'Expert', time: 40 }
+  { recipe: 'Cheesecake', difficulty: 'Expert', time: 40 },
 ]
 
 export const TableSortableExample = () => {
@@ -19,8 +19,7 @@ export const TableSortableExample = () => {
   const [isLoading, setIsLoading] = useState(false)
 
   useEffect(() => {
-    const isApplied =
-      requestedSort?.orderBy === appliedSort?.orderBy && requestedSort?.direction === appliedSort?.direction
+    const isApplied = requestedSort?.orderBy === appliedSort?.orderBy && requestedSort?.direction === appliedSort?.direction
 
     if (isApplied) {
       return
@@ -50,15 +49,15 @@ export const TableSortableExample = () => {
 
   return (
     <>
-      <BodyText aria-live='polite'>{isLoading ? 'Fetching sorted rows...' : 'Rows loaded'}</BodyText>
+      <BodyText aria-live="polite">{isLoading ? 'Fetching sorted rows...' : 'Rows loaded'}</BodyText>
       <Table sort={requestedSort} onSortChange={setRequestedSort} aria-busy={isLoading}>
         <Table.Header>
           <Table.Row>
-            <Table.ColumnHeader sortable sortKey='recipe'>
+            <Table.ColumnHeader sortable sortKey="recipe">
               Recipe
             </Table.ColumnHeader>
             <Table.ColumnHeader>Difficulty</Table.ColumnHeader>
-            <Table.ColumnHeader sortable sortKey='time' sortType='number'>
+            <Table.ColumnHeader sortable sortKey="time" sortType="number">
               Time
             </Table.ColumnHeader>
           </Table.Row>
@@ -66,7 +65,7 @@ export const TableSortableExample = () => {
         <Table.Body>
           {sortedRecipes.map(({ recipe, difficulty, time }) => (
             <Table.Row key={recipe}>
-              <Table.HeaderCell scope='row'>{recipe}</Table.HeaderCell>
+              <Table.HeaderCell scope="row">{recipe}</Table.HeaderCell>
               <Table.DataCell>{difficulty}</Table.DataCell>
               <Table.DataCell>{time} minutes</Table.DataCell>
             </Table.Row>

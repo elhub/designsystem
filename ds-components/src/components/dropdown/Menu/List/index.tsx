@@ -1,6 +1,7 @@
 import cl from 'clsx'
-import React, { forwardRef } from 'react'
-import ListItem, { ListItemType } from './Item'
+import type React from 'react'
+import { forwardRef } from 'react'
+import ListItem, { type ListItemType } from './Item'
 
 interface ListProps extends React.HTMLAttributes<HTMLUListElement> {
   /**
@@ -9,9 +10,7 @@ interface ListProps extends React.HTMLAttributes<HTMLUListElement> {
   children: React.ReactNode
 }
 
-export interface ListType extends React.ForwardRefExoticComponent<
-  ListProps & React.RefAttributes<HTMLUListElement>
-> {
+export interface ListType extends React.ForwardRefExoticComponent<ListProps & React.RefAttributes<HTMLUListElement>> {
   Item: ListItemType
 }
 

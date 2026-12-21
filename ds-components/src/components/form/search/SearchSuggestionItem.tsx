@@ -1,6 +1,6 @@
 import React, { type ForwardedRef, forwardRef } from 'react'
 import { BodyText } from '../../typography'
-import { type OverridableComponent } from '../../../util'
+import type { OverridableComponent } from '../../../util'
 import cl from 'clsx'
 import { useSearchContext } from './Search'
 
@@ -10,10 +10,7 @@ interface SearchSuggestionItemProps extends React.AnchorHTMLAttributes<HTMLAncho
 }
 
 export const SearchSuggestionItem: OverridableComponent<SearchSuggestionItemProps> = forwardRef(
-  (
-    { as: Component = 'a', href, label, onSelectedItem, className, ...props },
-    ref: ForwardedRef<HTMLLIElement>
-  ) => {
+  ({ as: Component = 'a', href, label, onSelectedItem, className, ...props }, ref: ForwardedRef<HTMLLIElement>) => {
     const { setPopoverOpen } = useSearchContext()
     return (
       <li ref={ref}>
@@ -28,11 +25,11 @@ export const SearchSuggestionItem: OverridableComponent<SearchSuggestionItemProp
           className={cl('eds-search__results-item', className)}
           {...props}
         >
-          <BodyText size='small'>{label}</BodyText>
+          <BodyText size="small">{label}</BodyText>
         </Component>
       </li>
     )
-  }
+  },
 )
 
 SearchSuggestionItem.displayName = 'Search.SuggestionItem'

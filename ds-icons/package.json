@@ -21,12 +21,10 @@
   ],
   "scripts": {
     "clean": "rimraf dist",
-    "export-icons": "tsx src/extract-icons.ts",
+    "export-icons": "tsx src/extract-icons.ts && biome check --write src/icons",
     "build": "rimraf dist && tsc --noEmit && vite build",
-    "lint": "",
-    "lint:fix": "",
-    "prettier": "",
-    "prettier:fix": "",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
     "test": "",
     "test:ci": "",
     "typecheck": ""

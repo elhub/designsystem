@@ -1,49 +1,49 @@
-const generate = require('@babel/generator').default;
+const generate = require('@babel/generator').default
 const template = (variables, { tpl }) => {
   // Add dynamic width and height attributes from the size prop
   variables.jsx.openingElement.attributes.unshift({
     type: 'JSXAttribute',
     name: {
       type: 'JSXIdentifier',
-      name: 'width'
+      name: 'width',
     },
     value: {
       type: 'JSXExpressionContainer',
       expression: {
         type: 'Identifier',
-        name: 'sizeMap[size]'
-      }
-    }
+        name: 'sizeMap[size]',
+      },
+    },
   })
 
   variables.jsx.openingElement.attributes.unshift({
     type: 'JSXAttribute',
     name: {
       type: 'JSXIdentifier',
-      name: 'height'
+      name: 'height',
     },
     value: {
       type: 'JSXExpressionContainer',
       expression: {
         type: 'Identifier',
-        name: 'sizeMap[size]'
-      }
-    }
+        name: 'sizeMap[size]',
+      },
+    },
   })
 
   variables.jsx.openingElement.attributes.unshift({
     type: 'JSXAttribute',
     name: {
       type: 'JSXIdentifier',
-      name: 'ref'
+      name: 'ref',
     },
     value: {
       type: 'JSXExpressionContainer',
       expression: {
         type: 'Identifier',
-        name: 'ref'
-      }
-    }
+        name: 'ref',
+      },
+    },
   })
 
   // Add spread props
@@ -51,8 +51,8 @@ const template = (variables, { tpl }) => {
     type: 'JSXSpreadAttribute',
     argument: {
       type: 'Identifier',
-      name: 'props'
-    }
+      name: 'props',
+    },
   })
 
   // Strip the 'Svg' prefix from the component name
@@ -65,35 +65,34 @@ const template = (variables, { tpl }) => {
       type: 'JSXOpeningElement',
       name: {
         type: 'JSXIdentifier',
-        name: 'title'
+        name: 'title',
       },
       attributes: [],
-      selfClosing: false
+      selfClosing: false,
     },
     closingElement: {
       type: 'JSXClosingElement',
       name: {
         type: 'JSXIdentifier',
-        name: 'title'
-      }
+        name: 'title',
+      },
     },
-    children: [{
-      type: 'JSXExpressionContainer',
-      expression: {
-        type: 'Identifier',
-        name: 'title'
-      }
-    }]
+    children: [
+      {
+        type: 'JSXExpressionContainer',
+        expression: {
+          type: 'Identifier',
+          name: 'title',
+        },
+      },
+    ],
   }
 
   // Insert the title element at the beginning of the children array
   variables.jsx.children.unshift(titleElement)
 
-
-
   // Convert the jsx object back into a string of JSX code with the new attributes
-  const { code } = generate(variables.jsx);
-
+  const { code } = generate(variables.jsx)
 
   return tpl`
     import * as React from 'react'

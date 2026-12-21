@@ -1,7 +1,6 @@
-import React from 'react'
 import { Link } from '@elhub/ds-components'
 import styled from 'styled-components'
-import { HeadingElement } from '../../hooks/useHeadings'
+import type { HeadingElement } from '../../hooks/useHeadings'
 
 const Ul = styled.ul`
   list-style-type: none;
@@ -18,7 +17,7 @@ const ToC = ({ headings, activeId }: { headings: HeadingElement[]; activeId: str
       window.scrollTo({
         top: e.offsetTop - 160, // offset from header
         left: e.offsetLeft,
-        behavior: 'smooth'
+        behavior: 'smooth',
       })
     }
   }
@@ -29,10 +28,10 @@ const ToC = ({ headings, activeId }: { headings: HeadingElement[]; activeId: str
 
   return (
     <Ul>
-      {headings.map((heading, idx: number) => (
-        <Li key={heading.id + idx} style={{ marginLeft: `${heading.level - 1}em` }}>
+      {headings.map((heading) => (
+        <Li key={heading.id} style={{ marginLeft: `${heading.level - 1}em` }}>
           <Link
-            href='#'
+            href="#"
             onClick={(e) => {
               e.preventDefault()
               e.stopPropagation()

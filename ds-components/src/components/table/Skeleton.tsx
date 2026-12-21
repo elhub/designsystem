@@ -1,5 +1,6 @@
 import cl from 'clsx'
-import React, { forwardRef } from 'react'
+import type React from 'react'
+import { forwardRef } from 'react'
 
 export interface SkeletonProps extends React.HTMLAttributes<HTMLTableSectionElement> {
   /**
@@ -14,22 +15,17 @@ export interface SkeletonProps extends React.HTMLAttributes<HTMLTableSectionElem
   columns?: number
 }
 
-export type SkeletonType = React.ForwardRefExoticComponent<
-  SkeletonProps & React.RefAttributes<HTMLTableSectionElement>
->
+export type SkeletonType = React.ForwardRefExoticComponent<SkeletonProps & React.RefAttributes<HTMLTableSectionElement>>
 
 const Skeleton: SkeletonType = forwardRef(({ className, rows = 5, columns = 3, ...rest }, ref) => (
-  <tbody
-    {...rest}
-    ref={ref}
-    className={cl('eds-table__body', 'eds-table__skeleton', className)}
-    aria-hidden='true'
-  >
+  <tbody {...rest} ref={ref} className={cl('eds-table__body', 'eds-table__skeleton', className)} aria-hidden="true">
     {Array.from({ length: rows }, (_row, rowIndex) => (
-      <tr className='eds-table__row' key={rowIndex}>
+      // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton placeholder rows
+      <tr className="eds-table__row" key={rowIndex}>
         {Array.from({ length: columns }, (_column, columnIndex) => (
-          <td className='eds-table__data-cell' key={columnIndex}>
-            <span className='eds-table__skeleton-line' />
+          // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton placeholder cells
+          <td className="eds-table__data-cell" key={columnIndex}>
+            <span className="eds-table__skeleton-line" />
           </td>
         ))}
       </tr>

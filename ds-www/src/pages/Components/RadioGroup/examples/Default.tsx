@@ -6,9 +6,9 @@ export const RadioGroupDefaultExample = () => {
       <FormItem>
         <FormItemLabel>Shopping list</FormItemLabel>
         <RadioGroup>
-          <Radio value='eggs'>Eggs</Radio>
-          <Radio value='milk'>Milk</Radio>
-          <Radio value='coffee'>Coffee</Radio>
+          <Radio value="eggs">Eggs</Radio>
+          <Radio value="milk">Milk</Radio>
+          <Radio value="coffee">Coffee</Radio>
         </RadioGroup>
       </FormItem>
     </>

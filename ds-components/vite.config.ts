@@ -13,7 +13,7 @@ export default defineConfig({
     // this ensures that the browser opens upon server start
     open: true,
     // this sets a default port to 3333
-    port: 3333
+    port: 3333,
   },
   // include markdown files in the assets
   assetsInclude: ['**/*.md'],
@@ -21,7 +21,7 @@ export default defineConfig({
     lib: {
       // this is the entry point for the library
       entry: resolve(__dirname, 'src/dist.ts'),
-      name: 'ds-components'
+      name: 'ds-components',
     },
     rollupOptions: {
       // make sure to externalize deps that shouldn't be bundled
@@ -31,14 +31,14 @@ export default defineConfig({
           react: 'React',
           'react-dom': 'ReactDOM',
           'react/jsx-runtime': 'ReactJsxRuntime',
-          'styled-components': 'styled'
-        }
-      }
-    }
+          'styled-components': 'styled',
+        },
+      },
+    },
   },
   test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: './test-setup.ts'
-  }
+    setupFiles: './test-setup.ts',
+  },
 })

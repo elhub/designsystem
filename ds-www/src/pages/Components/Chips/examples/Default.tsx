@@ -9,20 +9,13 @@ export const ChipsDefaultExample = () => {
     <FlexDiv>
       <Chips>
         {selected.map((option) => (
-          <Chips.Chip
-            key={option}
-            onClick={() =>
-              setSelected(
-                selected.includes(option) ? selected.filter((item) => item !== option) : [...selected, option]
-              )
-            }
-          >
+          <Chips.Chip key={option} onClick={() => setSelected(selected.includes(option) ? selected.filter((item) => item !== option) : [...selected, option])}>
             {option}
           </Chips.Chip>
         ))}
       </Chips>
       <HorizontalSpace />
-      <Button size='small' onClick={() => setSelected(options)}>
+      <Button size="small" onClick={() => setSelected(options)}>
         Reset
       </Button>
     </FlexDiv>

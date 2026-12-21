@@ -6,7 +6,7 @@ const options: ComboboxOption[] = [
   { label: 'Firma AS (333 333 333)', value: '333333333', description: 'Underenhet' },
   { label: 'Annen AS (222 222 222)', value: '222222222' },
   { label: 'Tredje AS (444 444 444)', value: '444444444', description: 'Hovedenhet' },
-  { label: 'Tredje AS (555 555 555)', value: '555555555', description: 'Underenhet' }
+  { label: 'Tredje AS (555 555 555)', value: '555555555', description: 'Underenhet' },
 ]
 
 export const ComboboxOptionDescriptionExample = () => {
@@ -21,8 +21,8 @@ export const ComboboxOptionDescriptionExample = () => {
             <Combobox
               size={size}
               options={options}
-              placeholder='Select an organization'
-              noResultsLabel='No results'
+              placeholder="Select an organization"
+              noResultsLabel="No results"
               selectedOptions={options.filter(({ value }) => value === selectedValue)}
               onToggleSelected={(value, isSelected) => setSelectedValue(isSelected ? value : undefined)}
             />

@@ -1,15 +1,10 @@
-import React from 'react'
-import { CodeSnippet, CodeSnippetProps } from '@elhub/ds-components'
+import type React from 'react'
+import { CodeSnippet, type CodeSnippetProps } from '@elhub/ds-components'
 import { GRID_AREA_REQUESTS } from '../utils/data'
 
 type SupportedTranslations = Pick<
   CodeSnippetProps,
-  | 'snippetPlaceholder'
-  | 'languagePlaceholder'
-  | 'copyLabel'
-  | 'copiedLabel'
-  | 'snippetLabel'
-  | 'languageLabel'
+  'snippetPlaceholder' | 'languagePlaceholder' | 'copyLabel' | 'copiedLabel' | 'snippetLabel' | 'languageLabel'
 >
 
 const norwegianTranslation: SupportedTranslations = {
@@ -18,7 +13,7 @@ const norwegianTranslation: SupportedTranslations = {
   copyLabel: 'Kopier',
   copiedLabel: 'Kopiert',
   snippetLabel: 'Forespørsel for',
-  languageLabel: 'Språk'
+  languageLabel: 'Språk',
 }
 
 const selectedLanguage = 'norwegian'

@@ -35,15 +35,15 @@ export const AccordionBordersExample = () => {
     <FlexDiv style={{ justifyContent: 'space-evenly', width: '100%' }}>
       <PileCenterDiv>
         <BodyText>Primary</BodyText>
-        <RecipeAccordion variant='primary' />
+        <RecipeAccordion variant="primary" />
       </PileCenterDiv>
       <PileCenterDiv>
         <BodyText>Secondary</BodyText>
-        <RecipeAccordion variant='secondary' />
+        <RecipeAccordion variant="secondary" />
       </PileCenterDiv>
       <PileCenterDiv>
         <BodyText>Tertiary</BodyText>
-        <RecipeAccordion variant='tertiary' />
+        <RecipeAccordion variant="tertiary" />
       </PileCenterDiv>
     </FlexDiv>
   )

@@ -1,6 +1,6 @@
 import { BodyText, Heading, Link, Table, VerticalSpace } from '@elhub/ds-components'
 import DemoableDiv from 'components/DemoableDiv/DemoableDiv'
-import React from 'react'
+import type React from 'react'
 import { CheckboxGroupDefaultExample } from './examples/Default'
 import checkboxGroupDefaultSource from './examples/Default.tsx?raw'
 import { CheckboxGroupControlledExample } from './examples/Controlled'
@@ -16,65 +16,63 @@ const ComponentsCheckboxgroup: React.FC = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='checkboxgroup' level='1' spacing>
+      <Heading size="large" id="checkboxgroup" level="1" spacing>
         CheckboxGroup
       </Heading>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
       <BodyText>
-        The <code>CheckboxGroup</code> component lets you handle checkbox values as arrays. It integrates
-        seamlessly with <code>FormItem</code> for a consistent form layout and enhanced accessibility.
+        The <code>CheckboxGroup</code> component lets you handle checkbox values as arrays. It integrates seamlessly with <code>FormItem</code> for a consistent
+        form layout and enhanced accessibility.
       </BodyText>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='checkboxgroup-default' level='2' spacing>
+      <Heading className="toc" size="medium" id="checkboxgroup-default" level="2" spacing>
         Default component
       </Heading>
 
       <VerticalSpace />
 
-      <DemoableDiv alignContent='center' code={checkboxGroupDefaultSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={checkboxGroupDefaultSource} codeHighlighter="shiki">
         <CheckboxGroupDefaultExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='checkboxgroup-controlled' level='2' spacing>
+      <Heading className="toc" size="medium" id="checkboxgroup-controlled" level="2" spacing>
         Controlling the group
       </Heading>
 
       <VerticalSpace />
 
       <BodyText>
-        Use the <code>onChange</code> and <code>value</code> props to control a checkbox group. Combine with{' '}
-        <code>FormItem</code> for a structured layout.
+        Use the <code>onChange</code> and <code>value</code> props to control a checkbox group. Combine with <code>FormItem</code> for a structured layout.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={checkboxGroupControlledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={checkboxGroupControlledSource} codeHighlighter="shiki">
         <CheckboxGroupControlledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='checkboxgroup-size' level='2' spacing>
+      <Heading className="toc" size="medium" id="checkboxgroup-size" level="2" spacing>
         Size
       </Heading>
 
       <VerticalSpace />
 
       <BodyText>
-        The <code>size</code> prop controls the size of the checkboxes. You can set sizes individually or for
-        the entire group.
+        The <code>size</code> prop controls the size of the checkboxes. You can set sizes individually or for the entire group.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={checkboxGroupSizesSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={checkboxGroupSizesSource} codeHighlighter="shiki">
         <CheckboxGroupSizesExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='checkboxgroup-disable' level='2' spacing>
+      <Heading className="toc" size="medium" id="checkboxgroup-disable" level="2" spacing>
         Disable
       </Heading>
 
@@ -84,44 +82,39 @@ const ComponentsCheckboxgroup: React.FC = () => {
         Use the <code>disabled</code> prop to disable the entire group or specific checkboxes.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={checkboxGroupDisabledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={checkboxGroupDisabledSource} codeHighlighter="shiki">
         <CheckboxGroupDisabledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='checkbox-error' level='2' spacing>
+      <Heading className="toc" size="medium" id="checkbox-error" level="2" spacing>
         Error
       </Heading>
 
       <VerticalSpace />
 
       <BodyText>
-        You can use the <code>error</code> prop to display the checkbox group in an error state. You can set
-        it via the <code>FormItem</code> component.
+        You can use the <code>error</code> prop to display the checkbox group in an error state. You can set it via the <code>FormItem</code> component.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={checkboxGroupErrorSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={checkboxGroupErrorSource} codeHighlighter="shiki">
         <CheckboxGroupErrorExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='large' id='checkbox-props' level='2' spacing>
+      <Heading className="toc" size="large" id="checkbox-props" level="2" spacing>
         Props table
       </Heading>
 
       <VerticalSpace />
       <BodyText>
-        The <code>CheckboxGroupProps</code> extends{' '}
-        <code>React.HTMLAttributes&lt;HTMLFieldSetElement&gt;</code>, as the checkbox element uses a{' '}
+        The <code>CheckboxGroupProps</code> extends <code>React.HTMLAttributes&lt;HTMLFieldSetElement&gt;</code>, as the checkbox element uses a{' '}
         <code>fieldset</code> tag. As such, you can pass <code>input</code> props from{' '}
-        <Link href='https://developer.mozilla.org/en-US/docs/Web/API/HTMLFieldSetElement'>
-          HTMLFieldSetElement
-        </Link>{' '}
-        interface, such as <code>defaultChecked</code>,{' '}
-        <Link href='https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement'>HTMLElement</Link> props
-        such as <code>style</code>.
+        <Link href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLFieldSetElement">HTMLFieldSetElement</Link> interface, such as{' '}
+        <code>defaultChecked</code>, <Link href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement">HTMLElement</Link> props such as{' '}
+        <code>style</code>.
       </BodyText>
       <VerticalSpace />
       <Table>
@@ -215,7 +208,7 @@ const ComponentsCheckboxgroup: React.FC = () => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

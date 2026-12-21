@@ -1,6 +1,7 @@
 import { Accordion, PileDiv, Heading, VerticalSpace } from '@elhub/ds-components'
 import CopyClipboardButton from 'components/CopyClipboardButton/CopyClipboardButton'
-import React, { useEffect, useState } from 'react'
+import type React from 'react'
+import { useEffect, useState } from 'react'
 import styled from 'styled-components'
 
 type CodeDivProps = {
@@ -41,19 +42,13 @@ const shikiHighlighter = Promise.all([
   import('shiki/core'),
   import('shiki/engine/javascript'),
   import('@shikijs/langs/tsx'),
-  import('@shikijs/themes/github-light')
-]).then(
-  ([
-    { createHighlighterCore },
-    { createJavaScriptRegexEngine },
-    { default: tsx },
-    { default: githubLight }
-  ]) =>
-    createHighlighterCore({
-      themes: [githubLight],
-      langs: [tsx],
-      engine: createJavaScriptRegexEngine()
-    })
+  import('@shikijs/themes/github-light'),
+]).then(([{ createHighlighterCore }, { createJavaScriptRegexEngine }, { default: tsx }, { default: githubLight }]) =>
+  createHighlighterCore({
+    themes: [githubLight],
+    langs: [tsx],
+    engine: createJavaScriptRegexEngine(),
+  }),
 )
 
 const ShikiHighlighter: React.FC<{ code: string }> = ({ code }) => {
@@ -77,19 +72,14 @@ const ShikiHighlighter: React.FC<{ code: string }> = ({ code }) => {
     }
   }, [code])
 
-  if (error) return <pre className='shiki-fallback'>Unable to highlight code: {error.message}</pre>
-  if (!html) return <pre className='shiki-fallback'>{code}</pre>
+  if (error) return <pre className="shiki-fallback">Unable to highlight code: {error.message}</pre>
+  if (!html) return <pre className="shiki-fallback">{code}</pre>
 
+  // biome-ignore lint/security/noDangerouslySetInnerHtml: Shiki syntax-highlighted HTML for docs
   return <div dangerouslySetInnerHTML={{ __html: html }} />
 }
 
-const CodeDiv: React.FC<CodeDivProps> = ({
-  expand = true,
-  copy = true,
-  spacing = false,
-  children,
-  padded = undefined
-}) => {
+const CodeDiv: React.FC<CodeDivProps> = ({ expand = true, copy = true, spacing = false, children, padded = undefined }) => {
   return (
     <CodeDivWrapper>
       {expand ? (
@@ -97,19 +87,19 @@ const CodeDiv: React.FC<CodeDivProps> = ({
           border
           style={{
             paddingTop: `${padded ? '1' : '0'}rem`,
-            paddingBottom: `${padded ? '1' : '0'}rem`
+            paddingBottom: `${padded ? '1' : '0'}rem`,
           }}
         >
           <Accordion.Item>
             <Accordion.Header>
-              <Heading level='4' size='xsmall'>
+              <Heading level="4" size="xsmall">
                 Show
               </Heading>
             </Accordion.Header>
             <Accordion.Content style={{ padding: '0px' }}>
-              <div className='code' style={{ position: 'relative' }}>
+              <div className="code" style={{ position: 'relative' }}>
                 {copy && (
-                  <CornerDiv padded={padded ? 'true' : undefined} className='copyButton'>
+                  <CornerDiv padded={padded ? 'true' : undefined} className="copyButton">
                     <CopyClipboardButton text={children} />
                   </CornerDiv>
                 )}
@@ -120,15 +110,15 @@ const CodeDiv: React.FC<CodeDivProps> = ({
         </Accordion>
       ) : (
         <div
-          className='code'
+          className="code"
           style={{
             paddingTop: `${padded ? '1' : '0'}rem`,
             paddingBottom: `${padded ? '1' : '0'}rem`,
-            position: 'relative'
+            position: 'relative',
           }}
         >
           {copy && (
-            <CornerDiv padded={padded ? 'true' : undefined} className='copyButton'>
+            <CornerDiv padded={padded ? 'true' : undefined} className="copyButton">
               <CopyClipboardButton text={children} />
             </CornerDiv>
           )}

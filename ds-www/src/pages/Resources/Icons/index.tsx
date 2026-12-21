@@ -1,20 +1,9 @@
-import {
-  BodyText,
-  Column,
-  FlexDiv,
-  FormItem,
-  FormItemLabel,
-  Heading,
-  Link,
-  Panel,
-  Row,
-  TextField,
-  VerticalSpace
-} from '@elhub/ds-components'
+import { BodyText, Column, FlexDiv, FormItem, FormItemLabel, Heading, Link, Panel, Row, TextField, VerticalSpace } from '@elhub/ds-components'
 import * as Icons from '@elhub/ds-icons'
 import CodeDiv from 'components/CodeDiv/CodeDiv'
 import DemoableDiv from 'components/DemoableDiv/DemoableDiv'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 import styled from 'styled-components'
 import { CustomisingIconsExample } from './examples/CustomisingIcons'
 import customisingIconsSource from './examples/CustomisingIcons.tsx?raw'
@@ -35,87 +24,83 @@ const ResourcesIcons: React.JSX.Element = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large'>Icons</Heading>
-      <VerticalSpace size='2' />
+      <Heading size="large">Icons</Heading>
+      <VerticalSpace size="2" />
 
       <BodyText>
-        The <Code>@elhub/ds-icons</Code> is a collection of icons that are used in the Elhub design system.
-        The icons are available as React components and are directly exported from Figma. You can find the
-        icons in the{' '}
-        <Link target='_blank' href='https://www.figma.com/file/UVNmJfoSHUs2uxVmhVekQP/Elhub-Icons'>
+        The <Code>@elhub/ds-icons</Code> is a collection of icons that are used in the Elhub design system. The icons are available as React components and are
+        directly exported from Figma. You can find the icons in the{' '}
+        <Link target="_blank" href="https://www.figma.com/file/UVNmJfoSHUs2uxVmhVekQP/Elhub-Icons">
           Figma file
         </Link>
       </BodyText>
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' level='2' id='usage'>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" level="2" id="adding-icons">
         Adding new icons?
       </Heading>
       <BodyText>
-        If you need to add new icons to the design system, you can contact the design team. The icons will be
-        added to the Figma file, and after that, you can run the script to export the icons as React
-        components. You can find the script in the <Code>ds-icons</Code> package and you can run it with the
-        command <Code>npm run extract-icons</Code>.
+        If you need to add new icons to the design system, you can contact the design team. The icons will be added to the Figma file, and after that, you can
+        run the script to export the icons as React components. You can find the script in the <Code>ds-icons</Code> package and you can run it with the command{' '}
+        <Code>npm run extract-icons</Code>.
       </BodyText>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' level='2' id='usage'>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" level="2" id="usage">
         Using icons in your project
       </Heading>
       <VerticalSpace />
       <BodyText>You can import all icons as a module.</BodyText>
-      <CodeDiv spacing expand={false} highlighter='shiki'>
+      <CodeDiv spacing expand={false} highlighter="shiki">
         {importAllIconsSource}
       </CodeDiv>
 
       <BodyText>You can just import the icon modules you need.</BodyText>
 
-      <CodeDiv spacing expand={false} highlighter='shiki'>
+      <CodeDiv spacing expand={false} highlighter="shiki">
         {importSingleIconSource}
       </CodeDiv>
 
       <BodyText>You can rename the imported icon module.</BodyText>
 
-      <CodeDiv spacing expand={false} highlighter='shiki'>
+      <CodeDiv spacing expand={false} highlighter="shiki">
         {renameImportedIconSource}
       </CodeDiv>
 
       <VerticalSpace />
 
-      <Heading className='toc' size='medium' level='2' id='usage'>
+      <Heading className="toc" size="medium" level="2" id="icon-sizes">
         Icon sizes
       </Heading>
 
       <BodyText>
-        The icons are shipped in two sizes: <Code>small</Code> and <Code>medium</Code> (16px or 24px). You can
-        customize the size by setting the <Code>size</Code> prop. The default value is <Code>small</Code>.
+        The icons are shipped in two sizes: <Code>small</Code> and <Code>medium</Code> (16px or 24px). You can customize the size by setting the{' '}
+        <Code>size</Code> prop. The default value is <Code>small</Code>.
       </BodyText>
       <BodyText>Override the default size:</BodyText>
-      <CodeDiv spacing expand={false} highlighter='shiki'>
+      <CodeDiv spacing expand={false} highlighter="shiki">
         {overrideIconSizeSource}
       </CodeDiv>
 
-      <VerticalSpace size='2' />
-      <Heading className='toc' size='medium' level='2' id='usage'>
+      <VerticalSpace size="2" />
+      <Heading className="toc" size="medium" level="2" id="customising-icons">
         Customising icons
       </Heading>
       <VerticalSpace />
       <BodyText>Color, size and rotation can be customized.</BodyText>
 
-      <DemoableDiv code={customisingIconsSource} codeHighlighter='shiki'>
+      <DemoableDiv code={customisingIconsSource} codeHighlighter="shiki">
         <CustomisingIconsExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
-      <a href='#browse' className='eds-sr-only'>
+      <VerticalSpace size="2" />
+      <a href="#browse" className="eds-sr-only">
         Usage
       </a>
-      <Heading className='toc' size='medium' level='2' id='browse'>
+      <Heading className="toc" size="medium" level="2" id="browse">
         Browsing icon library
       </Heading>
       <VerticalSpace />
-      <BodyText>
-        Search all the {Object.keys(Icons).length} icons by typing a query in the text field below.
-      </BodyText>
+      <BodyText>Search all the {Object.keys(Icons).length} icons by typing a query in the text field below.</BodyText>
 
       <Row>
         <Column>
@@ -131,25 +116,21 @@ const ResourcesIcons: React.JSX.Element = () => {
         </Column>
         <Column />
       </Row>
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
       <FlexDiv style={{ flexWrap: 'wrap' }}>
         {Object.keys(Icons)
           .filter((icon) => icon.toLowerCase().match(filterText.toLowerCase()))
-          .map((icon, id) => {
+          .map((icon) => {
             const Icon = Icons[icon]
             return (
-              <Panel
-                key={icon + id}
-                border
-                style={{ padding: '0.5rem', margin: '0.5rem', alignItems: 'center', display: 'flex', gap: 8 }}
-              >
+              <Panel key={icon} border style={{ padding: '0.5rem', margin: '0.5rem', alignItems: 'center', display: 'flex', gap: 8 }}>
                 <Icon />
                 {icon}
               </Panel>
             )
           })}
       </FlexDiv>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

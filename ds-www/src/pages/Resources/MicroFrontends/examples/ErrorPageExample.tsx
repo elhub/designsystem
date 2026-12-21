@@ -6,7 +6,7 @@ export default function ErrorPageExample() {
       page={{
         title: 'Something went wrong',
         description: 'An unexpected error occurred.',
-        illustrationTitle: 'Error illustration'
+        illustrationTitle: 'Error illustration',
       }}
     />
   )

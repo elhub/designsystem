@@ -9,7 +9,7 @@ const options: ComboboxOption[] = [
   { label: 'Boat', value: 'boat' },
   { label: 'Airplane', value: 'airplane' },
   { label: 'Helicopter', value: 'helicopter' },
-  { label: 'Submarine', value: 'submarine' }
+  { label: 'Submarine', value: 'submarine' },
 ]
 
 export const ComboboxErrorMessageExample = () => {
@@ -17,21 +17,19 @@ export const ComboboxErrorMessageExample = () => {
 
   const toggleSelected = (option: string, isSelected: boolean) => {
     setSelectedOptions((currentOptions) =>
-      isSelected
-        ? [...currentOptions, ...options.filter(({ value }) => value === option)]
-        : currentOptions.filter(({ value }) => value !== option)
+      isSelected ? [...currentOptions, ...options.filter(({ value }) => value === option)] : currentOptions.filter(({ value }) => value !== option),
     )
   }
 
   return (
-    <FormItem error='You must select 3'>
+    <FormItem error="You must select 3">
       <FormItemLabel>Error message</FormItemLabel>
       <Combobox
         options={options}
         isMultiSelect
-        placeholder='Select an option'
+        placeholder="Select an option"
         maxSelected={{ limit: 3 }}
-        noResultsLabel='No results'
+        noResultsLabel="No results"
         selectedOptions={selectedOptions}
         onToggleSelected={toggleSelected}
       />

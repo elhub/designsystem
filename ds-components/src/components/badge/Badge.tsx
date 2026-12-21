@@ -1,16 +1,11 @@
 import cl, { type ClassValue } from 'clsx'
-import React, { forwardRef } from 'react'
+import type React from 'react'
+import { forwardRef } from 'react'
 import type { OverridableComponent } from 'util/index'
 import { BodyText } from '../typography'
 import type { SvgIconProps } from '@elhub/ds-icons'
 
-type StatusProp =
-  | 'ongoing'
-  | 'failed'
-  | 'approved-with-warning'
-  | 'approved'
-  | 'stopped'
-  | 'temporarily-stopped'
+type StatusProp = 'ongoing' | 'failed' | 'approved-with-warning' | 'approved' | 'stopped' | 'temporarily-stopped'
 type VariantProp = 'default' | 'block' | 'simple-dot'
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -24,19 +19,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
 type BadgeType = OverridableComponent<BadgeProps>
 
 const Badge: BadgeType = forwardRef(
-  (
-    {
-      icon: Icon,
-      size = 'medium',
-      status = 'ongoing',
-      variant = 'default',
-      children,
-      className,
-      as: Component = 'div',
-      ...rest
-    },
-    ref
-  ) => {
+  ({ icon: Icon, size = 'medium', status = 'ongoing', variant = 'default', children, className, as: Component = 'div', ...rest }, ref) => {
     return (
       <Component
         {...rest}
@@ -47,20 +30,20 @@ const Badge: BadgeType = forwardRef(
           `eds-badge--status-${status}`,
           `eds-badge--variant-${variant}`,
           {
-            'eds-badge--without-icon': !Icon
+            'eds-badge--without-icon': !Icon,
           },
-          className as ClassValue
+          className as ClassValue,
         )}
       >
-        {Icon && <Icon className='eds-badge__icon' />}
+        {Icon && <Icon className="eds-badge__icon" />}
         {children && (
-          <BodyText weight='bold' size={size}>
+          <BodyText weight="bold" size={size}>
             {children}
           </BodyText>
         )}
       </Component>
     )
-  }
+  },
 )
 
 Badge.displayName = 'Badge'

@@ -1,5 +1,4 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import React from 'react'
 import { describe, expect, it } from 'vitest'
 import { FormItem } from '../form-item'
 import Combobox from './ComboboxProvider'
@@ -8,8 +7,8 @@ describe('Combobox', () => {
   it('applies a custom class name to the dropdown list', () => {
     render(
       <FormItem>
-        <Combobox options={['Option']} listClassName='custom-list' />
-      </FormItem>
+        <Combobox options={['Option']} listClassName="custom-list" />
+      </FormItem>,
     )
 
     const list = document.querySelector('.eds-combobox__list')
@@ -20,11 +19,8 @@ describe('Combobox', () => {
   it('only renders options near the visible viewport', () => {
     render(
       <FormItem>
-        <Combobox
-          options={Array.from({ length: 1000 }, (_, index) => `Option ${index}`)}
-          noResultsLabel='No results'
-        />
-      </FormItem>
+        <Combobox options={Array.from({ length: 1000 }, (_, index) => `Option ${index}`)} noResultsLabel="No results" />
+      </FormItem>,
     )
 
     fireEvent.focus(screen.getByRole('combobox'))
@@ -40,11 +36,11 @@ describe('Combobox', () => {
         <Combobox
           options={[
             { label: 'Duplicate', value: 'same' },
-            { label: 'Duplicate', value: 'same' }
+            { label: 'Duplicate', value: 'same' },
           ]}
-          noResultsLabel='No results'
+          noResultsLabel="No results"
         />
-      </FormItem>
+      </FormItem>,
     )
 
     fireEvent.focus(screen.getByRole('combobox'))
@@ -59,11 +55,11 @@ describe('Combobox', () => {
   it('filters options by a controlled value that changes from outside', () => {
     const options = [
       { label: 'Acme AS', value: '123' },
-      { label: 'Beta AS', value: '456' }
+      { label: 'Beta AS', value: '456' },
     ]
     const renderCombobox = (value: string) => (
       <FormItem>
-        <Combobox options={options} value={value} onChange={() => {}} noResultsLabel='No results' />
+        <Combobox options={options} value={value} onChange={() => {}} noResultsLabel="No results" />
       </FormItem>
     )
     const { rerender } = render(renderCombobox('123'))
@@ -78,11 +74,8 @@ describe('Combobox', () => {
   it('supports keyboard navigation to virtualized options', () => {
     render(
       <FormItem>
-        <Combobox
-          options={Array.from({ length: 1000 }, (_, index) => `Option ${index}`)}
-          noResultsLabel='No results'
-        />
-      </FormItem>
+        <Combobox options={Array.from({ length: 1000 }, (_, index) => `Option ${index}`)} noResultsLabel="No results" />
+      </FormItem>,
     )
 
     const input = screen.getByRole('combobox')
@@ -96,14 +89,14 @@ describe('Combobox', () => {
   const entityOptions = [
     { label: 'Firma AS (111 111 111)', value: '111111111', description: 'Hovedenhet' },
     { label: 'Firma AS (333 333 333)', value: '333333333', description: 'Underenhet' },
-    { label: 'Annen AS (222 222 222)', value: '222222222' }
+    { label: 'Annen AS (222 222 222)', value: '222222222' },
   ]
 
   it('renders a description below the label and links it to the option', () => {
     render(
       <FormItem>
-        <Combobox options={entityOptions} noResultsLabel='No results' />
-      </FormItem>
+        <Combobox options={entityOptions} noResultsLabel="No results" />
+      </FormItem>,
     )
 
     fireEvent.focus(screen.getByRole('combobox'))
@@ -120,8 +113,8 @@ describe('Combobox', () => {
   it('keeps options without a description unchanged', () => {
     render(
       <FormItem>
-        <Combobox options={entityOptions} noResultsLabel='No results' />
-      </FormItem>
+        <Combobox options={entityOptions} noResultsLabel="No results" />
+      </FormItem>,
     )
 
     fireEvent.focus(screen.getByRole('combobox'))
@@ -137,8 +130,8 @@ describe('Combobox', () => {
   it('filters options by description', () => {
     render(
       <FormItem>
-        <Combobox options={entityOptions} noResultsLabel='No results' />
-      </FormItem>
+        <Combobox options={entityOptions} noResultsLabel="No results" />
+      </FormItem>,
     )
 
     const input = screen.getByRole('combobox')
@@ -152,8 +145,8 @@ describe('Combobox', () => {
   it('does not autocomplete the label of an option that matches only by description', () => {
     render(
       <FormItem>
-        <Combobox options={entityOptions} noResultsLabel='No results' shouldAutocomplete />
-      </FormItem>
+        <Combobox options={entityOptions} noResultsLabel="No results" shouldAutocomplete />
+      </FormItem>,
     )
 
     const input = screen.getByRole('combobox') as HTMLInputElement
@@ -170,11 +163,11 @@ describe('Combobox', () => {
           options={Array.from({ length: 100 }, (_, index) => ({
             label: `Option ${index}`,
             value: `${index}`,
-            description: index % 2 === 0 ? 'Description' : undefined
+            description: index % 2 === 0 ? 'Description' : undefined,
           }))}
-          noResultsLabel='No results'
+          noResultsLabel="No results"
         />
-      </FormItem>
+      </FormItem>,
     )
 
     const input = screen.getByRole('combobox')

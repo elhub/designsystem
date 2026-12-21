@@ -1,15 +1,6 @@
-import {
-  AlignCenterColumn,
-  BodyText,
-  Column,
-  FlexDiv,
-  Heading,
-  Panel,
-  Row,
-  VerticalSpace
-} from '@elhub/ds-components'
+import { AlignCenterColumn, BodyText, Column, FlexDiv, Heading, Panel, Row, VerticalSpace } from '@elhub/ds-components'
 import CodeDiv from 'components/CodeDiv/CodeDiv'
-import React from 'react'
+import type React from 'react'
 import marginsLayoutSource from './examples/MarginsLayout.txt?raw'
 import navigationLayoutSource from './examples/NavigationLayout.txt?raw'
 
@@ -17,24 +8,19 @@ const ResourcesSpacing: React.JSX.Element = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' spacing>
+      <Heading size="large" spacing>
         Spacing, grids
       </Heading>
       <VerticalSpace />
-      <BodyText>
-        Design system's layout components uses flex boxes for its positioning, direction and content
-        alignment.{' '}
-      </BodyText>
+      <BodyText>Design system's layout components uses flex boxes for its positioning, direction and content alignment. </BodyText>
 
       <Panel>
         <BodyText>
-          <strong>Container</strong> - Your app to be wrapped in a Container in order to properly set the text
-          and background colors, and font styles.
+          <strong>Container</strong> - Your app to be wrapped in a Container in order to properly set the text and background colors, and font styles.
         </BodyText>
 
         <BodyText>
-          <strong>Header</strong> - Header is a non-growable flex box, recommended to be added on the page
-          top.
+          <strong>Header</strong> - Header is a non-growable flex box, recommended to be added on the page top.
         </BodyText>
 
         <BodyText>
@@ -42,8 +28,8 @@ const ResourcesSpacing: React.JSX.Element = () => {
         </BodyText>
 
         <BodyText>
-          <strong>Content</strong> - Content is a generic <code>div</code> element with a default flex of 6,
-          plus a 1rem padding. Your page content should go inside a Content component.
+          <strong>Content</strong> - Content is a generic <code>div</code> element with a default flex of 6, plus a 1rem padding. Your page content should go
+          inside a Content component.
         </BodyText>
 
         <BodyText>
@@ -56,8 +42,8 @@ const ResourcesSpacing: React.JSX.Element = () => {
       </Panel>
 
       <BodyText>
-        Here are two examples of page layout using Design system components. You don't need to strictly follow
-        these layouts, but they give you a good idea of the role of these layout components.
+        Here are two examples of page layout using Design system components. You don't need to strictly follow these layouts, but they give you a good idea of
+        the role of these layout components.
       </BodyText>
 
       <Row>
@@ -71,7 +57,7 @@ const ResourcesSpacing: React.JSX.Element = () => {
                   flexDirection: 'column',
                   justifyContent: 'stretch',
                   height: '250px',
-                  width: '400px'
+                  width: '400px',
                 }}
               >
                 <Panel style={{ width: '100%' }} border>
@@ -102,7 +88,7 @@ const ResourcesSpacing: React.JSX.Element = () => {
                   flexDirection: 'column',
                   justifyContent: 'stretch',
                   height: '250px',
-                  width: '400px'
+                  width: '400px',
                 }}
               >
                 <Panel style={{ width: '100%' }} border>
@@ -114,7 +100,7 @@ const ResourcesSpacing: React.JSX.Element = () => {
                     flexDirection: 'row',
                     justifyContent: 'stretch',
                     width: '100%',
-                    height: '100%'
+                    height: '100%',
                   }}
                   noPadding
                   border
@@ -139,14 +125,14 @@ const ResourcesSpacing: React.JSX.Element = () => {
       </Row>
       <Row>
         <Column>
-          <CodeDiv highlighter='shiki'>{navigationLayoutSource}</CodeDiv>
+          <CodeDiv highlighter="shiki">{navigationLayoutSource}</CodeDiv>
         </Column>
         <Column>
-          <CodeDiv highlighter='shiki'>{marginsLayoutSource}</CodeDiv>
+          <CodeDiv highlighter="shiki">{marginsLayoutSource}</CodeDiv>
         </Column>
       </Row>
 
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

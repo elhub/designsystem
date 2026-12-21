@@ -12,7 +12,7 @@ import {
   SelectItem,
   Switch,
   TextField,
-  type FormItemSize
+  type FormItemSize,
 } from '@elhub/ds-components'
 import { useState } from 'react'
 
@@ -24,7 +24,7 @@ const options = [
   { label: 'Boat', value: 'boat' },
   { label: 'Airplane', value: 'airplane' },
   { label: 'Helicopter', value: 'helicopter' },
-  { label: 'Submarine', value: 'submarine' }
+  { label: 'Submarine', value: 'submarine' },
 ]
 
 const FormItemSizeExample = ({ size }: { size: FormItemSize }) => {
@@ -35,9 +35,7 @@ const FormItemSizeExample = ({ size }: { size: FormItemSize }) => {
       <FormItemLabel>Combobox</FormItemLabel>
       <Combobox
         options={options}
-        onToggleSelected={(option: string, isSelected: boolean) =>
-          setSelectedOptions(isSelected ? [option] : [])
-        }
+        onToggleSelected={(option: string, isSelected: boolean) => setSelectedOptions(isSelected ? [option] : [])}
         selectedOptions={options.filter((option) => selectedOptions.includes(option.value))}
       />
     </FormItem>
@@ -46,11 +44,11 @@ const FormItemSizeExample = ({ size }: { size: FormItemSize }) => {
   const select = (
     <FormItem size={size}>
       <FormItemLabel>Choose a cake</FormItemLabel>
-      <Select placeholder='Select a cake'>
+      <Select placeholder="Select a cake">
         <SelectContent>
-          <SelectItem value='chocolateCake'>Chocolate cake</SelectItem>
-          <SelectItem value='cheeseCake'>Cheesecake</SelectItem>
-          <SelectItem value='carrotCake'>Carrot cake</SelectItem>
+          <SelectItem value="chocolateCake">Chocolate cake</SelectItem>
+          <SelectItem value="cheeseCake">Cheesecake</SelectItem>
+          <SelectItem value="carrotCake">Carrot cake</SelectItem>
         </SelectContent>
       </Select>
     </FormItem>
@@ -58,7 +56,7 @@ const FormItemSizeExample = ({ size }: { size: FormItemSize }) => {
 
   return (
     <div>
-      <Heading size='small'>{size[0].toUpperCase() + size.slice(1)}</Heading>
+      <Heading size="small">{size[0].toUpperCase() + size.slice(1)}</Heading>
       <div style={{ display: 'grid', gap: 16, gridTemplateColumns: '1fr 1fr' }}>
         <FormItem size={size}>
           <FormItemLabel>Provide some feedback</FormItemLabel>
@@ -93,8 +91,8 @@ const FormItemSizeExample = ({ size }: { size: FormItemSize }) => {
 
 export const FormItemSizesExample = () => (
   <div style={{ display: 'grid', gap: 24 }}>
-    <FormItemSizeExample size='small' />
-    <FormItemSizeExample size='medium' />
-    <FormItemSizeExample size='large' />
+    <FormItemSizeExample size="small" />
+    <FormItemSizeExample size="medium" />
+    <FormItemSizeExample size="large" />
   </div>
 )

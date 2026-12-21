@@ -5,23 +5,23 @@ export const ButtonIconsExample = () => {
   return (
     <>
       <FlexDiv>
-        <Button size='large' icon={KeyboardArrowLeft} iconPosition='left'>
+        <Button size="large" icon={KeyboardArrowLeft} iconPosition="left">
           Previous
         </Button>
         <HorizontalSpace />
-        <Button size='large' icon={KeyboardArrowRight} iconPosition='right'>
+        <Button size="large" icon={KeyboardArrowRight} iconPosition="right">
           Next
         </Button>
         <HorizontalSpace />
-        <Button size='large' icon={KeyboardArrowRight} />
+        <Button size="large" icon={KeyboardArrowRight} />
       </FlexDiv>
       <VerticalSpace />
       <FlexDiv>
-        <Button icon={KeyboardArrowLeft} iconPosition='left'>
+        <Button icon={KeyboardArrowLeft} iconPosition="left">
           Previous
         </Button>
         <HorizontalSpace />
-        <Button icon={KeyboardArrowRight} iconPosition='right'>
+        <Button icon={KeyboardArrowRight} iconPosition="right">
           Next
         </Button>
         <HorizontalSpace />
@@ -29,15 +29,15 @@ export const ButtonIconsExample = () => {
       </FlexDiv>
       <VerticalSpace />
       <FlexDiv>
-        <Button size='small' icon={KeyboardArrowLeft} iconPosition='left'>
+        <Button size="small" icon={KeyboardArrowLeft} iconPosition="left">
           Previous
         </Button>
         <HorizontalSpace />
-        <Button size='small' icon={KeyboardArrowRight} iconPosition='right'>
+        <Button size="small" icon={KeyboardArrowRight} iconPosition="right">
           Next
         </Button>
         <HorizontalSpace />
-        <Button size='small' icon={KeyboardArrowRight} />
+        <Button size="small" icon={KeyboardArrowRight} />
       </FlexDiv>
     </>
   )

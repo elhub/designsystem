@@ -1,14 +1,14 @@
 import cl from 'clsx'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 import FeedbackIdle, { type FeedbackIdleType } from './FeedbackIdle'
 import FeedbackCollecting, { type FeedbackCollectingType } from './FeedbackCollecting'
 import FeedbackSubmitted, { type FeedbackSubmittedType } from './FeedbackSubmitted'
 import { FeedbackContext, type FeedbackType } from './useFeedbackContext'
 import { useFormItemContext } from '../form/form-item/useFormItemContext'
-import { type FormItemProps } from '../form/form-item'
+import type { FormItemProps } from '../form/form-item'
 
-interface FeedbackProps
-  extends React.HTMLAttributes<HTMLDivElement>, Omit<FormItemProps, 'error' | 'children'> {
+interface FeedbackProps extends React.HTMLAttributes<HTMLDivElement>, Omit<FormItemProps, 'error' | 'children'> {
   children: React.ReactNode
   error?: boolean
 }
@@ -32,7 +32,7 @@ const Feedback: FeedbackComponent = ({ children, className, size, error, ...rest
         size: _size,
         hasError: _error,
         feedbackType: selectedFeedbackType ?? undefined,
-        onFeedbackTypeChange: setSelectedFeedbackType
+        onFeedbackTypeChange: setSelectedFeedbackType,
       }}
     >
       <div className={cl('eds-feedback', className)} {...rest}>

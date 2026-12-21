@@ -24,10 +24,8 @@
     "clean": "rimraf dist node_modules",
     "dist": "npm run build",
     "build": "rimraf ./dist && tsc --noEmit && vite build",
-    "lint": "eslint src",
-    "lint:fix": "eslint src --fix",
-    "prettier": "prettier --config ../.prettierrc -c \"src/**/*.{ts,tsx}\"",
-    "prettier:fix": "prettier --config ../.prettierrc -w \"src/**/*.{ts,tsx}\"",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
     "test": "vitest --passWithNoTests",
     "test:ci": "vitest run --passWithNoTests",
     "test:coverage": "vitest --passWithNoTests --coverage",
@@ -58,9 +56,7 @@
   "devDependencies": {
     "@types/react-collapse": "^5.0.4",
     "@types/react-dom": "^19.0.0",
-    "@types/react-modal": "^3.16.3",
-    "eslint-plugin-react": "^7.37.2",
-    "eslint-plugin-react-hooks": "^5.0.0"
+    "@types/react-modal": "^3.16.3"
   },
   "engines": {
     "node": "^12.20.0 || ^14.13.1 || >=16.0.0"

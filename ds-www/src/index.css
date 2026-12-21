@@ -1,4 +1,4 @@
-@import './components/DemoableDiv/DemoableDiv.css';
+@import url('./components/DemoableDiv/DemoableDiv.css');
 
 /* compensate for the sticky header */
 a.anchor {
@@ -9,5 +9,5 @@ a.anchor {
 }
 
 body {
-    font-family: 'roboto', sans-serif;
+    font-family: roboto, sans-serif;
 }

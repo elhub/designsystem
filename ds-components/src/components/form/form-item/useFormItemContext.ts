@@ -5,14 +5,14 @@ const defaultContext: FormItemContextType = {
   id: '',
   error: {
     id: '',
-    hasError: false
+    hasError: false,
   },
   hideLabel: false,
   descriptionId: '',
   size: 'medium',
   inputProps: {
-    disabled: false
-  }
+    disabled: false,
+  },
 }
 
 /**

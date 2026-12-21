@@ -1,7 +1,7 @@
 import { BodyText, Heading, Link, Table, VerticalSpace } from '@elhub/ds-components'
 import CodeDiv from 'components/CodeDiv/CodeDiv'
 import DemoableDiv from 'components/DemoableDiv/DemoableDiv'
-import React from 'react'
+import type React from 'react'
 import { CheckboxDefaultExample } from './examples/Default'
 import checkboxDefaultSource from './examples/Default.tsx?raw'
 import { CheckboxControlledExample } from './examples/Controlled'
@@ -21,25 +21,23 @@ const ComponentsCheckbox: React.FC = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size='large' id='checkbox' level='1' spacing>
+      <Heading size="large" id="checkbox" level="1" spacing>
         Checkbox
       </Heading>
       <VerticalSpace />
       <BodyText>
-        Checkboxes are best suited when it is clear that the user is opting in / opting out of a setting with
-        a clear default value. <Link href={`${import.meta.env.BASE_URL}components/switch`}>Switches</Link> are
-        better suited for settings that are not so clear default value, as toggles.
+        Checkboxes are best suited when it is clear that the user is opting in / opting out of a setting with a clear default value.{' '}
+        <Link href={`${import.meta.env.BASE_URL}components/switch`}>Switches</Link> are better suited for settings that are not so clear default value, as
+        toggles.
       </BodyText>
 
       <BodyText>
-        Checkboxes can be grouped with a{' '}
-        <Link href={`${import.meta.env.BASE_URL}components/checkboxgroup`}>CheckboxGroup</Link> component, for
-        more options.
+        Checkboxes can be grouped with a <Link href={`${import.meta.env.BASE_URL}components/checkboxgroup`}>CheckboxGroup</Link> component, for more options.
       </BodyText>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='checkbox-default' level='2' spacing>
+      <Heading className="toc" size="medium" id="checkbox-default" level="2" spacing>
         Default component
       </Heading>
 
@@ -47,13 +45,13 @@ const ComponentsCheckbox: React.FC = () => {
 
       <BodyText>This how the default component renders without props.</BodyText>
 
-      <DemoableDiv alignContent='center' code={checkboxDefaultSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={checkboxDefaultSource} codeHighlighter="shiki">
         <CheckboxDefaultExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='checkbox-controlled' level='2' spacing>
+      <Heading className="toc" size="medium" id="checkbox-controlled" level="2" spacing>
         Controlled checkbox
       </Heading>
 
@@ -61,35 +59,34 @@ const ComponentsCheckbox: React.FC = () => {
 
       <BodyText>This how you control checkbox so you can get/set its values. </BodyText>
 
-      <DemoableDiv alignContent='center' code={checkboxControlledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={checkboxControlledSource} codeHighlighter="shiki">
         <CheckboxControlledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='checkbox-size' level='2' spacing>
+      <Heading className="toc" size="medium" id="checkbox-size" level="2" spacing>
         Size
       </Heading>
 
       <VerticalSpace />
 
       <BodyText>
-        The <code>size</code> prop can be one of the following values, derived from the <code>FormItem</code>{' '}
-        component. You can set it on the <code>Checkbox</code> directly or pass it to the{' '}
-        <code>FormItem</code> component
+        The <code>size</code> prop can be one of the following values, derived from the <code>FormItem</code> component. You can set it on the{' '}
+        <code>Checkbox</code> directly or pass it to the <code>FormItem</code> component
       </BodyText>
 
-      <CodeDiv expand={false} highlighter='shiki' spacing>
+      <CodeDiv expand={false} highlighter="shiki" spacing>
         export type FormItemSize = 'large' | 'medium' | 'small'
       </CodeDiv>
 
-      <DemoableDiv alignContent='center' code={checkboxSizesSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={checkboxSizesSource} codeHighlighter="shiki">
         <CheckboxSizesExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='checkbox-disable' level='2' spacing>
+      <Heading className="toc" size="medium" id="checkbox-disable" level="2" spacing>
         Disable
       </Heading>
 
@@ -99,80 +96,74 @@ const ComponentsCheckbox: React.FC = () => {
         You can use the <code>disabled</code> prop to deactivate the checkbox.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={checkboxDisabledSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={checkboxDisabledSource} codeHighlighter="shiki">
         <CheckboxDisabledExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='checkbox-error' level='2' spacing>
+      <Heading className="toc" size="medium" id="checkbox-error" level="2" spacing>
         Error
       </Heading>
 
       <VerticalSpace />
 
       <BodyText>
-        To propagate errors, use the <code>FormItem</code> component which will handle errors and display them
-        in the correct position.
+        To propagate errors, use the <code>FormItem</code> component which will handle errors and display them in the correct position.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={checkboxErrorSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={checkboxErrorSource} codeHighlighter="shiki">
         <CheckboxErrorExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='checkbox-hide-label' level='2' spacing>
+      <Heading className="toc" size="medium" id="checkbox-hide-label" level="2" spacing>
         Hiding the label
       </Heading>
 
       <VerticalSpace />
 
       <BodyText>
-        You can use the <code>hideLabel</code> prop to hide visually the checkbox label. The label will still
-        be accessible to screen readers. You can set it on the <code>Checkbox</code> directly or pass it to
-        the <code>FormItem</code> component
+        You can use the <code>hideLabel</code> prop to hide visually the checkbox label. The label will still be accessible to screen readers. You can set it on
+        the <code>Checkbox</code> directly or pass it to the <code>FormItem</code> component
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={checkboxHiddenLabelSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={checkboxHiddenLabelSource} codeHighlighter="shiki">
         <CheckboxHiddenLabelExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='medium' id='checkbox-description' level='2' spacing>
+      <Heading className="toc" size="medium" id="checkbox-description" level="2" spacing>
         Description
       </Heading>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
       <BodyText>
         You can use the <code>FormItemDescription</code> component to add a description to the Checkbox.
       </BodyText>
 
-      <DemoableDiv alignContent='center' code={checkboxDescriptionSource} codeHighlighter='shiki'>
+      <DemoableDiv alignContent="center" code={checkboxDescriptionSource} codeHighlighter="shiki">
         <CheckboxDescriptionExample />
       </DemoableDiv>
 
-      <VerticalSpace size='2' />
+      <VerticalSpace size="2" />
 
-      <Heading className='toc' size='large' id='checkbox-props' level='2' spacing>
+      <Heading className="toc" size="large" id="checkbox-props" level="2" spacing>
         Props table
       </Heading>
 
       <VerticalSpace />
 
       <BodyText>
-        The <code>CheckboxProps</code> extends <code>React.HTMLAttributes&lt;HTMLInputElement&gt;</code>, as
-        the checkbox element uses a <code>input</code> tag. As such, you can pass <code>input</code> props
-        from{' '}
-        <Link href='https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement'>HTMLInputElement</Link>{' '}
-        interface, such as <code>defaultChecked</code>,{' '}
-        <Link href='https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement'>HTMLElement</Link> props
-        such as <code>style</code>, as well as{' '}
-        <Link href='https://developer.mozilla.org/en-US/docs/Web/API/UIEvent'>UI events</Link> such as{' '}
-        <code>onChange</code>. They will all be passed to the <code>&lt;input type="checkbox"&gt;</code>{' '}
-        element.
+        The <code>CheckboxProps</code> extends <code>React.HTMLAttributes&lt;HTMLInputElement&gt;</code>, as the checkbox element uses a <code>input</code> tag.
+        As such, you can pass <code>input</code> props from{' '}
+        <Link href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement">HTMLInputElement</Link> interface, such as <code>defaultChecked</code>,{' '}
+        <Link href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement">HTMLElement</Link> props such as <code>style</code>, as well as{' '}
+        <Link href="https://developer.mozilla.org/en-US/docs/Web/API/UIEvent">UI events</Link> such as <code>onChange</code>. They will all be passed to the{' '}
+        <code>&lt;input type="checkbox"&gt;</code> element.
       </BodyText>
 
       <VerticalSpace />
@@ -268,7 +259,7 @@ const ComponentsCheckbox: React.FC = () => {
           </Table.Row>
         </Table.Body>
       </Table>
-      <VerticalSpace size='3' />
+      <VerticalSpace size="3" />
     </>
   )
 }

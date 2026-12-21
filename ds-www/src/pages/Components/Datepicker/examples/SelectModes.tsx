@@ -10,28 +10,27 @@ export const DatepickerSelectModesExample = () => {
     <>
       <FormItem>
         {/* Day Mode */}
-        <Datepicker selected={selectedDayDate} onSelect={setSelectedDayDate} selectMode='day' />
+        <Datepicker selected={selectedDayDate} onSelect={setSelectedDayDate} selectMode="day" />
         <BodyText>Selected date: {selectedDayDate?.toLocaleString()}</BodyText>
       </FormItem>
 
-      <VerticalSpace size='1' />
+      <VerticalSpace size="1" />
 
       {/* Month Mode */}
       <FormItem>
-        <Datepicker selected={selectedMonthDate} onSelect={setSelectedMonthDate} selectMode='month' />
+        <Datepicker selected={selectedMonthDate} onSelect={setSelectedMonthDate} selectMode="month" />
         <BodyText>
-          Selected month: {selectedMonthDate?.toLocaleString('default', { month: 'long' })},{' '}
-          {selectedMonthDate?.getFullYear()}
+          Selected month: {selectedMonthDate?.toLocaleString('default', { month: 'long' })}, {selectedMonthDate?.getFullYear()}
         </BodyText>
       </FormItem>
 
-      <VerticalSpace size='1' />
+      <VerticalSpace size="1" />
 
       {/* Year Mode */}
       <FormItem>
-        <Datepicker selected={selectedYearDate} onSelect={setSelectedYearDate} selectMode='year' />
+        <Datepicker selected={selectedYearDate} onSelect={setSelectedYearDate} selectMode="year" />
         <BodyText>Selected year: {selectedYearDate?.getFullYear()}</BodyText>
-        <VerticalSpace size='1' />
+        <VerticalSpace size="1" />
       </FormItem>
     </>
   )

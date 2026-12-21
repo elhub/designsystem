@@ -1,13 +1,24 @@
 # Elhub Design System (EDS)
 
-[<img src="https://img.shields.io/badge/repo-bitbucket-blue" alt="">](https://github.com/elhub/elhub-ui-design-system)
-[<img src="https://img.shields.io/badge/issues-jira-orange" alt="">](https://jira.elhub.cloud/issues/?jql=project%20%3D%20%22Team%20Dev%22%20AND%20component%20%3D%20elhub-ui-design-system%20AND%20status%20!%3D%20Done)
-[<img src="https://teamcity.elhub.cloud/app/rest/builds/buildType:(id:Elhub_UserInterface_ElhubUiDesignSystem_AutoRelease)/statusIcon" alt="">](https://teamcity.elhub.cloud/project/Elhub_UserInterface_ElhubUiDesignSystem?mode=builds#all-projects)
-[<img src="https://sonar.elhub.cloud/api/project_badges/measure?project=no.elhub.ui%3Aelhub-ui-design-system&metric=alert_status" alt="">](https://sonar.elhub.cloud/dashboard?id=no.elhub.ui%3Aelhub-ui-design-system)
-[<img src="https://sonar.elhub.cloud/api/project_badges/measure?project=no.elhub.ui%3Aelhub-ui-design-system&metric=ncloc" alt="">](https://sonar.elhub.cloud/dashboard?id=no.elhub.ui%3Aelhub-ui-design-system)
-[<img src="https://sonar.elhub.cloud/api/project_badges/measure?project=no.elhub.ui%3Aelhub-ui-design-system&metric=bugs" alt="">](https://sonar.elhub.cloud/dashboard?id=no.elhub.ui%3Aelhub-ui-design-system)
-[<img src="https://sonar.elhub.cloud/api/project_badges/measure?project=no.elhub.ui%3Aelhub-ui-design-system&metric=vulnerabilities" alt="">](https://sonar.elhub.cloud/dashboard?id=no.elhub.ui%3Aelhub-ui-design-system)
-[<img src="https://sonar.elhub.cloud/api/project_badges/measure?project=no.elhub.ui%3Aelhub-ui-design-system&metric=coverage" alt="">](https://sonar.elhub.cloud/dashboard?id=no.elhub.ui%3Aelhub-ui-design-system)
+[![repo](https://img.shields.io/badge/repo-bitbucket-blue)][repo-url]
+[![issues](https://img.shields.io/badge/issues-jira-orange)][jira-url]
+[![build][tc-badge]][tc-url]
+[![alert status][sonar-alert-badge]][sonar-url]
+[![ncloc][sonar-ncloc-badge]][sonar-url]
+[![bugs][sonar-bugs-badge]][sonar-url]
+[![vulnerabilities][sonar-vuln-badge]][sonar-url]
+[![coverage][sonar-cov-badge]][sonar-url]
+
+[repo-url]: https://github.com/elhub/elhub-ui-design-system
+[jira-url]: https://jira.elhub.cloud/issues/?jql=project%20%3D%20%22Team%20Dev%22%20AND%20component%20%3D%20elhub-ui-design-system%20AND%20status%20!%3D%20Done
+[tc-badge]: https://teamcity.elhub.cloud/app/rest/builds/buildType:(id:Elhub_UserInterface_ElhubUiDesignSystem_AutoRelease)/statusIcon
+[tc-url]: https://teamcity.elhub.cloud/project/Elhub_UserInterface_ElhubUiDesignSystem?mode=builds#all-projects
+[sonar-url]: https://sonar.elhub.cloud/dashboard?id=no.elhub.ui%3Aelhub-ui-design-system
+[sonar-alert-badge]: https://sonar.elhub.cloud/api/project_badges/measure?project=no.elhub.ui%3Aelhub-ui-design-system&metric=alert_status
+[sonar-ncloc-badge]: https://sonar.elhub.cloud/api/project_badges/measure?project=no.elhub.ui%3Aelhub-ui-design-system&metric=ncloc
+[sonar-bugs-badge]: https://sonar.elhub.cloud/api/project_badges/measure?project=no.elhub.ui%3Aelhub-ui-design-system&metric=bugs
+[sonar-vuln-badge]: https://sonar.elhub.cloud/api/project_badges/measure?project=no.elhub.ui%3Aelhub-ui-design-system&metric=vulnerabilities
+[sonar-cov-badge]: https://sonar.elhub.cloud/api/project_badges/measure?project=no.elhub.ui%3Aelhub-ui-design-system&metric=coverage
 
 ## About
 
@@ -242,18 +253,11 @@ npm run ds-components:build
 
 ### Code Quality
 
-#### Linting
+#### Linting and Formatting
 
 ```bash
-npm run lint         # Check for linting errors
-npm run lint:fix     # Auto-fix linting errors
-```
-
-#### Formatting
-
-```bash
-npm run prettier        # Check code formatting
-npm run prettier:fix    # Auto-format code
+npm run lint         # Check linting and formatting (Knip, Biome, Stylelint)
+npm run lint:fix     # Auto-fix Biome and Stylelint issues
 ```
 
 #### Type Checking
@@ -272,8 +276,8 @@ npm run test:ci      # Run tests once (CI mode)
 #### Run All Quality Checks
 
 ```bash
-npm run checktidy    # Run lint, prettier, typecheck, and tests
-npm run tidy         # Auto-fix lint and prettier issues, then typecheck
+npm run checktidy    # Run lint, typecheck, and tests
+npm run tidy         # Auto-fix lint and format issues, then typecheck
 ```
 
 ### Architecture
