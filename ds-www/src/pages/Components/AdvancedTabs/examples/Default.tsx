@@ -13,6 +13,11 @@ const productionRows = [
 ]
 
 export const AdvancedTabsDefaultExample = () => {
+  const statusTooltips = {
+    success: '>99%, The value meets or exceeds the target.',
+    warning: 'The value is below the >99% target, and should be monitored.',
+    error: 'The value is critically below the target of >99% and requires attention.',
+  }
   return (
     <AdvancedTabs defaultValue="exchange">
       <AdvancedTabs.List>
@@ -21,6 +26,7 @@ export const AdvancedTabsDefaultExample = () => {
           label="Exchange"
           status="success"
           statusLabel="On target"
+          statusTooltip={statusTooltips.success}
           heading="99.9923%"
           subheading="Metering values received"
           detail="23 metering points missing"
@@ -30,6 +36,7 @@ export const AdvancedTabsDefaultExample = () => {
           label="Production"
           status="warning"
           statusLabel="Below target"
+          statusTooltip={statusTooltips.warning}
           heading="98.2268%"
           subheading="Metering values received"
           detail="143 metering points missing"
@@ -39,6 +46,7 @@ export const AdvancedTabsDefaultExample = () => {
           label="Consumption 15"
           status="error"
           statusLabel="Critical"
+          statusTooltip={statusTooltips.error}
           heading="95.34%"
           subheading="Metering values received"
           detail="59 metering points missing"
