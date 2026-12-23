@@ -87,11 +87,20 @@
     gap: var(--eds-size-3);
 }
 
-/* Always top right, next to the label on the same line */
+/* Only prevent wrapping on the tag itself */
 .eds-advanced-tabs__summary-status {
+    white-space: nowrap;
+}
+
+/* Align the status to the right, with or without a tooltip */
+.eds-advanced-tabs__summary-top > .eds-tooltip-wrapper,
+.eds-advanced-tabs__summary-top > .eds-advanced-tabs__summary-status {
     flex: none;
     margin-inline-start: auto;
-    white-space: nowrap;
+}
+
+.eds-advanced-tabs__status-tooltip {
+    width: max-content;
 }
 
 .eds-advanced-tabs__summary-main {

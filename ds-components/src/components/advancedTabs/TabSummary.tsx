@@ -16,8 +16,13 @@ const StatusTag = ({ status, label, tooltip }: StatusTagProps) => {
       {label}
     </Tag>
   )
-
-  return tooltip ? <Tooltip content={tooltip}>{tag}</Tooltip> : tag
+  return tooltip ? (
+    <Tooltip className="eds-advanced-tabs__status-tooltip" content={tooltip}>
+      {tag}
+    </Tooltip>
+  ) : (
+    tag
+  )
 }
 
 export type TabStatus = 'success' | 'warning' | 'error'
