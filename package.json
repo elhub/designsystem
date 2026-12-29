@@ -53,7 +53,6 @@
     "@biomejs/biome": "2.6.11",
     "@microsoft/api-extractor": "^7.61.2",
     "@secretlint/secretlint-rule-preset-recommend": "^11.3.1",
-    "@swc/core-linux-x64-gnu": "1.16.32",
     "@testing-library/dom": "10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
@@ -100,5 +99,8 @@
     "domutils": "^4.1.2",
     "parse5@>=7": "^8.1.1",
     "semver@7": "^7.8.6"
+  },
+  "optionalDependencies": {
+    "@swc/core-linux-x64-gnu": "1.16.32"
   }
 }
