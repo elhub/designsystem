@@ -1,5 +1,11 @@
 # @elhub/ds-css
 
+## 6.9.2
+
+### Patch Changes
+
+- 928dfea: Add optional statusTooltip to AdvancedTab, shown when hover over statusLabel
+
 ## 6.9.1
 
 ### Patch Changes
@@ -547,6 +553,7 @@
 - 972d41d: Fixes to Search
 - b096391: CSS fixes on combobox
 - ec954ed: Improvements on chips and comboboxes
+
   - Dismissable chips now only have one clickable area, phasing out onDelete to favour onClick
   - Chips now have another size, xsmall
   - Chips text color to default
@@ -562,6 +569,7 @@
 - ee36ca7: Removed the ErrorSummary, HelpText, ReadMore, Slider and Stepper components
 - 5e31292: Made some improvements to pagination code
 - 01b0005: Updated Table component to fit current Figma design
+
   - [x] Table component now has a new design with round edges, elhub colors on zebra stripes and hover
   - [x] Table sorting icons now use the icons from Figma design
   - [x] Table icons reduced size
@@ -585,10 +593,12 @@
   - paired filterpanel size with body text size
   - Chips.Dismissable renamed to Chips.Chip
 - 1e9323a: Updating Chips and Combobox to latest Figma designs
+
   - Chips now have only one variant. Paddings fixed for medium and small sizes
   - Combobox has a maxShown prop to set maximum visible chips
 
 - e135e26: Removed Chip. Redid Chips and Combobox to fit Figma current design
+
   - [x] Chip is replaced by Chips as an interactible tag that can be used alone or within Combobox.
   - [x] Combobox is now a dropdown with Chips, properly styled within Figma design.
   - [x] Added a WarningMessage component to field sets, as we may want to add more warning messages in other
@@ -1041,6 +1051,7 @@
 ### Patch Changes
 
 - Updated Table component to fit current Figma design
+
   - [x] Table component now has a new design with round edges, elhub colors on zebra stripes and hover
   - [x] Table sorting icons now use the icons from Figma design
   - [x] Table icons reduced size

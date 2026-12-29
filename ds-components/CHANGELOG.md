@@ -1,5 +1,11 @@
 # @elhub/ds-components
 
+## 4.23.0
+
+### Minor Changes
+
+- 928dfea: Add optional statusTooltip to AdvancedTab, shown when hover over statusLabel
+
 ## 4.22.2
 
 ### Patch Changes
