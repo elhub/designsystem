@@ -8,7 +8,7 @@ import dts from 'vite-plugin-dts'
 export default defineConfig({
   // depending on your application, base can also be "/"
   base: '/',
-  plugins: [react(), viteTsconfigPaths(), dts({ rollupTypes: true })],
+  plugins: [react(), viteTsconfigPaths(), dts({ bundleTypes: true })],
   server: {
     // this ensures that the browser opens upon server start
     open: true,

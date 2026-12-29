@@ -4,9 +4,7 @@ const ResourcesGraph = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size="large" spacing>
-        Graphs
-      </Heading>
+      <Heading size="large">Graphs</Heading>
       <VerticalSpace size="2" />
       <div>
         <BodyText>This is on a work in progress as highcharts is being evaluated</BodyText>

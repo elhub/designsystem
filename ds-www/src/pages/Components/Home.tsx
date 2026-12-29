@@ -529,7 +529,6 @@ const ComponentsHome: React.FC = () => {
       description: 'Navigation buttons for browsing pages of elements where only a slice them should be visible.',
       el: (
         <Pagination
-          size="small"
           page={pageState}
           onPageChange={(x: number) => {
             setPageState(x)

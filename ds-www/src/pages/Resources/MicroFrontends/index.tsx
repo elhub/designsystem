@@ -9,9 +9,7 @@ const ResourcesMicroFrontends: React.FC = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size="large" spacing>
-        MicroFrontend Distributed Pages
-      </Heading>
+      <Heading size="large">MicroFrontend Distributed Pages</Heading>
       <VerticalSpace />
       <BodyText>
         To allow for a shared and equal feeling across microfrontends, the design system distributes a few of the common pages, such as the error page.
@@ -43,7 +41,7 @@ const ResourcesMicroFrontends: React.FC = () => {
         <AlignCenterColumn>
           <div style={{ display: 'inline-block' }}>
             <Panel border>
-              <BodyText></BodyText>
+              <BodyText> </BodyText>
             </Panel>
           </div>
         </AlignCenterColumn>

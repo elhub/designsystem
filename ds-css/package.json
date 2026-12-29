@@ -45,8 +45,5 @@
     "stylelint": "^16.10.0",
     "stylelint-config-standard": "^36.0.1",
     "stylelint-selector-bem-pattern": "^4.0.1"
-  },
-  "overrides": {
-    "minimatch": "^10.2.1"
   }
 }

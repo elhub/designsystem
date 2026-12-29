@@ -8,9 +8,7 @@ const ResourcesSpacing: React.JSX.Element = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size="large" spacing>
-        Spacing, grids
-      </Heading>
+      <Heading size="large">Spacing, grids</Heading>
       <VerticalSpace />
       <BodyText>Design system's layout components uses flex boxes for its positioning, direction and content alignment. </BodyText>
 

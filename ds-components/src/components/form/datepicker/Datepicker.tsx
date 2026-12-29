@@ -1,15 +1,12 @@
 import type React from 'react'
-import { forwardRef, useState, useEffect, useMemo } from 'react'
-import { default as ReactDatePicker, type DatePickerProps as ReactDatePickerProps, registerLocale, setDefaultLocale } from 'react-datepicker'
+import { forwardRef, useEffect, useMemo, useState } from 'react'
+import { type DatePickerProps as ReactDatePickerProps, default as ReactDatePicker, registerLocale, setDefaultLocale } from 'react-datepicker'
 import { default as TextField } from 'components/form/TextField'
 import { IconCalendar, IconChevronLeft, IconChevronRight } from '@elhub/ds-icons'
 import { BodyText } from 'components/typography'
 import { Button } from 'components/button'
-import { addDays, addMonths, addYears, isValid, subDays, subMonths, subYears, isAfter, isBefore } from 'date-fns'
-
-import nb from 'date-fns/locale/nb'
-import enGb from 'date-fns/locale/en-GB'
-import nn from 'date-fns/locale/nn'
+import { addDays, addMonths, addYears, isAfter, isBefore, isValid, subDays, subMonths, subYears } from 'date-fns'
+import { enGB as enGb, nb, nn } from 'date-fns/locale'
 
 import 'react-datepicker/dist/react-datepicker.min.css'
 
@@ -59,11 +56,8 @@ const renderCellContent = (day: number | string): React.ReactNode => (
  * Registers the available locales for the DatePicker.
  */
 const registerLocales = (): void => {
-  // @ts-expect-error typings not complete for locale
   registerLocale('nb', nb)
-  // @ts-expect-error typings not complete for locale
   registerLocale('en', enGb)
-  // @ts-expect-error typings not complete for locale
   registerLocale('nn', nn)
 }
 
