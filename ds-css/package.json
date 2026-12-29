@@ -19,9 +19,8 @@
   ],
   "scripts": {
     "clean": "rimraf dist node_modules",
-    "copyfonts": "node -e \"require('node:fs').cpSync('src/fonts/roboto', 'dist/fonts', { recursive: true })\"",
     "prebuild": "npm run embedfonts",
-    "build": "rimraf --glob \"dist/*\" && postcss --config postcss.config.js -o dist/index.css src/index.css && npm run copyfonts",
+    "build": "rimraf dist && postcss --config postcss.config.js -o dist/index.css src/index.css",
     "dist": "npm run build",
     "embedfonts": "ts-node ./src/scripts/embed.ts",
     "lint": "stylelint 'src/**/*.css'",
