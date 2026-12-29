@@ -19,9 +19,8 @@
   ],
   "scripts": {
     "clean": "rimraf dist node_modules",
-    "copyfonts": "mkdir dist/fonts && cp -r src/fonts/**/* dist/fonts/",
     "prebuild": "npm run embedfonts",
-    "build": "rimraf dist/* && postcss --config postcss.config.js -o dist/index.css src/index.css && npm run copyfonts",
+    "build": "rimraf dist && postcss --config postcss.config.js -o dist/index.css src/index.css",
     "dist": "npm run build",
     "embedfonts": "ts-node ./src/scripts/embed.ts",
     "lint": "stylelint 'src/**/*.css'",
