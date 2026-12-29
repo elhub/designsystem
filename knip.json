@@ -1,5 +1,5 @@
 {
-  "ignoreDependencies": ["ajv", "@secretlint/secretlint-rule-preset-recommend", "@swc/core-linux-x64-gnu"],
+  "ignoreDependencies": ["ajv", "@secretlint/secretlint-rule-preset-recommend"],
   "ignoreBinaries": ["gitleaks"],
   "workspaces": {
     "ds-components": {
