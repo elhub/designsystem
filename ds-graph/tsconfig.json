@@ -8,7 +8,7 @@
     "strict": true,
     "esModuleInterop": true,
     "target": "es6",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "module": "esnext",
     "declaration": true,
     "outDir": "./dist",

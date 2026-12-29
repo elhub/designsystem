@@ -33,8 +33,5 @@
     "@svgr/cli": "^8.1.0",
     "@types/node": "^22.5.2",
     "tsx": "^4.19.0"
-  },
-  "overrides": {
-    "minimatch": "^10.2.1"
   }
 }

@@ -18,9 +18,7 @@ const MyDataCell: React.FC<React.PropsWithChildren> = ({ children }) => {
       <FlexCenterDiv>
         {children}
         <div style={{ marginLeft: '0.5rem', visibility: !hover ? 'hidden' : 'visible' }}>
-          <CopyClipboardButton label="Copy" size="small" iconPosition="right" text={children}>
-            Copy
-          </CopyClipboardButton>
+          <CopyClipboardButton label="Copy" size="small" iconPosition="right" text={children} />
         </div>
       </FlexCenterDiv>
     </Table.DataCell>
@@ -28,7 +26,7 @@ const MyDataCell: React.FC<React.PropsWithChildren> = ({ children }) => {
 }
 
 const ResourcesTokens = (): React.ReactNode => {
-  const renderTable = (tokenRecords: Record<string, string>, needle: string, showPreview: boolean = true): React.ReactNode => {
+  const renderTable = (tokenRecords: Record<string, string | number>, needle: string, showPreview: boolean = true): React.ReactNode => {
     return (
       <Table size="small">
         <Table.Header>
@@ -43,7 +41,7 @@ const ResourcesTokens = (): React.ReactNode => {
     )
   }
 
-  const renderTableBody = (tokenRecords: Record<string, string>, needle: string, showPreview: boolean): React.JSX.Element[] => {
+  const renderTableBody = (tokenRecords: Record<string, string | number>, needle: string, showPreview: boolean): React.JSX.Element[] => {
     return Object.keys(tokenRecords)
       .filter((tokenKey) => tokenKey.startsWith(needle))
       .map((tokenKey: string) => {

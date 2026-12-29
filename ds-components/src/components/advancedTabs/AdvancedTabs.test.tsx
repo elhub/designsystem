@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import AdvancedTabs from './AdvancedTabs'
 
@@ -135,7 +135,7 @@ describe('AdvancedTabs', () => {
   it.each([
     [true, 'Production panel'],
     [false, 'Exchange panel'],
-  ])('selects a tab on focus only when selectionFollowsFocus is %s', (selectionFollowsFocus, expectedPanel) => {
+  ])('selects a tab on keyboard navigation only when selectionFollowsFocus is %s', async (selectionFollowsFocus, expectedPanel) => {
     render(
       <AdvancedTabs defaultValue="exchange" selectionFollowsFocus={selectionFollowsFocus}>
         <AdvancedTabs.List>
@@ -147,8 +147,14 @@ describe('AdvancedTabs', () => {
       </AdvancedTabs>,
     )
 
-    fireEvent.focus(screen.getByRole('tab', { name: 'Production' }))
-    expect(screen.getByRole('tabpanel').textContent).toBe(expectedPanel)
+    const exchange = screen.getByRole('tab', { name: 'Exchange' })
+    const production = screen.getByRole('tab', { name: 'Production' })
+    fireEvent.keyDown(exchange, { key: 'ArrowRight' })
+
+    await waitFor(() => {
+      expect(document.activeElement).toBe(production)
+      expect(screen.getByRole('tabpanel').textContent).toBe(expectedPanel)
+    })
   })
 
   it('applies className to the panel element', () => {

@@ -5,9 +5,7 @@ const ResourcesTypography: React.JSX.Element = () => {
   return (
     <>
       <VerticalSpace />
-      <Heading size="large" spacing>
-        Fonts
-      </Heading>
+      <Heading size="large">Fonts</Heading>
       <VerticalSpace size="2" />
 
       <a href="#fontfamily" className="eds-sr-only">
